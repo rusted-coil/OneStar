@@ -355,6 +355,8 @@ namespace OneStar
 			m_PokemonInfo[5].ComboBoxNature = f_ComboBoxNature_353;
 			m_PokemonInfo[5].ComboBoxCharacteristic = f_ComboBoxCharacteristic_353;
 			m_PokemonInfo[5].ComboBoxAbility = f_ComboBoxAbility_353;
+			foreach (var input in m_PokemonInfo[3].TextBoxIvs)
+				input.TextChanged += (sender, e) => SetCheckResult(-1);
 			// コールバックをセット
 			for (int a = 0; a < 6; ++a)
 			{
@@ -464,6 +466,11 @@ namespace OneStar
 					f_LabelCheckResult.Text = Messages.Instance.CheckIvsResult[3];
 					f_LabelCheckResult.ForeColor = System.Drawing.Color.Blue;
 					break;
+
+				case 0:
+					f_LabelCheckResult.Text = Messages.Instance.CheckIvsResult[4];
+					f_LabelCheckResult.ForeColor = System.Drawing.Color.Black;
+					break;
 			}
 		}
 
@@ -504,27 +511,25 @@ namespace OneStar
 			return true;
 		}
 
-		bool CheckFirstIvs(int[] ivs, int expected)
-		{
-			if (ivs.Count(iv => iv == 31) == expected)
-				return true;
-			string key = expected == 1 ? "IvsStrict1" : expected == 2 ? "IvsStrict351_2V" : "IvsStrict351_3V";
-			CreateErrorDialog(Messages.Instance.ErrorMessage[key]);
-			return false;
-		}
-
 		private void f_ButtonIvsCheck_Click(object sender, EventArgs e)
 		{
 			var mode = Get35Mode();
 			if (!mode.HasValue || !TryReadIvs(3, out int[] ivs))
 				return;
 			int fixedCount = mode == Star35PanelMode.ModeType.From2V ? 2 : 3;
-			if (!CheckFirstIvs(ivs, fixedCount))
+			int perfect = ivs.Count(iv => iv == 31);
+			if (perfect < fixedCount)
+			{
+				CreateErrorDialog(Messages.Instance.ErrorMessage["IvsStrict"]);
 				return;
-
-			bool three = PokemonFormUtility.TryBuildTarget(ivs, fixedCount, 3, null, out _);
-			bool four = PokemonFormUtility.TryBuildTarget(ivs, fixedCount, 4, null, out _);
-			SetCheckResult(three && four ? 7 : three ? 3 : four ? 4 : 1);
+			}
+			var available = f_ComboBoxPokemon_352.Items.Cast<RaidData.Pokemon>().Select(p => p.FlawlessIvs);
+			bool three = available.Contains(3) && PokemonFormUtility.TryBuildTarget(ivs, fixedCount, 3, null, out _);
+			bool four = available.Contains(4) && PokemonFormUtility.TryBuildTarget(ivs, fixedCount, 4, null, out _);
+			if ((three || four) && perfect > fixedCount)
+				SetCheckResult(0);
+			else
+				SetCheckResult(three && four ? 7 : three ? 3 : four ? 4 : 1);
 		}
 
 		bool TryReadObservation(int index, out Observation observation)
@@ -548,9 +553,11 @@ namespace OneStar
 			int characteristic = Messages.Instance.Characteristic[form.ComboBoxCharacteristic.Text];
 			// 個性の順序は H A B S C D、個体値の入力順は H A B C D S。
 			int stat = IVCalculator.characteristic(characteristic).Item1;
-			if (pokemon.FlawlessIvs > 0 && ivs[stat] != 31)
+			int highest = ivs.Max();
+			if (ivs[stat] != highest || highest % 5 != 1)
 			{
-				CreateErrorDialog(Messages.Instance.ErrorMessage["CharacteristicMismatch"]);
+				CreateErrorDialog(Messages.Instance.ErrorMessage[pokemon.FlawlessIvs == 0
+					? "CharacteristicMismatchZero" : "CharacteristicMismatch"]);
 				return false;
 			}
 			observation = new Observation {
@@ -580,39 +587,43 @@ namespace OneStar
 			}
 			await RunOperation(async token =>
 			{
-				bool star35 = f_TabControlMain.SelectedIndex == 0;
-				int first = star35 ? 3 : 0;
-				var observations = new Observation[star35 || f_CheckBoxThirdEnable.Checked ? 3 : 2];
-				for (int i = 0; i < observations.Length; ++i)
-					if (!TryReadObservation(first + i, out observations[i]))
-						return;
-
-				int firstFixed = star35 ? observations[0].Pokemon.FlawlessIvs : 1;
-				if (!CheckFirstIvs(observations[0].Ivs, firstFixed))
-					return;
-				var mode = SeedSearcher.Mode.Star12;
-				int[] target = null;
-				if (star35)
-				{
-					if (!PokemonFormUtility.TryBuildTarget(observations[0].Ivs, firstFixed,
-						observations[1].Pokemon.FlawlessIvs, observations[1].Ivs, out target))
-					{
-						CreateErrorDialog(Messages.Instance.ErrorMessage["InsufficientTarget"]);
-						return;
-					}
-					mode = m_Preferences.IsUseGpu ? SeedSearcher.Mode.Cuda35 :
-						(firstFixed == 2 ? SeedSearcher.Mode.Star35_6 : SeedSearcher.Mode.Star35_5);
-				}
-				var searcher = new SeedSearcher(mode);
-				for (int i = 0; i < observations.Length; ++i)
-					observations[i].Register(searcher, i);
-				if (star35)
-				{
-					searcher.SetTargetCondition(target);
-					searcher.CudaLoopPartition = m_Preferences.GpuLoop + (firstFixed == 2 ? 1 : 0);
-				}
-				await SearchImpl(searcher, min, max, token);
+				var searcher = ReadSearchConditions(f_TabControlMain.SelectedIndex == 0);
+				if (searcher != null)
+					await SearchImpl(searcher, min, max, token);
 			});
+		}
+
+		internal SeedSearcher ReadSearchConditions(bool star35)
+		{
+			int first = star35 ? 3 : 0;
+			var observations = new Observation[star35 || f_CheckBoxThirdEnable.Checked ? 3 : 2];
+			for (int i = 0; i < observations.Length; ++i)
+				if (!TryReadObservation(first + i, out observations[i]))
+					return null;
+
+			int firstFixed = star35 ? observations[0].Pokemon.FlawlessIvs : 1;
+			var mode = SeedSearcher.Mode.Star12;
+			int[] target = null;
+			if (star35)
+			{
+				if (!PokemonFormUtility.TryBuildTarget(observations[0].Ivs, firstFixed,
+					observations[1].Pokemon.FlawlessIvs, observations[1].Ivs, out target))
+				{
+					CreateErrorDialog(Messages.Instance.ErrorMessage["InsufficientTarget"]);
+					return null;
+				}
+				mode = m_Preferences.IsUseGpu ? SeedSearcher.Mode.Cuda35 :
+					(firstFixed == 2 ? SeedSearcher.Mode.Star35_6 : SeedSearcher.Mode.Star35_5);
+			}
+			var searcher = new SeedSearcher(mode);
+			for (int i = 0; i < observations.Length; ++i)
+				observations[i].Register(searcher, i);
+			if (star35)
+			{
+				searcher.SetTargetCondition(target);
+				searcher.CudaLoopPartition = m_Preferences.GpuLoop + (firstFixed == 2 ? 1 : 0);
+			}
+			return searcher;
 		}
 
 		CancellationTokenSource m_Operation;
@@ -1383,6 +1394,7 @@ namespace OneStar
 		}
 		void RefreshPokemonComboBox()
 		{
+			SetCheckResult(-1);
 			var mode = Get35Mode();
 
 			// コンボボックスをクリア

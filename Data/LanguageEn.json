@@ -137,17 +137,16 @@
         "No Good!",
         "OK! Next -> 3IV",
         "OK! Next -> 4IV",
-        "OK! Next -> 3IV or 4IV"
+        "OK! Next -> 3IV or 4IV",
+        "Check with the next raid"
     ],
     "ErrorMessage": {
         "CharacteristicMismatch": "The IV indicated by the characteristic must be 31.",
+        "CharacteristicMismatchZero": "The selected characteristic must point to the highest IV, and that IV must be 1, 6, 11, 16, 21, 26 or 31.",
         "RerollRange": "Check the minimum and maximum rerolls.",
         "InsufficientTarget": "The two observations do not identify enough consecutive rolls. Check both IV spreads and guaranteed IV counts.",
         "DialogTitle": "Error!",
         "IvsFormat": "Invalid IVs. Every IV should be a whole number between 0 and 31 (inclusive)",
-        "IvsStrict1": "The first Pokemon must have at least one IV of 31.",
-        "IvsStrict351_3V": "4th Frame: 3IV Pokemon must have 3 IVs equal to 31.",
-        "IvsStrict351_2V": "4th Frame: 2IV Pokemon must have 2 IVs equal to 31.",
         "IvsStrict": "The number of IV of 31 is wrong.",
         "NotSearchTab": "Please open the correct tab before searching for a Den Seed.",
         "NotFound": "Sorry! no Den Seed was found! Increasing the Allowed IV Deviation may help.",
@@ -167,7 +166,7 @@
     },
     "SystemMessage": {
         "ResultDialogTitle": "Results",
-        "FindManySeeds": "Multiple possible Den Seeds were found. Check seeds.text for more details.",
+        "FindManySeeds": "Multiple possible Den Seeds were found. All candidates are in seeds.txt.",
         "FindManyIvs": "Multiple possible Ivs were found. Try another level.",
         "EncounterInfoDialogTitle": "Encounter Info",
         "UpdateEventDenSuccessed": "Update Data Successed.",

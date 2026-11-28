@@ -15,7 +15,64 @@ namespace OneStar.Tests
         internal static void Run()
         {
             CheckIVs();
+            CheckTargets();
             CheckShinyList();
+        }
+
+        private static void CheckTargets()
+        {
+            // Seeds with extra natural 31s. At 0x11F3 two possible guaranteed masks give the same target.
+            CheckTarget(new[] { 31, 4, 15, 1, 31, 31 }, 2, new[] { 21, 31, 0, 21, 31, 31 }, 3,
+                new[] { 31, 4, 15, 1, 21, 0 });
+            CheckTarget(new[] { 31, 31, 7, 11, 31, 31 }, 3, new[] { 31, 31, 0, 31, 31, 31 }, 4,
+                new[] { 31, 7, 11, 31, 0 });
+            // Seed 0x11. One mask identifies six outputs but other compatible masks leave a gap.
+            if (PokemonFormUtility.TryBuildTarget(new[] { 1, 31, 9, 2, 31, 31 }, 2, 4,
+                new[] { 20, 31, 31, 18, 31, 31 }, out var ambiguous) || ambiguous != null)
+                throw new InvalidOperationException("Ambiguous guaranteed positions produced a target.");
+
+            for (ulong seed = 0; seed < 4096; seed++)
+            {
+                var spreads = new int[5][];
+                var targets = new int[5][];
+                var draws = new int[5];
+                for (int count = 2; count <= 4; count++)
+                {
+                    var rng = new Xoroshiro(seed);
+                    for (int i = 0; i < 3; i++) rng.NextUInt32();
+                    var ivs = Enumerable.Repeat(-1, 6).ToArray();
+                    for (int fixedCount = 0; fixedCount < count;)
+                    {
+                        int slot = (int)rng.Next(7);
+                        draws[count]++;
+                        if (slot >= 6 || ivs[slot] >= 0) continue;
+                        ivs[slot] = 31;
+                        fixedCount++;
+                    }
+                    var trace = Enumerable.Range(0, 8 - count).Select(i => (int)rng.Next(31)).ToArray();
+                    int roll = 0;
+                    for (int i = 0; i < 6; i++) if (ivs[i] < 0) ivs[i] = trace[roll++];
+                    spreads[count] = ivs;
+                    targets[count] = trace;
+                }
+                for (int first = 2; first <= 3; first++)
+                for (int second = first + 1; second <= 4; second++)
+                {
+                    bool found = PokemonFormUtility.TryBuildTarget(spreads[first], first, second, spreads[second], out var target);
+                    int used = draws[second] - draws[first];
+                    bool uniqueMask = Enumerable.Range(0, 6).Count(i => spreads[first][i] == 31 && spreads[second][i] == 31) == first;
+                    bool covered = used <= 6 - first && used + 6 - second >= 8 - first;
+                    if (found ? !target.SequenceEqual(targets[first]) : uniqueMask && covered)
+                        throw new InvalidOperationException($"Target disagrees with seed {seed:X}, {first}V to {second}V.");
+                }
+            }
+        }
+
+        private static void CheckTarget(int[] first, int firstFixed, int[] second, int secondFixed, int[] expected)
+        {
+            if (!PokemonFormUtility.TryBuildTarget(first, firstFixed, secondFixed, second, out var target) ||
+                !target.SequenceEqual(expected))
+                throw new InvalidOperationException("Lost target with a naturally perfect IV.");
         }
 
         private static void CheckIVs()

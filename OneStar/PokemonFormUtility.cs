@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using OneStarCalculator;
 
@@ -31,51 +32,74 @@ namespace OneStar
 				|| secondFixed <= firstFixed || secondFixed > 4 || (second != null && second.Length != 6))
 				return false;
 
-			var fixedSlots = new bool[6];
-			var firstRolls = new List<int>(6);
-			for (int stat = 0; stat < 6; ++stat)
-			{
-				if (first[stat] < 0 || first[stat] > 31)
-					return false;
-				fixedSlots[stat] = first[stat] == 31;
-				if (!fixedSlots[stat])
-					firstRolls.Add(first[stat]);
-			}
-			if (firstRolls.Count != 6 - firstFixed)
+			if (first.Any(iv => iv < 0 || iv > 31) || (second != null &&
+				(second.Any(iv => iv < 0 || iv > 31) || second.Count(iv => iv == 31) < secondFixed)))
 				return false;
 
-			int fixedCount = firstFixed;
+			// 自然発生の31もある。同日の2匹で共通する31だけが最初の保証位置になり得る。
+			int possibleSlots = 0;
+			for (int stat = 0; stat < 6; ++stat)
+			{
+				if (first[stat] == 31 && (second == null || second[stat] == 31))
+					possibleSlots |= 1 << stat;
+			}
+			for (int mask = possibleSlots; mask != 0; mask = (mask - 1) & possibleSlots)
+			{
+				var firstRolls = new List<int>(6);
+				for (int stat = 0; stat < 6; ++stat)
+					if ((mask & (1 << stat)) == 0) firstRolls.Add(first[stat]);
+				if (firstRolls.Count != 6 - firstFixed) continue;
+
+				var result = ExtendRolls(mask, firstRolls, firstFixed, secondFixed, second, out int[] candidate);
+				if (second == null)
+				{
+					if (result == TargetResult.Complete) return true;
+					continue;
+				}
+				if (result == TargetResult.Mismatch) continue;
+				// 観測と矛盾しないすべての仮説が同じ連続値を確定できる必要がある。
+				if (result == TargetResult.Incomplete || (target != null && !target.SequenceEqual(candidate)))
+				{
+					target = null;
+					return false;
+				}
+				target = candidate;
+			}
+			return target != null;
+		}
+
+		private enum TargetResult { Mismatch, Incomplete, Complete }
+
+		private static TargetResult ExtendRolls(int mask, List<int> firstRolls, int fixedCount, int secondFixed,
+			int[] second, out int[] target)
+		{
+			target = null;
+			int needed = 8 - fixedCount;
 			int used = 0;
 			while (fixedCount < secondFixed && used < firstRolls.Count)
 			{
 				int slot = firstRolls[used++] & 7;
-				if (slot < 6 && !fixedSlots[slot])
-				{
-					fixedSlots[slot] = true;
-					++fixedCount;
-				}
+				if (slot >= 6 || (mask & (1 << slot)) != 0) continue;
+				if (second != null && second[slot] != 31) return TargetResult.Mismatch;
+				mask |= 1 << slot;
+				++fixedCount;
 			}
-			int needed = 8 - firstFixed;
-			if (fixedCount != secondFixed || used + 6 - secondFixed < needed)
-				return false;
-			if (second == null)
-				return true;
+			if (fixedCount < secondFixed) return TargetResult.Incomplete;
+			bool complete = used + 6 - secondFixed >= needed;
+			if (second == null) return complete ? TargetResult.Complete : TargetResult.Incomplete;
 
 			var rolls = new List<int>(firstRolls.GetRange(0, used));
 			for (int stat = 0; stat < 6; ++stat)
 			{
+				if ((mask & (1 << stat)) != 0) continue;
 				int iv = second[stat];
-				if (iv < 0 || iv > 31 || (fixedSlots[stat] && iv != 31))
-					return false;
-				if (!fixedSlots[stat])
-				{
-					if (rolls.Count < firstRolls.Count && iv != firstRolls[rolls.Count])
-						return false;
-					rolls.Add(iv);
-				}
+				if (rolls.Count < firstRolls.Count && iv != firstRolls[rolls.Count])
+					return TargetResult.Mismatch;
+				rolls.Add(iv);
 			}
+			if (!complete) return TargetResult.Incomplete;
 			target = rolls.GetRange(0, needed).ToArray();
-			return true;
+			return TargetResult.Complete;
 		}
 
 		// 性格リストをコンボボックスにセット

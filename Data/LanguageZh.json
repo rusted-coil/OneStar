@@ -137,17 +137,16 @@
         "失败!",
         "成功! 下一个 -> 3V",
         "成功! 下一个 -> 4V",
-        "成功! 下一个 -> 3V或4V皆可"
+        "成功! 下一个 -> 3V或4V皆可",
+        "需结合下一只判断"
     ],
     "ErrorMessage": {
         "CharacteristicMismatch": "个性对应的个体值必须是31。",
+        "CharacteristicMismatchZero": "所选个性对应的个体值必须是最高值，且为1、6、11、16、21、26或31。",
         "RerollRange": "请检查重抽次数的范围。",
         "InsufficientTarget": "无法从两组个体值确定足够的连续随机数。请检查个体值与固定V数。",
         "DialogTitle": "错误",
         "IvsFormat": "个体值必须在0到31之间",
-        "IvsStrict1": "第一只怪至少1V",
-        "IvsStrict351_3V": "第4帧-3V搜索模式下，第一个框的怪必须固定3V",
-        "IvsStrict351_2V": "第4帧-2V搜索模式下，第一个框的怪必须固定2V",
         "IvsStrict": "V数不正确",
         "NotSearchTab": "请打开搜索界面再点击搜索",
         "NotFound": "计算失败! 请尝试调整个体值误差范围",

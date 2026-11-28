@@ -137,17 +137,16 @@
 		"失敗！",
 		"成功！ 下一步 -> 3V",
 		"成功！ 下一步 -> 4V",
-		"成功！ 下一步 -> 3V or 4V"
+		"成功！ 下一步 -> 3V or 4V",
+		"需配合下一隻判斷"
 	],
 	"ErrorMessage": {
 		"CharacteristicMismatch": "個性對應的個體值必須是31。",
+		"CharacteristicMismatchZero": "所選個性對應的個體值必須是最高值，且為1、6、11、16、21、26或31。",
 		"RerollRange": "請檢查重抽次數的範圍。",
 		"InsufficientTarget": "無法從兩組個體值確定足夠的連續亂數。請檢查個體值與固定V數。",
 		"DialogTitle": "錯誤！",
 		"IvsFormat": "無效的個體值。\n(0～31的半形數字有效)",
-		"IvsStrict1": "第一幀的寶可夢不能沒有 V (個體值31)",
-		"IvsStrict351_3V": "第四幀-3V的寶可夢不能沒有 3V (個體值31)",
-		"IvsStrict351_2V": "第四幀-2V的寶可夢不能沒有 2V (個體值31)",
 		"IvsStrict": "V 的數量不正確。",
 		"NotSearchTab": "依照欲檢索的內容，打開★3～5或★1～2的標籤頁。",
 		"NotFound": "找不到種子。\n請試著增加「允許V偏差」回數看看，可能有機會找到。",
