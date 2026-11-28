@@ -133,6 +133,7 @@ namespace OneStar
 			IVCalcNetFramework.IVCalculator.loadData();
 
 			InitializeComponent();
+			Text += " " + ProductVersion;
 
 			// ビューの初期化
 			InitializeView();

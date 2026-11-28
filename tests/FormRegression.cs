@@ -26,6 +26,9 @@ namespace OneStar.Tests
                 }))
                 {
                     if (!form.IsInitialized) throw new InvalidOperationException("Form did not initialize.");
+                    var executable = System.Diagnostics.FileVersionInfo.GetVersionInfo(typeof(MainForm).Assembly.Location);
+                    if (form.Text != "1-Star Seed Search " + executable.ProductVersion)
+                        throw new InvalidOperationException("The window title and OneStar.exe product version differ.");
                     var den = Find<ComboBox>(form, "f_ComboBoxDenName");
                     var version = Find<ComboBox>(form, "f_ComboBoxGameVersion");
                     var rarity = Find<ComboBox>(form, "f_ComboBoxRarity");

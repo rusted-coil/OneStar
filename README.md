@@ -1,6 +1,10 @@
 # OneStar
 ソードシールド乱数調整ツール
 
+## 配布版の実行環境
+
+Windows で実行するには .NET Framework 4.8 以降と、配布版と同じビット数（x64 または x86）の Microsoft Visual C++ v14 再頒布可能パッケージが必要です。`OneStar.exe` は同梱の DLL と `data` フォルダーと一緒に配置してください。GPU で検索する場合は CUDA 対応の NVIDIA GPU とドライバーを使用します。CUDA ランタイムは配布版に静的リンクされています。
+
 ## Windows でのビルドと確認
 
 Visual Studio の「C++ によるデスクトップ開発」、Windows SDK、.NET Framework 4.8 と 4.7.2 のターゲティングパックを使用します。CUDA 版には、Visual Studio に対応する NVIDIA CUDA Toolkit と、その Visual Studio Integration が必要です。最初のビルドでは NuGet パッケージを復元します。
