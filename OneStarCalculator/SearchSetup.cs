@@ -25,10 +25,12 @@ namespace OneStarCalculator
             }
 
             public Setup WithCondition(int index, int hp, int atk, int def, int spa, int spd, int spe,
-            int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs)
+                int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs,
+                bool disableThird = false)
             {
                 if (index < 0 || index >= Observations.Length) throw new ArgumentOutOfRangeException(nameof(index));
                 var copy = (Action<Mode>[])Observations.Clone();
+                if (disableThird) copy[2] = null;
                 copy[index] = mode =>
                 {
                     if (mode == Mode.Star12)
@@ -61,17 +63,20 @@ namespace OneStarCalculator
             }
         }
 
-        private Setup setup;
+        private readonly object setupLock = new object();
+        private volatile Setup setup;
 
         public void SetCondition(int index, int hp, int atk, int def, int spa, int spd, int spe,
             int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs)
         {
-            setup = (setup ?? new Setup()).WithCondition(index, hp, atk, def, spa, spd, spe, ability, nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
+            lock (setupLock)
+                setup = (setup ?? new Setup()).WithCondition(index, hp, atk, def, spa, spd, spe, ability, nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
         }
 
         public void SetTargetCondition(params int[] ivs)
         {
-            setup = (setup ?? new Setup()).WithTarget(ivs);
+            lock (setupLock)
+                setup = (setup ?? new Setup()).WithTarget(ivs);
         }
 
         // Original static API. Its configuration follows the caller into Task.Run without
@@ -84,7 +89,8 @@ namespace OneStarCalculator
             int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs)
         {
             var previous = Legacy12.Value ?? new Setup();
-            Legacy12.Value = (index == 0 ? new Setup() : previous).WithCondition(index, iv0, iv1, iv2, iv3, iv4, iv5, ability, nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
+            Legacy12.Value = previous.WithCondition(index, iv0, iv1, iv2, iv3, iv4, iv5, ability, nature,
+                natureTableId, characteristic, noGender, abilityFlag, flawlessIvs, disableThird: index != 2);
         }
 
         public static void Set35Condition(int index, int iv0, int iv1, int iv2, int iv3, int iv4, int iv5,

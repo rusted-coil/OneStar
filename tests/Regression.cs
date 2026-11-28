@@ -72,6 +72,8 @@ namespace OneStar.Tests
 
         private static void CheckSearch()
         {
+            CheckLegacyLowStarUpdates();
+            CheckConcurrentConfiguration();
             var positive = Configure(19);
             var negative = Configure(0);
             var log = new ProgressLog();
@@ -113,6 +115,58 @@ namespace OneStar.Tests
             }
             positive.CalculateWindow(true, 0, 1, null, CancellationToken.None, KnownArgument, KnownArgument + 1);
             Require(positive.Result.SequenceEqual(new[] { ExpectedSeed }), "First-match search failed after cancellation.");
+        }
+
+        private static void CheckLegacyLowStarUpdates()
+        {
+            const int argument = 0x27CA312;
+            var search = new SeedSearcher(SeedSearcher.Mode.Star12);
+            // The original API retained the other required observation when either was updated.
+            // Setting the optional third observation last enabled three-day checking.
+            Action first = () => SeedSearcher.Set12Condition(0, 31,9,29,29,30,16, 1,22,0,0,true,3,1);
+            Action second = () => SeedSearcher.Set12Condition(1, 26,31,15,31,31,5, 1,13,1,5,true,3,3);
+            Action wrongThird = () => SeedSearcher.Set12Condition(2, 31,31,4,16,31,31, 1,10,2,0,true,3,3);
+            Action searchWindow = () => search.CalculateWindow(false, 0, 0, null, CancellationToken.None, argument, argument + 1);
+            first();
+            second();
+            wrongThird();
+            searchWindow();
+            Require(search.Result.Count == 0, "Legacy low-star search ignored the optional third day.");
+            second();
+            searchWindow();
+            Require(search.Result.SequenceEqual(new[] { 0x123UL }), "Updating the second day retained the disabled third day.");
+            wrongThird();
+            first();
+            searchWindow();
+            Require(search.Result.SequenceEqual(new[] { 0x123UL }), "Updating the first day lost the second day.");
+        }
+
+        private static void CheckConcurrentConfiguration()
+        {
+            var searches = Enumerable.Range(0, 24).Select(_ => new SeedSearcher(SeedSearcher.Mode.Star35_6)).ToArray();
+            Action<SeedSearcher>[] setters = {
+                s => s.SetCondition(0, 31,15,31,1,3,20, 0,19,0,0,true,3,2),
+                s => s.SetCondition(1, 31,31,31,3,20,2, 1,19,0,0,true,3,3),
+                s => s.SetCondition(2, 7,31,31,31,9,11, 0,16,0,4,true,3,3),
+                s => s.SetTargetCondition(15,1,3,20,2,19)
+            };
+            using (var ready = new Barrier(setters.Length))
+            {
+                var workers = setters.Select(set => Task.Factory.StartNew(() =>
+                {
+                    foreach (var search in searches)
+                    {
+                        ready.SignalAndWait();
+                        set(search);
+                    }
+                }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default)).ToArray();
+                Task.WaitAll(workers);
+            }
+            foreach (var search in searches)
+            {
+                search.CalculateWindow(true, 0, 0, null, CancellationToken.None, KnownArgument, KnownArgument + 1);
+                Require(search.Result.SequenceEqual(new[] { ExpectedSeed }), "Lost an observation configured by another task.");
+            }
         }
 
         private static void CheckGpuCancellation()
