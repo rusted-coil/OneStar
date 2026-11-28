@@ -155,6 +155,7 @@
       <ExcludedFromBuild Condition="'$(OneStarUseCuda)' != 'true'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="Data.cpp" />
+    <ClCompile Include="ExceptionalSeeds.cpp" />
     <ClCompile Include="SixivCalculator.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -166,13 +167,9 @@
     <ClInclude Include="CudaProcess.cuh">
       <ExcludedFromBuild Condition="'$(OneStarUseCuda)' != 'true'">true</ExcludedFromBuild>
     </ClInclude>
-    <ClInclude Include="CudaProcess5.cuh">
-      <ExcludedFromBuild Condition="'$(OneStarUseCuda)' != 'true'">true</ExcludedFromBuild>
-    </ClInclude>
-    <ClInclude Include="CudaProcess6.cuh">
-      <ExcludedFromBuild Condition="'$(OneStarUseCuda)' != 'true'">true</ExcludedFromBuild>
-    </ClInclude>
     <ClInclude Include="Data.h" />
+    <ClInclude Include="CpuSearch.h" />
+    <ClInclude Include="ExceptionalSeeds.h" />
     <ClInclude Include="SixivCalculator.h" />
     <ClInclude Include="Type.h" />
     <ClInclude Include="Util.h" />
@@ -180,12 +177,6 @@
   </ItemGroup>
   <ItemGroup>
     <CudaCompile Include="CudaProcess.cu">
-      <ExcludedFromBuild Condition="'$(OneStarUseCuda)' != 'true'">true</ExcludedFromBuild>
-    </CudaCompile>
-    <CudaCompile Include="CudaProcess5.cu">
-      <ExcludedFromBuild Condition="'$(OneStarUseCuda)' != 'true'">true</ExcludedFromBuild>
-    </CudaCompile>
-    <CudaCompile Include="CudaProcess6.cu">
       <ExcludedFromBuild Condition="'$(OneStarUseCuda)' != 'true'">true</ExcludedFromBuild>
     </CudaCompile>
   </ItemGroup>

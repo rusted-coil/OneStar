@@ -1,207 +1,157 @@
-#include <iostream>
-#include "Util.h"
 #include "CudaCalculator.h"
-#include "Const.h"
-#include "XoroshiroState.h"
+#include "CudaProcess.cuh"
 #include "Data.h"
-#include "CudaProcess5.cuh"
-#include "CudaProcess6.cuh"
+#include <algorithm>
+#include <cstdio>
 
-// 検索条件設定
-static int g_CudaFixedIvs;
+namespace
+{
+	enum class Stage { Idle, Configuring, Initialized, Prepared };
+	Stage stage = Stage::Idle;
+	CudaInput input{};
+	int observations = 0;
+	int fixedIvs = 0;
+	int freeBits = 0;
+	std::vector<ExceptionalSeed> exceptional;
+	thread_local char errorMessage[256]{};
+
+	int SetTarget(const int* ivs, int count)
+	{
+		if (stage != Stage::Configuring)
+			return CudaError("Initialize the CUDA search before setting target IVs.");
+		for (int i = 0; i < count; ++i)
+			if (ivs[i] < 0 || ivs[i] > 31)
+				return CudaError("Target IVs must be in the range 0..31.");
+		std::copy_n(ivs, count, input.ivs);
+		fixedIvs = count;
+		return 0;
+	}
+}
+
+int CudaError(const char* message)
+{
+	std::snprintf(errorMessage, sizeof(errorMessage), "%s", message);
+	return -1;
+}
+
+int CheckCuda(cudaError_t status, const char* operation)
+{
+	if (status == cudaSuccess) return 0;
+	std::snprintf(errorMessage, sizeof(errorMessage), "%s: %s", operation, cudaGetErrorString(status));
+	return -1;
+}
+
+const char* GetCudaErrorMessage() { return errorMessage; }
 
 int GetCudaDeviceCount()
 {
-	int count;
-	cudaGetDeviceCount(&count);
+	int count = 0;
+	const auto status = cudaGetDeviceCount(&count);
+	if (status == cudaErrorNoDevice) return 0;
+	if (CheckCuda(status, "cudaGetDeviceCount")) return -1;
 	return count;
 }
 
-// 条件設定前の初期化
-void CudaInitialize()
+int CudaInitialize()
 {
-	CudaInitializeImpl();
+	if (stage != Stage::Idle)
+		return CudaError("A CUDA search is already active.");
+	InitializeConstData();
+	input = {};
+	std::copy_n(c_NatureTable, 3, input.natures);
+	observations = 0;
+	fixedIvs = 0;
+	errorMessage[0] = 0;
+	stage = Stage::Configuring;
+	return 0;
 }
 
-void SetCudaCondition(
-	int index,
-	int iv0, int iv1, int iv2, int iv3, int iv4, int iv5,
-	int ability, int nature, int natureTableId,
-	int characteristic, bool isNoGender, int abilityFlag, int flawlessIvs)
+int SetCudaCondition(int index, int iv0, int iv1, int iv2, int iv3, int iv4, int iv5,
+	int ability, int nature, int natureTableId, int characteristic, bool isNoGender,
+	int abilityFlag, int flawlessIvs)
 {
-	if(index < 0 || index >= 4)
-	{
-		return;
-	}
-
-	PokemonData* pokemon = &cu_HostInputMaster->pokemon[index];
-
-	pokemon->ivs[0] = iv0;
-	pokemon->ivs[1] = iv1;
-	pokemon->ivs[2] = iv2;
-	pokemon->ivs[3] = iv3;
-	pokemon->ivs[4] = iv4;
-	pokemon->ivs[5] = iv5;
-	pokemon->ability = ability;
-	pokemon->nature = nature;
-	pokemon->natureTableId = natureTableId;
-	pokemon->characteristic = characteristic;
-	pokemon->isNoGender = isNoGender;
-	pokemon->abilityFlag = abilityFlag;
-	pokemon->flawlessIvs = flawlessIvs;
-
-	// ECbitが利用できるか？
-	if(cu_HostInputMaster->ecBit == -1)
-	{
-		int target = (characteristic == 0 ? 5 : characteristic - 1);
-		if(pokemon->IsCharacterized(target))
-		{
-			// EC mod6 がcharacteristicで確定
-			if(index != 2) // SeedのECbitなので反転させる
-			{
-				cu_HostInputMaster->ecBit = 1 - characteristic % 2;
-			}
-			else // Nextなのでさらに反転されてそのまま
-			{
-				cu_HostInputMaster->ecBit = characteristic % 2;
-			}
-		}
-	}
-
-	// EC mod6として考えられるもののフラグを立てる
-	bool flag = true;
-	cu_HostInputMaster->ecMod[index][characteristic] = true;
-	for(int i = 1; i < 6; ++i)
-	{
-		int target = (characteristic + 6 - i) % 6;
-		if(flag && pokemon->IsCharacterized(target) == false)
-		{
-			cu_HostInputMaster->ecMod[index][target] = true;
-		}
-		else
-		{
-			cu_HostInputMaster->ecMod[index][target] = false;
-			flag = false;
-		}
-	}
+	if (stage != Stage::Configuring || index < 0 || index >= 3)
+		return CudaError("Expected a CUDA observation index in the range 0..2 during setup.");
+	PokemonData pokemon{{iv0, iv1, iv2, iv3, iv4, iv5}, ability, nature, natureTableId,
+		characteristic, isNoGender, abilityFlag, flawlessIvs};
+	if (!pokemon.IsValid())
+		return CudaError("Invalid observed IVs, ability, nature, characteristic or guaranteed IV count.");
+	input.ecMasks[index] = pokemon.CharacteristicMask();
+	input.abilityMasks[index] = pokemon.AbilityMask();
+	input.pokemon[index] = pokemon;
+	observations |= 1 << index;
+	return 0;
 }
 
-void SetCudaTargetCondition6(int iv1, int iv2, int iv3, int iv4, int iv5, int iv6)
+int SetCudaTargetCondition6(int a, int b, int c, int d, int e, int f)
 {
-	g_CudaFixedIvs = 6;
-	cu_HostInputMaster->ivs[0] = iv1;
-	cu_HostInputMaster->ivs[1] = iv2;
-	cu_HostInputMaster->ivs[2] = iv3;
-	cu_HostInputMaster->ivs[3] = iv4;
-	cu_HostInputMaster->ivs[4] = iv5;
-	cu_HostInputMaster->ivs[5] = iv6;
+	const int ivs[] = {a, b, c, d, e, f};
+	return SetTarget(ivs, 6);
 }
 
-void SetCudaTargetCondition5(int iv1, int iv2, int iv3, int iv4, int iv5)
+int SetCudaTargetCondition5(int a, int b, int c, int d, int e)
 {
-	g_CudaFixedIvs = 5;
-	cu_HostInputMaster->ivs[0] = iv1;
-	cu_HostInputMaster->ivs[1] = iv2;
-	cu_HostInputMaster->ivs[2] = iv3;
-	cu_HostInputMaster->ivs[3] = iv4;
-	cu_HostInputMaster->ivs[4] = iv5;
-	cu_HostInputMaster->ivs[5] = 0;
+	const int ivs[] = {a, b, c, d, e};
+	return SetTarget(ivs, 5);
 }
 
-// 計算ループ前の初期化
-void CudaCalcInitialize()
+int CudaCalcInitialize()
 {
-	if(g_CudaFixedIvs == 5)
-	{
-		Cuda5Initialize();
-	}
-	else
-	{
-		Cuda6Initialize();
-	}
+	if (stage != Stage::Configuring || observations != 7 || fixedIvs == 0)
+		return CudaError("A CUDA search requires three observations and five or six target IVs.");
+	if (input.pokemon[0].flawlessIvs != 8 - fixedIvs)
+		return CudaError("The first observation has the wrong guaranteed IV count for the search mode.");
+	stage = Stage::Initialized;
+	return 0;
 }
 
-// 計算前の事前計算
-void PrepareCuda(int ivOffset)
+int PrepareCuda(int ivOffset)
 {
-	const int length = g_CudaFixedIvs * 10;
-
-	// 使用する行列値をセット
-	// 使用する定数ベクトルをセット
-
-	g_ConstantTermVector = 0;
-
-	// r[(11 - FixedIvs) + offset]からr[(11 - FixedIvs) + FixedIvs - 1 + offset]まで使う
-
-	// 変換行列を計算
-	InitializeTransformationMatrix(); // r[1]が得られる変換行列がセットされる
-	for(int i = 0; i <= 9 - g_CudaFixedIvs + ivOffset; ++i)
+	if ((stage != Stage::Initialized && stage != Stage::Prepared) || ivOffset < 0)
+		return CudaError("PrepareCuda requires an initialized search and a nonnegative reroll count.");
+	stage = Stage::Initialized;
+	ClearCudaResults();
+	try
 	{
-		ProceedTransformationMatrix(); // r[2 + i]が得られる
+		exceptional = FindExceptionalRaidSeeds(input.pokemon, fixedIvs, input.ivs, ivOffset);
 	}
-
-	for(int a = 0; a < g_CudaFixedIvs; ++a)
+	catch (const std::exception&)
 	{
-		for(int i = 0; i < 10; ++i)
-		{
-			int index = 59 + (i / 5) * 64 + (i % 5);
-			int bit = a * 10 + i;
-			g_InputMatrix[bit] = GetMatrixMultiplier(index);
-			if(GetMatrixConst(index) != 0)
-			{
-				g_ConstantTermVector |= (1ull << (length - 1 - bit));
-			}
-		}
-		ProceedTransformationMatrix();
+		return CudaError("Unable to prepare the rejected EC, OTID or PID seed search.");
 	}
-
-	// 行基本変形で求める
-	CalculateInverseMatrix(length);
-
-	// 事前データを計算
-	CalculateCoefficientData(length);
-
-	// Cuda初期化
-	if(g_CudaFixedIvs == 5)
-	{
-		Cuda5SetMasterData();
-	}
-	else
-	{
-		Cuda6SetMasterData();
-	}
+	PrepareRaidMatrix(fixedIvs, ivOffset);
+	freeBits = 64 - g_MatrixRank;
+	input.rerolls = ivOffset;
+	input.constantTerm = g_ConstantTermVector;
+	input.consistencyCount = g_ConsistencyCount;
+	std::copy_n(g_AnswerFlag, 64, input.answerFlags);
+	std::copy_n(g_ConsistencyMasks, g_ConsistencyCount, input.consistencyMasks);
+	if (UploadCudaInput(input, g_SeedOffsets, g_CachedPatternCount)) return -1;
+	stage = Stage::Prepared;
+	return 0;
 }
 
-void SearchCuda(_u32 ivs, int partitionBit)
+int SearchCuda(_u32 partitionIndex, int partitionBits)
 {
-	if(g_CudaFixedIvs == 5)
-	{
-		Cuda5Process(ivs << (25 - partitionBit), 1 << partitionBit);
-	}
-	else
-	{
-		Cuda6Process(ivs << (30 - partitionBit), 1 << (partitionBit - 1));
-	}
-}
-int GetResultCount()
-{
-	return *cu_HostResultCount;
-}
-_u64 GetResult(int index)
-{
-	return cu_HostResult[index];
+	return SearchCudaCancelable(partitionIndex, partitionBits, nullptr);
 }
 
-// 計算ループ後の処理
-void CudaCalcFinalize()
+int SearchCudaCancelable(_u32 partitionIndex, int partitionBits, CudaCancelCallback cancelled)
 {
-	if(g_CudaFixedIvs == 5)
-	{
-		Cuda5Finalize();
-	}
-	else
-	{
-		Cuda6Finalize();
-	}
-	CudaFinalizeImpl();
+	ClearCudaResults();
+	const int targetBits = fixedIvs * 5;
+	if (stage != Stage::Prepared || partitionBits < 0 || partitionBits > targetBits ||
+		partitionIndex >= (1u << partitionBits))
+		return CudaError("CUDA search partition is outside the prepared search space.");
+	const _u32 count = 1u << (targetBits - partitionBits);
+	return RunCudaPartition(fixedIvs, partitionIndex * count, count, freeBits, exceptional, cancelled);
 }
+
+int CudaCalcFinalize()
+{
+	stage = Stage::Idle;
+	std::vector<ExceptionalSeed>().swap(exceptional);
+	return ReleaseCudaResources();
+}
+
+int CudaFinalize() { return CudaCalcFinalize(); }
