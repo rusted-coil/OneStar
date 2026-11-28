@@ -107,8 +107,8 @@ namespace DenListConverter
 						string id = row[0];
 						if (id.Length == 0 || (row[1] != "ソード" && row[1] != "シールド"))
 							throw new InvalidDataException($"{line}行目のIDまたはバージョンが不正です。");
-						if (row[2] == "通常") id += "_n";
-						else if (row[2] == "レア") id += "_r";
+						if (row[2] == "通常") id += "_N";
+						else if (row[2] == "レア") id += "_R";
 						id += row[1] == "ソード" ? "_Sw" : "_Sh";
 						if (tables.ContainsKey(id)) throw new InvalidDataException($"{line}行目のIDが重複しています ({id})。");
 						table = new Table();

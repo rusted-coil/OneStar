@@ -253,7 +253,9 @@ namespace OneStar.Tests
                     WorkingDirectory = folder, UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true
                 };
                 string csv = "id,game,rarity,p3,p4,p5,ivs,form,ability,gender,gmax,shiny\n" +
-                    "test,ソード,,,,,,,,,,\n\nGastly,100,0,0,0,0,1,0,4,0,0,0\n";
+                    "test,ソード,,,,,,,,,,\n\nGastly,100,0,0,0,0,1,0,4,0,0,0\n" +
+                    "CT014,ソード,レア,,,,,,,,,\nGastly,0,0,100,0,0,2,0,4,0,0,0\n" +
+                    "CT014,シールド,通常,,,,,,,,,\nEevee,0,0,100,0,0,2,0,4,0,0,0\n";
                 File.WriteAllText(input, csv, new UTF8Encoding(true));
                 using (var good = Process.Start(start))
                 {
@@ -264,6 +266,25 @@ namespace OneStar.Tests
                 var bytes = File.ReadAllBytes(output);
                 var row = EventDenList.ReadValidated(output).EventList["test_Sw"].Entries.Single();
                 Require(row.Species == 92 && row.ShinyType == 0, "Wrong CSV conversion.");
+                string converted = File.ReadAllText(output);
+                Require(converted.Contains("\"CT014_R_Sw\"") && converted.Contains("\"CT014_N_Sh\""),
+                    "Converter generated DLC keys missing from the map.");
+                CheckDlcTables(folder, output, 204);
+                File.WriteAllText(output, converted.Replace("CT014_R_Sw", "CT014_r_Sw").Replace("CT014_N_Sh", "CT014_n_Sh"));
+                CheckDlcTables(folder, output, 204);
+                File.WriteAllText(output, converted.Replace("CT014_R_Sw", "100_Sw_r").Replace("CT014_N_Sh", "100_Sh_n"));
+                CheckDlcTables(folder, output, 100);
+                File.WriteAllText(output, converted.Replace("CT014_R_Sw", "3561902408726248099_R_Sw")
+                    .Replace("CT014_N_Sh", "6589539950519384197_N_Sh"));
+                CheckDlcTables(folder, output, 100);
+                File.WriteAllText(output, converted.Replace("CT014_N_Sh", "CT014_Sw_r"));
+                try
+                {
+                    EventDenList.ReadValidated(output, additionalDens: true);
+                    throw new InvalidOperationException("Conflicting aliases for a DLC table were accepted.");
+                }
+                catch (InvalidDataException) { }
+                File.WriteAllBytes(output, bytes);
                 File.WriteAllText(input, csv.Replace("Gastly", "invalid species"), new UTF8Encoding(true));
                 using (var bad = Process.Start(start))
                 {
@@ -279,6 +300,15 @@ namespace OneStar.Tests
                 File.Delete(output);
                 Directory.Delete(folder);
             }
+        }
+
+        private static void CheckDlcTables(string folder, string path, int den)
+        {
+            var data = new RaidData(folder, path);
+            Require(data.GetRaidEntries(den, 0, 1).Single().Species == 92 &&
+                data.GetRaidEntries(den, 1, 0).Single().Species == 133, "DLC encounters were lost.");
+            Require(data.GetRaidEntries(den, 0, 0).Length == 0 && data.GetRaidEntries(den, 1, 1).Length == 0,
+                "DLC encounter leaked across game version or rarity.");
         }
     }
 }

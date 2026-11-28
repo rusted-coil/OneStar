@@ -25,10 +25,10 @@ namespace OneStar
 		internal string EventPath { get; }
 
 		public RaidData() : this(AppFiles.UserDirectory) { }
-		internal RaidData(string userDirectory)
+		internal RaidData(string userDirectory, string additionalDenPath = null)
 		{
 			EventPath = Path.Combine(userDirectory, "EventDen.json");
-			m_AdditionalDenList = EventDenList.ReadValidated(AppFiles.Bundled("AdditionalDen.json"));
+			m_AdditionalDenList = EventDenList.ReadValidated(additionalDenPath ?? AppFiles.Bundled("AdditionalDen.json"), additionalDens: true);
 			LoadEventRaidData();
 		}
 
@@ -87,24 +87,18 @@ namespace OneStar
 		}
 		RaidTemplate[] GetAdditionalRaidEntries(int raidIndex, int version, int rarity)
 		{
-			string id = (rarity == 0 ? AdditionalNestIdTable.c_DLC1Table[raidIndex].IdNormal : AdditionalNestIdTable.c_DLC1Table[raidIndex].IdRare);
-			if (version == 0)
-			{
-				id += "_Sw";
-			}
-			else
-			{
-				id += "_Sh";
-			}
-
-			if (m_AdditionalDenList.EventList.ContainsKey(id))
-			{
-				return m_AdditionalDenList.EventList[id].RaidEntries;
-			}
-			else
-			{
-				return Array.Empty<RaidTemplate>();
-			}
+			var den = AdditionalNestIdTable.c_DLC1Table[raidIndex];
+			string game = version == 0 ? "_Sw" : "_Sh";
+			string id = rarity == 0 ? den.IdNormal : den.IdRare;
+			string rarityAndGame = (rarity == 0 ? "_N" : "_R") + game;
+			var tables = m_AdditionalDenList.EventList;
+			if (tables.TryGetValue(id + game, out var table)) return table.RaidEntries;
+			// Numeric table hashes in a CSV can have an explicit rarity column.
+			if (ulong.TryParse(id, out _) && tables.TryGetValue(id + rarityAndGame, out table))
+				return table.RaidEntries;
+			// Early Isle of Armor data used the map's den number in place of a table hash.
+			string numberedId = raidIndex.ToString() + rarityAndGame;
+			return tables.TryGetValue(numberedId, out table) ? table.RaidEntries : Array.Empty<RaidTemplate>();
 		}
 
 		// イベントレイド

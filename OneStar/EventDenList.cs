@@ -63,13 +63,33 @@ namespace OneStar
 		public bool IsValid = false;
 		public Dictionary<string, EventDen> EventList = new Dictionary<string, EventDen>();
 
-		internal static EventDenList ReadValidated(string path)
+		internal static EventDenList ReadValidated(string path, bool additionalDens = false)
 		{
 			EventDenList data;
 			try { data = JsonConvert.DeserializeObject<EventDenList>(File.ReadAllText(path)); }
 			catch (JsonException ex) { throw new InvalidDataException($"Invalid raid data in {path}: {ex.Message}", ex); }
 			if (data?.EventList == null || data.EventList.Count == 0)
 				throw new InvalidDataException($"Missing EventList in {path}");
+
+			if (additionalDens)
+			{
+				// Older converters wrote CT014_r_Sw or 100_Sw_n. DLC table IDs are
+				// looked up by den and rarity, while event IDs are user-visible names.
+				var tables = new Dictionary<string, EventDen>(StringComparer.OrdinalIgnoreCase);
+				foreach (var entry in data.EventList)
+				{
+					string key = entry.Key;
+					if (key.Length > 5 && (key.EndsWith("_n", StringComparison.OrdinalIgnoreCase)
+						|| key.EndsWith("_r", StringComparison.OrdinalIgnoreCase)))
+					{
+						int version = key.Length - 5;
+						key = key.Substring(0, version) + key.Substring(key.Length - 2) + key.Substring(version, 3);
+					}
+					if (tables.ContainsKey(key)) throw new InvalidDataException($"Duplicate DLC raid table {key}");
+					tables.Add(key, entry.Value);
+				}
+				data.EventList = tables;
+			}
 
 			foreach (var table in data.EventList)
 			{
