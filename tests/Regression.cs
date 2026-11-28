@@ -95,6 +95,7 @@ namespace OneStar.Tests
                     throw new InvalidOperationException("Cancelled search ran.");
                 }
                 catch (OperationCanceledException) { }
+                Require(positive.Result.Count == 0, "A pre-cancelled search exposed the previous search's seed.");
             }
             try
             {

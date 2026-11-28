@@ -13,6 +13,7 @@ namespace OneStarCalculator
         private const ulong DayStep = 0x82a2b175229d6a5bUL;
         private static readonly SemaphoreSlim NativeGate = new SemaphoreSlim(1, 1);
         private readonly Mode mode;
+        private readonly object resultLock = new object();
         public List<ulong> Result { get; } = new List<ulong>();
         public int CudaLoopPartition { get; set; } = 8;
 
@@ -63,10 +64,16 @@ namespace OneStarCalculator
                 throw new ArgumentException("CUDA windows are selected by partition.");
 
             var inputs = GetSearchSetup();
-            NativeGate.Wait(token);
+            try { NativeGate.Wait(token); }
+            catch (OperationCanceledException)
+            {
+                // The search never acquired the gate. Discard results from its previous run.
+                lock (resultLock) Result.Clear();
+                throw;
+            }
             try
             {
-                Result.Clear();
+                lock (resultLock) Result.Clear();
                 if (inputs == null) throw new InvalidOperationException("Missing search conditions.");
                 var matches = new HashSet<ulong>();
                 var reporter = new SearchProgress(progress);
@@ -77,9 +84,12 @@ namespace OneStarCalculator
                     CalculateCpu(inputs, minRerolls, maxRerolls, firstOnly, matches, reporter, token, begin, end);
 
                 token.ThrowIfCancellationRequested();
-                foreach (ulong seed in matches)
-                    Result.Add(mode == Mode.Star12 ? seed : unchecked(seed - 3 * DayStep));
-                Result.Sort();
+                lock (resultLock)
+                {
+                    foreach (ulong seed in matches)
+                        Result.Add(mode == Mode.Star12 ? seed : unchecked(seed - 3 * DayStep));
+                    Result.Sort();
+                }
                 reporter.Report(1, 1);
             }
             finally { NativeGate.Release(); }
