@@ -144,8 +144,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(OneStarUseCuda)' == 'true'">
+    <CudaCompile>
+      <CudaRuntime>Shared</CudaRuntime>
+    </CudaCompile>
     <Link>
-      <AdditionalDependencies>cudart_static.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>cudart.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -184,4 +187,14 @@
   <ImportGroup Label="ExtensionTargets" Condition="'$(OneStarUseCuda)' == 'true'">
     <Import Project="$(VCTargetsPath)\BuildCustomizations\CUDA $(OneStarCudaVersion).targets" />
   </ImportGroup>
+  <Target Name="CopyOneStarCudaRuntime" AfterTargets="Link" Condition="'$(OneStarUseCuda)' == 'true'">
+    <ItemGroup>
+      <OneStarCudaRuntime Include="$(CudaToolkitBinDir)\cudart64_*.dll" />
+      <OneStarCudaRuntime Include="$(CudaToolkitBinDir)\x64\cudart64_*.dll" Condition="'@(OneStarCudaRuntime)' == ''" />
+    </ItemGroup>
+    <Error Condition="'@(OneStarCudaRuntime)' == ''" Text="The CUDA runtime DLL was not found under $(CudaToolkitBinDir)." />
+    <Copy SourceFiles="@(OneStarCudaRuntime)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
 </Project>
