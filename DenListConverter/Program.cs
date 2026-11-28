@@ -1,246 +1,128 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using PKHeX.Core;
+using System.Globalization;
 using System.IO;
+using System.Text;
+using Microsoft.VisualBasic.FileIO;
+using Newtonsoft.Json;
+using PKHeX.Core;
 
 namespace DenListConverter
 {
 	class Program
 	{
-		static void Main(string[] args)
+		sealed class Table
 		{
-            // イベントレイド向け
-			string inputPath = "input.csv";
-			string outputPath = "output.json";
+			public List<Encounter> Entries { get; } = new List<Encounter>();
+		}
 
-			using (StreamReader sr = new StreamReader(inputPath, Encoding.GetEncoding("shift-jis")))
+		sealed class Encounter
+		{
+			public int Species, FlawlessIvs, MinRank, MaxRank, AltForm, Ability, Gender, ShinyType;
+			public bool Gigantamax;
+			public int[] Probabilities;
+		}
+
+		static int Main(string[] args)
+		{
+			if (args.Length > 2)
 			{
-				using (StreamWriter sw = new StreamWriter(outputPath))
+				Console.Error.WriteLine("DenListConverter [input.csv] [output.json]");
+				return 1;
+			}
+			try
+			{
+				string input = Path.GetFullPath(args.Length > 0 ? args[0] : "input.csv");
+				string output = Path.GetFullPath(args.Length > 1 ? args[1] : "output.json");
+				if (string.Equals(input, output, StringComparison.OrdinalIgnoreCase))
+					throw new InvalidDataException("入力と出力には別のファイルを指定してください。");
+				var tables = ReadTables(input);
+				string temp = output + "." + Guid.NewGuid().ToString("N") + ".tmp";
+				try
 				{
-					// ヘッダ出力
-					sw.WriteLine("{");
-					sw.WriteLine("    \"EventList\":{");
+					using (var writer = new StreamWriter(temp))
+						new JsonSerializer { Formatting = Formatting.Indented }.Serialize(writer, new { EventList = tables });
+					if (File.Exists(output)) File.Replace(temp, output, null);
+					else File.Move(temp, output);
+				}
+				finally { File.Delete(temp); }
+				return 0;
+			}
+			catch (Exception ex)
+			{
+				Console.Error.WriteLine(ex.Message);
+				return 1;
+			}
+		}
 
-					int tableCount = 0;
-                    
-					sr.ReadLine(); // 1行目は飛ばす
-					for (int c = 2; ; ++c)
+		static Dictionary<string, Table> ReadTables(string input)
+		{
+			var tables = new Dictionary<string, Table>();
+			var species = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+			foreach (var language in new[] { "ja", "en" })
+			{
+				var names = Util.GetSpeciesList(language);
+				for (int i = 1; i < names.Length && i <= 898; i++)
+					if (!string.IsNullOrEmpty(names[i])) species[names[i]] = i;
+			}
+
+			using (var csv = new TextFieldParser(input, Encoding.GetEncoding(932), true))
+			{
+				csv.SetDelimiters(",");
+				csv.ReadFields(); // ヘッダー
+				Table table = null;
+				while (!csv.EndOfData)
+				{
+					long line = csv.LineNumber;
+					string[] row = csv.ReadFields();
+					if (Array.TrueForAll(row, string.IsNullOrWhiteSpace)) continue;
+					if (row.Length != 12)
+						throw new InvalidDataException($"{line}行目は12列必要です。");
+					if (row[3].Length == 0)
 					{
-						string line = sr.ReadLine();
-						if (line == null || line == "")
-						{
-							break;
-						}
-
-						string[] elements = line.Split(',');
-
-						if (elements.Length != 12)
-						{
-							Console.WriteLine($"{c}行目が不正です。スキップします。");
-							continue;
-						}
-
-						// ID定義行
-						if (elements[3].Length == 0)
-						{
-							if (tableCount > 0)
-							{
-								// 前の〆
-								sw.WriteLine("            ]},");
-							}
-
-							string id = elements[0];
-							string version = elements[1];
-							string type = elements[2];
-
-							string tableId = id;
-							if (version == "ソード")
-							{
-								tableId += "_Sw";
-							}
-							else if(version == "シールド")
-							{
-								tableId += "_Sh";
-							}
-							if (type == "通常")
-							{
-								tableId += "_n";
-							}
-							else if(type == "レア")
-							{
-								tableId += "_r";
-							}
-
-							sw.WriteLine($"        \"{tableId}\":{{");
-							sw.WriteLine("            \"Entries\":[");
-
-							++tableCount;
-							continue;
-						}
-
-						// ポケモン名
-						string name = elements[0];
-
-						// 確率
-						int[] probability = new int[5];
-						for (int i = 0; i < 5; ++i)
-						{
-							probability[i] = int.Parse(elements[i + 1]);
-						}
-
-						// V数
-						int flawlessIVs = int.Parse(elements[6]);
-
-						// その他のパラメータ
-						int altForm = int.Parse(elements[7]);
-						int ability = int.Parse(elements[8]);
-						int gender = int.Parse(elements[9]);
-
-						bool gigantamax = (elements[10].Length != 0);
-						bool shiny = (elements[11].Length != 0);
-
-						string output = "                {\"Species\":";
-
-						int species = -1;
-
-						// 日本語ポケモン名検索
-						{
-							var list = PKHeX.Core.Util.GetSpeciesList("ja");
-							for (int i = 0; i < list.Length; ++i)
-							{
-								if (name == list[i])
-								{
-									species = i;
-									break;
-								}
-							}
-						}
-						// 英語ポケモン名検索
-						if (species == -1)
-						{
-							var list = PKHeX.Core.Util.GetSpeciesList("en");
-							for (int i = 0; i < list.Length; ++i)
-							{
-								if (name == list[i])
-								{
-									species = i;
-									break;
-								}
-							}
-						}
-
-						output += $"{species,3},";
-
-						output += "\"Probabilities\":[";
-
-						int min = -1;
-						int max = -1;
-						for (int i = 0; i < 5; ++i)
-						{
-							if (probability[i] > 0)
-							{
-								if (min == -1)
-								{
-									min = i;
-								}
-								max = i;
-							}
-
-							if (i > 0)
-							{
-								output += ",";
-							}
-							output += $"{probability[i],3}";
-						}
-
-						output += "],";
-
-						output += $"\"FlawlessIvs\":{flawlessIVs},";
-						output += $"\"MinRank\":{min},\"MaxRank\":{max},";
-						output += $"\"AltForm\":{altForm},";
-						output += $"\"Ability\":{ability},";
-						output += $"\"Gender\":{gender},";
-						if (gigantamax)
-						{
-							output += $"\"Gigantamax\":true,";
-						}
-						else
-						{
-							output += $"\"Gigantamax\":false,";
-						}
-						if (shiny)
-						{
-							output += $"\"ShinyType\":1";
-						}
-						else
-						{
-							output += $"\"ShinyType\":0";
-						}
-						output += "},";
-
-						sw.WriteLine(output);
+						string id = row[0];
+						if (id.Length == 0 || (row[1] != "ソード" && row[1] != "シールド"))
+							throw new InvalidDataException($"{line}行目のIDまたはバージョンが不正です。");
+						if (row[2] == "通常") id += "_n";
+						else if (row[2] == "レア") id += "_r";
+						id += row[1] == "ソード" ? "_Sw" : "_Sh";
+						if (tables.ContainsKey(id)) throw new InvalidDataException($"{line}行目のIDが重複しています ({id})。");
+						table = new Table();
+						tables.Add(id, table);
+						continue;
 					}
-
-					// フッタ出力
-					sw.WriteLine("            ]},");
-					sw.WriteLine("    }");
-					sw.WriteLine("}");
+					if (table == null) throw new InvalidDataException($"{line}行目の前にID行が必要です。");
+					if (!species.TryGetValue(row[0], out int index))
+						throw new InvalidDataException($"{line}行目のポケモン名が不明です ({row[0]})。");
+					var probability = new int[5];
+					for (var i = 0; i < probability.Length; ++i)
+						probability[i] = ReadInt(row[i + 1], 100, line, "出現率");
+					int minRank = Array.FindIndex(probability, p => p > 0);
+					if (minRank < 0) throw new InvalidDataException($"{line}行目の出現率がすべて0です。");
+					table.Entries.Add(new Encounter {
+						Species = index, Probabilities = probability, MinRank = minRank,
+						MaxRank = Array.FindLastIndex(probability, p => p > 0),
+						FlawlessIvs = ReadInt(row[6], 6, line, "V固定数"),
+						AltForm = ReadInt(row[7], 255, line, "フォルム"),
+						Ability = ReadInt(row[8], 4, line, "特性"), Gender = ReadInt(row[9], 3, line, "性別"),
+						Gigantamax = IsMarked(row[10]), ShinyType = IsMarked(row[11]) ? 1 : 0
+					});
 				}
 			}
-            /*
-            DenSet shieldDen = new DenSet();
-            DenSet swordDen = new DenSet();
+			if (tables.Count == 0) throw new InvalidDataException("ID行がありません。");
+			foreach (var pair in tables)
+				if (pair.Value.Entries.Count == 0) throw new InvalidDataException($"{pair.Key} にポケモンがありません。");
+			return tables;
+		}
 
-            shieldDen.Load("ShieldDen.txt");
-            swordDen.Load("SwordDen.txt");
+		static int ReadInt(string text, int max, long line, string label)
+		{
+			if (!int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) || value < 0 || value > max)
+				throw new InvalidDataException($"{line}行目の{label}が不正です ({text})。");
+			return value;
+		}
 
-            string outputPath = "output.json";
-
-            using (StreamWriter sw = new StreamWriter(outputPath))
-            {
-                // ヘッダ出力
-                sw.WriteLine("{");
-                sw.WriteLine("    \"EventList\":{");
-
-                foreach (var pair in swordDen.NestDictionary)
-                {
-                    Nest swordNest = pair.Value;
-                    Nest shieldNest = shieldDen.NestDictionary[pair.Key];
-                    swordNest.Output(sw, "_Sw");
-                    shieldNest.Output(sw, "_Sh");
-                }
-
-                // フッタ出力
-                sw.WriteLine("    }");
-                sw.WriteLine("}");
-            }
-
-            using (StreamWriter sw = new StreamWriter("intermediate.txt", false, Encoding.GetEncoding("shift-jis")))
-            {
-                int rareCountSw = 0;
-                int rareCountSh = 0;
-                foreach (var pair in swordDen.NestDictionary)
-                {
-                    Nest swordNest = pair.Value;
-                    Nest shieldNest = shieldDen.NestDictionary[pair.Key];
-                    swordNest.Intermediate(sw, "_Sw");
-                    shieldNest.Intermediate(sw, "_Sh");
-
-                    foreach (var entry in swordNest.Entries)
-                    {
-                        if (entry.Ability == 2)
-                        {
-                            rareCountSw++;
-                            break;
-                        }
-                    }
-                }
-                ;
-            }
-            */
-        }
+		static bool IsMarked(string value) =>
+			value.Length != 0 && value != "0" && !value.Equals("false", StringComparison.OrdinalIgnoreCase);
 	}
 }
