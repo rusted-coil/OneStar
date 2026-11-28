@@ -141,6 +141,26 @@ namespace OneStar
 			IsInitialized = true;
 		}
 
+		protected override void OnLoad(EventArgs e)
+		{
+			base.OnLoad(e);
+			FitToWorkingArea(Screen.FromHandle(Handle).WorkingArea);
+		}
+
+		internal void FitToWorkingArea(System.Drawing.Rectangle area)
+		{
+			// Use the scaled outer bounds, including the title bar and borders.
+			var bounds = Bounds;
+			if (bounds.Height > area.Height)
+			{
+				bounds.Height = area.Height;
+				bounds.Width = Math.Min(bounds.Width + SystemInformation.VerticalScrollBarWidth, area.Width);
+			}
+			bounds.X = Math.Max(area.Left, Math.Min(bounds.X, area.Right - bounds.Width));
+			bounds.Y = Math.Max(area.Top, Math.Min(bounds.Y, area.Bottom - bounds.Height));
+			Bounds = bounds;
+		}
+
 		bool IsGpuAvailable()
 		{
 			// 32bit版は不可
@@ -924,9 +944,6 @@ namespace OneStar
 
 			// コントロールにメッセージを適用
 			f_StripMenuItemLanguage.Text = Messages.Instance.SystemLabel["Language"];
-			f_StripMenuItemWindowSize.Text = Messages.Instance.SystemLabel["WindowSize"];
-			f_MenuItemWindowSizeNormal.Text = Messages.Instance.SystemLabel["WindowSizeNormal"];
-			f_MenuItemWindowSizeSmall.Text = Messages.Instance.SystemLabel["WindowSizeSmall"];
 			m_MenuItemEventUpdate.Text = Messages.Instance.SystemLabel["UpdateEventDen"];
 			RefreshEventRaidData();
 			f_StripMenuItemEventRaid.Text = Messages.Instance.SystemLabel["EventDen"];
@@ -1844,16 +1861,6 @@ namespace OneStar
 				combo.Items.Add(new PokemonFormUtility.AbilityItem(type, group.Key, names[group.Key]));
 			}
 			combo.SelectedIndex = 0;
-		}
-
-		private void f_MenuItemWindowSizeNormal_Click(object sender, EventArgs e)
-		{
-			Size = new System.Drawing.Size(845, 796);
-		}
-
-		private void f_MenuItemWindowSizeSmall_Click(object sender, EventArgs e)
-		{
-			Size = new System.Drawing.Size(860, 640);
 		}
 
 		private void f_MenuItemUseGpu_Click(object sender, EventArgs e)

@@ -113,6 +113,7 @@ namespace OneStar.Tests
                                 throw new InvalidOperationException("Unsupported first raid became selectable in " + language);
                         }
                     }
+                    CheckStartupWindow(form);
                 }
             }
             finally
@@ -216,5 +217,33 @@ namespace OneStar.Tests
 
         private static T Find<T>(Form form, string name) where T : Control =>
             (T)form.Controls.Find(name, true).Single();
+
+        private static void CheckStartupWindow(MainForm form)
+        {
+            if (form.MainMenuStrip.Items.Find("f_StripMenuItemWindowSize", true).Length != 0)
+                throw new InvalidOperationException("The window size menu is still visible.");
+
+            // WinForms updates child bounds on native scrolling only after the form has been shown.
+            form.Opacity = 0;
+            form.ShowInTaskbar = false;
+            form.Show();
+            var search = Find<Button>(form, "f_ButtonStartSearch");
+            var normal = form.Bounds;
+            form.FitToWorkingArea(normal);
+            if (form.Bounds != normal) throw new InvalidOperationException("The standard window size changed on an exact fit.");
+            var tall = new System.Drawing.Rectangle(normal.Left, normal.Top, normal.Width - 50, normal.Height + 50);
+            form.FitToWorkingArea(tall);
+            if (form.Size != normal.Size) throw new InvalidOperationException("A tall monitor changed the standard size.");
+
+            // Model a shorter monitor to the left of the primary one, with a taskbar at the top.
+            var area = new System.Drawing.Rectangle(-normal.Width - 100, 40,
+                normal.Width + SystemInformation.VerticalScrollBarWidth, normal.Height * 2 / 3);
+            form.FitToWorkingArea(area);
+            if (!area.Contains(form.Bounds) || form.Top != area.Top || form.Height != area.Height || !form.VerticalScroll.Visible)
+                throw new InvalidOperationException("The window did not fit the shorter working area.");
+            form.ScrollControlIntoView(search);
+            if (!form.ClientRectangle.Contains(search.Bounds))
+                throw new InvalidOperationException("The search button could not be reached by scrolling.");
+        }
     }
 }

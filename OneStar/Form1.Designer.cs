@@ -272,9 +272,6 @@
             this.f_MenuItemLanguageEn = new System.Windows.Forms.ToolStripMenuItem();
             this.f_MenuItemLanguageZh = new System.Windows.Forms.ToolStripMenuItem();
             this.f_MenuItemLanguageZh_TW = new System.Windows.Forms.ToolStripMenuItem();
-            this.f_StripMenuItemWindowSize = new System.Windows.Forms.ToolStripMenuItem();
-            this.f_MenuItemWindowSizeNormal = new System.Windows.Forms.ToolStripMenuItem();
-            this.f_MenuItemWindowSizeSmall = new System.Windows.Forms.ToolStripMenuItem();
             this.f_StripMenuItemEventRaid = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.f_StripMenuItemGpuSetting = new System.Windows.Forms.ToolStripMenuItem();
@@ -2826,7 +2823,6 @@
             // 
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.f_StripMenuItemLanguage,
-            this.f_StripMenuItemWindowSize,
             this.f_StripMenuItemEventRaid,
             this.f_StripMenuItemGpuSetting});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
@@ -2874,30 +2870,6 @@
             this.f_MenuItemLanguageZh_TW.Size = new System.Drawing.Size(122, 22);
             this.f_MenuItemLanguageZh_TW.Text = "正體字";
             this.f_MenuItemLanguageZh_TW.Click += new System.EventHandler(this.f_MenuItemLanguageZh_TW_Click);
-            // 
-            // f_StripMenuItemWindowSize
-            // 
-            this.f_StripMenuItemWindowSize.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.f_MenuItemWindowSizeNormal,
-            this.f_MenuItemWindowSizeSmall});
-            this.f_StripMenuItemWindowSize.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.f_StripMenuItemWindowSize.Name = "f_StripMenuItemWindowSize";
-            this.f_StripMenuItemWindowSize.Size = new System.Drawing.Size(89, 20);
-            this.f_StripMenuItemWindowSize.Text = "ウィンドウサイズ";
-            // 
-            // f_MenuItemWindowSizeNormal
-            // 
-            this.f_MenuItemWindowSizeNormal.Name = "f_MenuItemWindowSizeNormal";
-            this.f_MenuItemWindowSizeNormal.Size = new System.Drawing.Size(98, 22);
-            this.f_MenuItemWindowSizeNormal.Text = "標準";
-            this.f_MenuItemWindowSizeNormal.Click += new System.EventHandler(this.f_MenuItemWindowSizeNormal_Click);
-            // 
-            // f_MenuItemWindowSizeSmall
-            // 
-            this.f_MenuItemWindowSizeSmall.Name = "f_MenuItemWindowSizeSmall";
-            this.f_MenuItemWindowSizeSmall.Size = new System.Drawing.Size(98, 22);
-            this.f_MenuItemWindowSizeSmall.Text = "小";
-            this.f_MenuItemWindowSizeSmall.Click += new System.EventHandler(this.f_MenuItemWindowSizeSmall_Click);
             // 
             // f_StripMenuItemEventRaid
             // 
@@ -3464,9 +3436,6 @@
 		private System.Windows.Forms.GroupBox f_GroupBoxStatus353;
 		private System.Windows.Forms.PictureBox f_PicturePoint;
 		private System.Windows.Forms.ComboBox f_ComboBoxPokemon_List;
-		private System.Windows.Forms.ToolStripMenuItem f_StripMenuItemWindowSize;
-		private System.Windows.Forms.ToolStripMenuItem f_MenuItemWindowSizeNormal;
-		private System.Windows.Forms.ToolStripMenuItem f_MenuItemWindowSizeSmall;
 		private System.Windows.Forms.ToolStripMenuItem f_StripMenuItemEventRaid;
 		private System.Windows.Forms.ToolStripMenuItem f_StripMenuItemGpuSetting;
 		private System.Windows.Forms.ToolStripMenuItem f_MenuItemUseGpu;
