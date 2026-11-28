@@ -3,6 +3,8 @@ param(
     [ValidateSet('Release', 'Debug')][string]$Configuration = 'Release',
     [ValidateSet('x64', 'x86')][string]$Platform = 'x64',
     [switch]$CpuOnly,
+    [switch]$Test,
+    [switch]$GpuTest,
     [ValidatePattern('^\d+\.\d+$')][string]$CudaVersion
 )
 
@@ -11,6 +13,7 @@ $useCuda = $Platform -eq 'x64' -and !$CpuOnly
 if (!$useCuda -and $CudaVersion) {
     throw 'CUDA options require an x64 GPU build.'
 }
+if ($GpuTest -and !$useCuda) { throw '-GpuTest requires an x64 CUDA build.' }
 
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 if (!(Test-Path -LiteralPath $vswhere)) { throw 'Install Visual Studio with Desktop development with C++ and MSBuild.' }
@@ -58,3 +61,19 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 $outputPlatform = if ($Platform -eq 'x64' -and !$useCuda) { 'x64-cpu' } else { $Platform }
 $output = Join-Path $PSScriptRoot "OneStar\bin\$Configuration\$outputPlatform"
 Write-Host "Built $(Join-Path $output 'OneStar.exe')"
+
+if ($Test -or $GpuTest) {
+    $testArgs = @('/nologo', '/m:1', '/v:minimal', "/p:Configuration=$Configuration",
+        "/p:ProductOutput=$output", '/p:UseSharedCompilation=false')
+    $nativePlatform = if ($Platform -eq 'x86') { 'Win32' } else { 'x64' }
+    & $msbuild (Join-Path $PSScriptRoot 'tests\CpuRegression.vcxproj') @testArgs "/p:Platform=$nativePlatform"
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & (Join-Path $output 'CpuRegression.exe')
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & $msbuild (Join-Path $PSScriptRoot 'tests\OneStar.Tests.csproj') @testArgs "/p:Platform=$Platform"
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    $options = @((Join-Path $PSScriptRoot "DenListConverter\bin\$Configuration\DenListConverter.exe"))
+    if ($GpuTest) { $options += '--gpu' }
+    & (Join-Path $output 'OneStar.Tests.exe') @options
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
