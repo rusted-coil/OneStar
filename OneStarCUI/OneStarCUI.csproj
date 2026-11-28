@@ -121,6 +121,9 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <PropertyGroup Condition="'$(Platform)' == 'x64' and '$(OneStarUseCuda)' == 'false'">
+    <OutputPath>..\OneStar\bin\$(Configuration)\x64-cpu\</OutputPath>
+  </PropertyGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PreBuildEvent>
