@@ -21,22 +21,16 @@ namespace OneStar.Tests
         {
             try
             {
-                // Exercise the first GPU search before any CPU search initializes native state.
-                if (args.Contains("--gpu"))
+                if (args.Contains("--package")) Program.RegisterAssemblyResolver();
+                RunTests(args);
+                if (args.Contains("--package"))
                 {
-                    CudaRegression.Run();
-                    CheckGpuCancellation();
-                    Console.WriteLine("CUDA search, partition and cancellation regression tests passed.");
+                    string runtime = Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory, "cudart64_*.dll").Single();
+                    using (var process = Process.GetCurrentProcess())
+                        Require(process.Modules.Cast<ProcessModule>().Any(module =>
+                            string.Equals(module.FileName, runtime, StringComparison.OrdinalIgnoreCase)),
+                            "The search did not load the CUDA runtime DLL from the package.");
                 }
-                CheckSearch();
-                CheckObservations();
-                CheckData();
-                RaidRegression.Run();
-                FormRegression.Run();
-                var converter = args.FirstOrDefault(arg => !arg.StartsWith("--", StringComparison.Ordinal));
-                if (converter != null) CheckConverter(converter);
-                Console.WriteLine("Managed search, IV, WinForms and data regression tests passed.");
-                if (args.Contains("--full-cpu")) CudaRegression.CheckFullSearches(false);
                 return 0;
             }
             catch (Exception ex)
@@ -44,6 +38,28 @@ namespace OneStar.Tests
                 Console.Error.WriteLine(ex);
                 return 1;
             }
+        }
+
+        // Resolve embedded assemblies before the JIT loads any of the types used below.
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void RunTests(string[] args)
+        {
+            // Exercise the first GPU search before any CPU search initializes native state.
+            if (args.Contains("--gpu"))
+            {
+                CudaRegression.Run();
+                CheckGpuCancellation();
+                Console.WriteLine("CUDA search, partition and cancellation regression tests passed.");
+            }
+            CheckSearch();
+            CheckObservations();
+            CheckData();
+            RaidRegression.Run();
+            FormRegression.Run();
+            var converter = args.FirstOrDefault(arg => !arg.StartsWith("--", StringComparison.Ordinal));
+            if (converter != null) CheckConverter(converter);
+            Console.WriteLine("Managed search, IV, WinForms and data regression tests passed.");
+            if (args.Contains("--full-cpu")) CudaRegression.CheckFullSearches(false);
         }
 
         private static void Require(bool condition, string failure)

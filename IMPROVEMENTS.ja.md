@@ -89,3 +89,9 @@ Release の x64 CPU・x64 CUDA・x86 CPU、および Debug の x64 CPU で回帰
 python tests/verify_search.py OneStar/bin/Release/x64-cpu/OneStarCalculatorLib.dll
 python tests/verify_search.py OneStar/bin/Release/x64/OneStarCalculatorLib.dll --gpu
 ```
+
+## v1.10 の配布物
+
+- `.\build.ps1` は Release の GPU 対応 64 ビット版をプロジェクト直下の `build\` に作成する。配布内容は `data\`（JSON 6件）、`OneStar.exe`、`OneStarCalculatorLib.dll`、CUDA ランタイム DLL。C# 側の依存 DLL 5個を EXE に埋め込み、計算 DLL が実際に参照する名前で CUDA ランタイムを同梱する。CUDA 11.5 では `cudart64_110.dll`。[配布スクリプト](build.ps1)
+- `-Test` と `-GpuTest` は、配布候補を一時ディレクトリにコピーし、開発用 DLL を置かずにフォーム、CPU 検索、データを検証する。読み込まれた CUDA DLL のパスも照合する。GPU をプロセスから隠した CPU 回帰に成功し、GPU 実機では5値の `0000000000000123` と6値の `FA13E146EABEE283` を全探索で回収した。配布版の EXE 自体も、CUDA Toolkit を PATH から外して別の作業ディレクトリから起動し、v1.10 のメイン画面と正常終了を確認した。[配布物の回帰テスト](tests/Test-Package.ps1)
+- テストを指定した場合は成功後に `build\` を入れ替える。GPU を隠して意図的に `-GpuTest` を失敗させた場合も、CPU 専用の開発ビルドを実行した場合も、直前の配布物が保たれることを確認した。
