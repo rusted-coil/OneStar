@@ -23,6 +23,61 @@ namespace OneStar
 			}
 		}
 
+		// 4日目の2つの観測が共有する、連続した下位5ビットを取り出す。
+		public static bool TryBuildTarget(int[] first, int firstFixed, int secondFixed, int[] second, out int[] target)
+		{
+			target = null;
+			if (first == null || first.Length != 6 || (firstFixed != 2 && firstFixed != 3)
+				|| secondFixed <= firstFixed || secondFixed > 4 || (second != null && second.Length != 6))
+				return false;
+
+			var fixedSlots = new bool[6];
+			var firstRolls = new List<int>(6);
+			for (int stat = 0; stat < 6; ++stat)
+			{
+				if (first[stat] < 0 || first[stat] > 31)
+					return false;
+				fixedSlots[stat] = first[stat] == 31;
+				if (!fixedSlots[stat])
+					firstRolls.Add(first[stat]);
+			}
+			if (firstRolls.Count != 6 - firstFixed)
+				return false;
+
+			int fixedCount = firstFixed;
+			int used = 0;
+			while (fixedCount < secondFixed && used < firstRolls.Count)
+			{
+				int slot = firstRolls[used++] & 7;
+				if (slot < 6 && !fixedSlots[slot])
+				{
+					fixedSlots[slot] = true;
+					++fixedCount;
+				}
+			}
+			int needed = 8 - firstFixed;
+			if (fixedCount != secondFixed || used + 6 - secondFixed < needed)
+				return false;
+			if (second == null)
+				return true;
+
+			var rolls = new List<int>(firstRolls.GetRange(0, used));
+			for (int stat = 0; stat < 6; ++stat)
+			{
+				int iv = second[stat];
+				if (iv < 0 || iv > 31 || (fixedSlots[stat] && iv != 31))
+					return false;
+				if (!fixedSlots[stat])
+				{
+					if (rolls.Count < firstRolls.Count && iv != firstRolls[rolls.Count])
+						return false;
+					rolls.Add(iv);
+				}
+			}
+			target = rolls.GetRange(0, needed).ToArray();
+			return true;
+		}
+
 		// 性格リストをコンボボックスにセット
 		public static void SetNatureComboBox(ComboBox comboBox)
 		{

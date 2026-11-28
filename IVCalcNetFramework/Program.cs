@@ -142,6 +142,12 @@ namespace IVCalcNetFramework
 
         public static List<List<int>> getIVs(int level, int oneStarNature, int character, List<int> stats, List<int> statEVs, List<int> baseValues)
         {
+            return getIVs(level, oneStarNature, character, stats, statEVs, baseValues, 0);
+        }
+
+        public static List<List<int>> getIVs(int level, int oneStarNature, int character, List<int> stats, List<int> statEVs, List<int> baseValues, int guaranteedIvs)
+        {
+            if (guaranteedIvs < 0 || guaranteedIvs > 6) throw new ArgumentOutOfRangeException(nameof(guaranteedIvs));
             int nature = OneStarNatures[oneStarNature];
             var best = characteristic(character);
             var candidates = new List<List<int>>(6);
@@ -152,7 +158,7 @@ namespace IVCalcNetFramework
                 for (int iv = 0; iv <= 31; ++iv)
                 {
                     if (calculateStat(level, nature, stat, iv, ev, baseValues[stat]) == stats[stat]
-                        && (stat != best.Item1 || iv % 5 == best.Item2))
+                        && (stat != best.Item1 || (guaranteedIvs == 0 ? iv % 5 == best.Item2 : iv == 31)))
                         matches.Add(iv);
                 }
                 if (matches.Count == 0)
@@ -160,6 +166,15 @@ namespace IVCalcNetFramework
                         calculateStat(level, nature, stat, 0, ev, baseValues[stat]),
                         calculateStat(level, nature, stat, 31, ev, baseValues[stat]));
                 candidates.Add(matches);
+            }
+
+            if (guaranteedIvs > 0)
+            {
+                var possible = candidates.Where(values => values.Contains(31)).ToList();
+                if (possible.Count < guaranteedIvs)
+                    throw new StatException("Too few perfect IVs", best.Item1, guaranteedIvs, possible.Count);
+                if (possible.Count == guaranteedIvs)
+                    foreach (var values in possible) values.RemoveAll(iv => iv != 31);
             }
 
             int minBest = candidates.Max(values => values[0]);

@@ -1,13 +1,14 @@
 ﻿using System;
 using OneStarCalculator;
 using System.Windows.Forms;
+using System.Threading;
 using System.Threading.Tasks;
 using System.IO;
 using System.Collections.Generic;
 using IVCalcNetFramework;
 using System.Linq;
 using PKHeX_Raid_Plugin;
-using System.Net;
+using System.Net.Http;
 using PKHeX.Core;
 
 namespace OneStar
@@ -27,9 +28,10 @@ namespace OneStar
 
 		// 環境設定
 		Preferences m_Preferences;
+		readonly Action<string> m_ReportError;
 
 		// 巣穴データ
-		readonly RaidData c_RaidData = new RaidData();
+		readonly RaidData c_RaidData;
 
 		// 現在の巣穴データ
 		int m_CurrentDenIndex = -2;
@@ -91,15 +93,18 @@ namespace OneStar
 		int m_is2VEnable = -1;
 		int m_is3VEnable = -1;
 
-		Star35PanelMode.ModeType Get35Mode()
+		Star35PanelMode.ModeType? Get35Mode()
 		{
-			return (f_ComboBoxModeSelector_35.SelectedItem as Star35PanelMode).Mode;
+			return (f_ComboBoxModeSelector_35.SelectedItem as Star35PanelMode)?.Mode;
 		}
 
-		public MainForm()
+		public MainForm() : this(AppFiles.UserDirectory) { }
+
+		internal MainForm(string userDirectory, Action<string> reportError = null)
 		{
+			m_ReportError = reportError;
 			// 設定の読み込み
-			m_Preferences = new Preferences();
+			m_Preferences = new Preferences(userDirectory);
 			if (!m_Preferences.Deserialize())
 			{
 				m_Preferences.Initialize();
@@ -108,11 +113,23 @@ namespace OneStar
 			// 言語の初期化
 			if (!Messages.Initialize(m_Preferences.Language))
 			{
-				MessageBox.Show("言語ファイルの読み込みに失敗しました。\n----------\n" + Messages.ErrorText, "エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				CreateErrorDialog("言語ファイルの読み込みに失敗しました。\n----------\n" + Messages.ErrorText);
 				IsInitialized = false;
 				return;
 			}
 
+			m_Preferences.SaveError += ex => CreateErrorDialog(ex.Message);
+			try
+			{
+				c_RaidData = new RaidData(userDirectory);
+			}
+			catch (Exception ex)
+			{
+				CreateErrorDialog(ex.Message);
+				return;
+			}
+
+			if (c_RaidData.EventLoadWarning != null) CreateErrorDialog(c_RaidData.EventLoadWarning);
 			IVCalcNetFramework.IVCalculator.loadData();
 
 			InitializeComponent();
@@ -129,14 +146,19 @@ namespace OneStar
 #if _X86
 			CreateErrorDialog(Messages.Instance.ErrorMessage["GpuError32bit"]);
 			return false;
-#endif
-			// CUDAに使用できるデバイス
-			if (SeedSearcher.GetCudaDeviceCount() <= 0)
+#else
+			try
 			{
+				if (SeedSearcher.GetCudaDeviceCount() > 0)
+					return true;
 				CreateErrorDialog(Messages.Instance.ErrorMessage["NoCudaDevice"]);
-				return false;
 			}
-			return true;
+			catch (Exception ex)
+			{
+				CreateErrorDialog(ex.GetBaseException().Message);
+			}
+			return false;
+#endif
 		}
 
 		void InitializeComboBox()
@@ -408,7 +430,10 @@ namespace OneStar
 
 		void CreateErrorDialog(string text)
 		{
-			MessageBox.Show(text, Messages.Instance.ErrorMessage["DialogTitle"], MessageBoxButtons.OK, MessageBoxIcon.Error);
+			if (m_ReportError != null)
+				m_ReportError(text);
+			else
+				MessageBox.Show(text, Messages.Instance?.ErrorMessage["DialogTitle"] ?? "エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
 		}
 
 		void SetCheckResult(int result)
@@ -448,490 +473,205 @@ namespace OneStar
 			RefreshPokemonComboBox();
 		}
 
-		// 個体値チェックボタン
+		// 入力済みの各観測を、条件を登録する前にまとめて検証する。
+		class Observation
+		{
+			public RaidData.Pokemon Pokemon;
+			public int[] Ivs;
+			public int Ability;
+			public int Nature;
+			public int Characteristic;
+
+			public void Register(SeedSearcher searcher, int index)
+			{
+				searcher.SetCondition(index, Ivs[0], Ivs[1], Ivs[2], Ivs[3], Ivs[4], Ivs[5],
+					Ability, Nature, Pokemon.NatureTableId, Characteristic,
+					Pokemon.IsFixedGender, Pokemon.Ability, Pokemon.FlawlessIvs);
+			}
+		}
+
+		bool TryReadIvs(int index, out int[] ivs)
+		{
+			ivs = new int[6];
+			for (int i = 0; i < ivs.Length; ++i)
+			{
+				if (!int.TryParse(m_PokemonInfo[index].TextBoxIvs[i].Text, out ivs[i]) || ivs[i] < 0 || ivs[i] > 31)
+				{
+					CreateErrorDialog(Messages.Instance.ErrorMessage["IvsFormat"]);
+					return false;
+				}
+			}
+			return true;
+		}
+
+		bool CheckFirstIvs(int[] ivs, int expected)
+		{
+			if (ivs.Count(iv => iv == 31) == expected)
+				return true;
+			string key = expected == 1 ? "IvsStrict1" : expected == 2 ? "IvsStrict351_2V" : "IvsStrict351_3V";
+			CreateErrorDialog(Messages.Instance.ErrorMessage[key]);
+			return false;
+		}
+
 		private void f_ButtonIvsCheck_Click(object sender, EventArgs e)
 		{
-			bool isCheckFailed = false;
-			string errorText = "";
-
-			// フォームから必要な情報を取得
-			int[] ivs = new int[6];
-			for (int i = 0; i < 6; ++i)
-			{
-				try
-				{
-					ivs[i] = int.Parse(m_PokemonInfo[3].TextBoxIvs[i].Text);
-				}
-				catch (Exception)
-				{
-					// エラー
-					errorText = Messages.Instance.ErrorMessage["IvsFormat"];
-					isCheckFailed = true;
-				}
-				if (ivs[i] < 0 || ivs[i] > 31)
-				{
-					// エラー
-					errorText = Messages.Instance.ErrorMessage["IvsFormat"];
-					isCheckFailed = true;
-				}
-			}
-			if (isCheckFailed)
-			{
-				CreateErrorDialog(errorText);
+			var mode = Get35Mode();
+			if (!mode.HasValue || !TryReadIvs(3, out int[] ivs))
 				return;
-			}
+			int fixedCount = mode == Star35PanelMode.ModeType.From2V ? 2 : 3;
+			if (!CheckFirstIvs(ivs, fixedCount))
+				return;
 
-			// 1匹目はVが2or3箇所じゃないとエラー
-			int strict = (Get35Mode() == Star35PanelMode.ModeType.From3V ? 3 : 2);
-			int c = 0;
-			for (int i = 0; i < 6; ++i)
-			{
-				if (ivs[i] == 31)
-				{
-					++c;
-				}
-			}
-			if (c != strict)
-			{
-				// エラー
-				if (strict == 3)
-				{
-					CreateErrorDialog(Messages.Instance.ErrorMessage["IvsStrict351_3V"]);
-					return;
-				}
-				else
-				{
-					CreateErrorDialog(Messages.Instance.ErrorMessage["IvsStrict351_2V"]);
-					return;
-				}
-			}
-
-			// 遺伝箇所チェック
-			bool[] possible = { false, false, false, false, false };
-			bool[] vFlag = { false, false, false, false, false, false };
-			int fixedCount = 0;
-			for (int i = 0; i < 6; ++i)
-			{
-				if (ivs[i] == 31)
-				{
-					vFlag[i] = true;
-					++fixedCount;
-				}
-			}
-
-			// 2V+3Vor4Vで6個確定
-			// 3V+4Vで5個確定
-			int needNumber = (Get35Mode() == Star35PanelMode.ModeType.From2V ? 6 : 5);
-
-			for (int vCount = fixedCount + 1; vCount <= 4; ++vCount)
-			{
-				c = fixedCount;
-				int used = fixedCount;
-				for (int i = 0; i < 6; ++i)
-				{
-					vFlag[i] = (ivs[i] == 31);
-				}
-				// 普通に個体値生成をやってみる
-				for (int i = 0; i < 6; ++i)
-				{
-					if (ivs[i] != 31)
-					{
-						++used;
-						int vPos = ivs[i] % 8;
-						if (vPos < 6 && vFlag[vPos] == false)
-						{
-							vFlag[vPos] = true;
-							++c;
-							if (c == vCount) // 遺伝終わり
-							{
-								// 未知の部分が連続してneedNumber以上
-								if ((6 - vCount) - (6 - used) + (6 - fixedCount) >= needNumber)
-								{
-									possible[vCount] = true;
-								}
-								break;
-							}
-						}
-					}
-				}
-			}
-
-			if (possible[3] && possible[4])
-			{
-				SetCheckResult(7);
-			}
-			else if (possible[3])
-			{
-				SetCheckResult(3);
-			}
-			else if (possible[4])
-			{
-				SetCheckResult(4);
-			}
-			else
-			{
-				SetCheckResult(1);
-			}
+			bool three = PokemonFormUtility.TryBuildTarget(ivs, fixedCount, 3, null, out _);
+			bool four = PokemonFormUtility.TryBuildTarget(ivs, fixedCount, 4, null, out _);
+			SetCheckResult(three && four ? 7 : three ? 3 : four ? 4 : 1);
 		}
 
-		// 検索開始ボタン
-		private void ButtonStartSearch_Click(object sender, EventArgs e)
+		bool TryReadObservation(int index, out Observation observation)
 		{
-			// ★3～5
-			if (f_TabControlMain.SelectedIndex == 0)
+			observation = null;
+			var form = m_PokemonInfo[index];
+			var pokemon = form.ComboBoxName.SelectedItem as RaidData.Pokemon;
+			var ability = form.ComboBoxAbility.SelectedItem as PokemonFormUtility.AbilityItem;
+			if (pokemon == null || ability == null)
 			{
-				SeedSearch35();
+				CreateErrorDialog(Messages.Instance.ErrorMessage["InvalidPokemon"]);
+				return false;
 			}
-			// ★1～2
-			else if (f_TabControlMain.SelectedIndex == 1)
+			if (!TryReadIvs(index, out int[] ivs))
+				return false;
+			if (ivs.Count(iv => iv == 31) < pokemon.FlawlessIvs)
 			{
-				SeedSearch12();
+				CreateErrorDialog(Messages.Instance.ErrorMessage["IvsStrict"]);
+				return false;
 			}
-			else
+			int characteristic = Messages.Instance.Characteristic[form.ComboBoxCharacteristic.Text];
+			// 個性の順序は H A B S C D、個体値の入力順は H A B C D S。
+			int stat = IVCalculator.characteristic(characteristic).Item1;
+			if (pokemon.FlawlessIvs > 0 && ivs[stat] != 31)
+			{
+				CreateErrorDialog(Messages.Instance.ErrorMessage["CharacteristicMismatch"]);
+				return false;
+			}
+			observation = new Observation {
+				Pokemon = pokemon, Ivs = ivs, Ability = ability.Type,
+				Nature = Messages.Instance.Nature[form.ComboBoxNature.Text], Characteristic = characteristic
+			};
+			return true;
+		}
+
+		private async void ButtonStartSearch_Click(object sender, EventArgs e)
+		{
+			if (m_Operation != null)
+			{
+				m_Operation.Cancel();
+				return;
+			}
+			if (f_TabControlMain.SelectedIndex != 0 && f_TabControlMain.SelectedIndex != 1)
 			{
 				CreateErrorDialog(Messages.Instance.ErrorMessage["NotSearchTab"]);
-			}
-		}
-
-		// ★1～2検索
-		void SeedSearch12()
-		{
-			bool isCheckFailed = false;
-			string errorText = "";
-
-			bool isEnableThird = f_CheckBoxThirdEnable.Checked;
-
-			// フォームから必要な情報を取得
-			RaidData.Pokemon[] pokemonData = new RaidData.Pokemon[3];
-			for (int i = 0; i < 3; ++i)
-			{
-				pokemonData[i] = m_PokemonInfo[i].ComboBoxName.SelectedItem as RaidData.Pokemon;
-			}
-
-			int[] ivs = new int[18];
-			for (int i = 0; i < (isEnableThird ? 18 : 12); ++i)
-			{
-				try
-				{
-					ivs[i] = int.Parse(m_PokemonInfo[i / 6].TextBoxIvs[i % 6].Text);
-				}
-				catch (Exception)
-				{
-					// エラー
-					errorText = Messages.Instance.ErrorMessage["IvsFormat"];
-					isCheckFailed = true;
-					break;
-				}
-				if (ivs[i] < 0 || ivs[i] > 31)
-				{
-					// エラー
-					errorText = Messages.Instance.ErrorMessage["IvsFormat"];
-					isCheckFailed = true;
-					break;
-				}
-			}
-
-			if (isCheckFailed)
-			{
-				CreateErrorDialog(errorText);
 				return;
 			}
-
-			// V箇所が足りなかったらエラー
-			for (int a = 0; a < (isEnableThird ? 3 : 2); ++a)
+			if (!int.TryParse(f_TextBoxRerollsLower.Text, out int min) || !int.TryParse(f_TextBoxRerollsUpper.Text, out int max)
+				|| min < 0 || min > max)
 			{
-				int c = 0;
-				for (int b = 0; b < 6; ++b)
-				{
-					if (ivs[a * 6 + b] == 31)
-					{
-						++c;
-					}
-				}
-				// 1匹目は1Vじゃないとエラー
-				if (a == 0 && c != 1)
-				{
-					// エラー
-					CreateErrorDialog(Messages.Instance.ErrorMessage["IvsStrict1"]);
-					return;
-				}
-				if (c < pokemonData[a].FlawlessIvs)
-				{
-					// エラー
-					CreateErrorDialog(Messages.Instance.ErrorMessage["IvsStrict"]);
-					return;
-				}
-			}
-
-			// 計算準備
-			SeedSearcher searcher = new SeedSearcher(SeedSearcher.Mode.Star12);
-
-			// 条件をセット
-			for (int i = 0; i < (isEnableThird ? 3 : 2); ++i)
-			{
-				var pokemonInfo = m_PokemonInfo[i];
-				var pokemon = pokemonData[i];
-
-				int ability = (pokemonInfo.ComboBoxAbility.SelectedItem as PokemonFormUtility.AbilityItem).Type;
-				int nature = Messages.Instance.Nature[pokemonInfo.ComboBoxNature.Text];
-				int natureTableId = pokemon.NatureTableId;
-				bool noGender = pokemon.IsFixedGender;
-				int abilityFlag = pokemon.Ability;
-				int characteristic = Messages.Instance.Characteristic[pokemonInfo.ComboBoxCharacteristic.Text];
-				int flawlessIvs = pokemon.FlawlessIvs;
-				
-				SeedSearcher.Set12Condition(
-					i,
-					ivs[i * 6],
-					ivs[i * 6 + 1],
-					ivs[i * 6 + 2],
-					ivs[i * 6 + 3],
-					ivs[i * 6 + 4],
-					ivs[i * 6 + 5],
-					ability, nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
-			}
-
-			// 計算開始
-			SearchImpl(searcher);
-		}
-
-		// ★3～5検索
-		void SeedSearch35()
-		{
-			bool isCheckFailed = false;
-			string errorText = "";
-
-			// フォームから必要な情報を取得
-			RaidData.Pokemon[] pokemonData = new RaidData.Pokemon[3];
-			for (int i = 0; i < 3; ++i)
-			{
-				pokemonData[i] = m_PokemonInfo[3 + i].ComboBoxName.SelectedItem as RaidData.Pokemon;
-			}
-
-			int[] ivs = new int[18];
-			for (int i = 0; i < 18; ++i)
-			{
-				try
-				{
-					ivs[i] = int.Parse(m_PokemonInfo[3 + i / 6].TextBoxIvs[i % 6].Text);
-				}
-				catch (Exception)
-				{
-					// エラー
-					errorText = Messages.Instance.ErrorMessage["IvsFormat"];
-					isCheckFailed = true;
-				}
-				if (ivs[i] < 0 || ivs[i] > 31)
-				{
-					// エラー
-					errorText = Messages.Instance.ErrorMessage["IvsFormat"];
-					isCheckFailed = true;
-				}
-			}
-
-			if (isCheckFailed)
-			{
-				CreateErrorDialog(errorText);
+				CreateErrorDialog(Messages.Instance.ErrorMessage["RerollRange"]);
 				return;
 			}
-
-			// V箇所が足りなかったらエラー
-			int strict = (Get35Mode() == Star35PanelMode.ModeType.From3V ? 3 : 2);
-			for (int a = 0; a < 3; ++a)
+			await RunOperation(async token =>
 			{
-				int c = 0;
-				for (int b = 0; b < 6; ++b)
-				{
-					if (ivs[a * 6 + b] == 31)
-					{
-						++c;
-					}
-				}
-				// 1匹目はVが2or3箇所じゃないとエラー
-				if (a == 0 && c != strict)
-				{
-					// エラー
-					if (strict == 3)
-					{
-						CreateErrorDialog(Messages.Instance.ErrorMessage["IvsStrict351_3V"]);
+				bool star35 = f_TabControlMain.SelectedIndex == 0;
+				int first = star35 ? 3 : 0;
+				var observations = new Observation[star35 || f_CheckBoxThirdEnable.Checked ? 3 : 2];
+				for (int i = 0; i < observations.Length; ++i)
+					if (!TryReadObservation(first + i, out observations[i]))
 						return;
-					}
-					else
-					{
-						CreateErrorDialog(Messages.Instance.ErrorMessage["IvsStrict351_2V"]);
-						return;
-					}
-				}
-				if (c < pokemonData[a].FlawlessIvs)
-				{
-					// エラー
-					CreateErrorDialog(Messages.Instance.ErrorMessage["IvsStrict"]);
+
+				int firstFixed = star35 ? observations[0].Pokemon.FlawlessIvs : 1;
+				if (!CheckFirstIvs(observations[0].Ivs, firstFixed))
 					return;
-				}
-			}
-
-			// 計算準備
-			var mode = Get35Mode();
-			SeedSearcher.Mode searchMode;
-			if (m_Preferences.IsUseGpu)
-			{
-				searchMode = SeedSearcher.Mode.Cuda35;
-				SeedSearcher.CudaInitialize();
-			}
-			else
-			{
-				searchMode = (mode == Star35PanelMode.ModeType.From2V ? SeedSearcher.Mode.Star35_6 : SeedSearcher.Mode.Star35_5);
-			}
-			SeedSearcher searcher = new SeedSearcher(searchMode);
-
-			// 条件をセット
-			for (int i = 0; i < 3; ++i)
-			{
-				var pokemonInfo = m_PokemonInfo[3 + i];
-				var pokemon = pokemonData[i];
-
-				int ability = (pokemonInfo.ComboBoxAbility.SelectedItem as PokemonFormUtility.AbilityItem).Type;
-				int nature = Messages.Instance.Nature[pokemonInfo.ComboBoxNature.Text];
-				int natureTableId = pokemon.NatureTableId;
-				bool noGender = pokemon.IsFixedGender;
-				int abilityFlag = pokemon.Ability;
-				int characteristic = Messages.Instance.Characteristic[pokemonInfo.ComboBoxCharacteristic.Text];
-				int flawlessIvs = pokemon.FlawlessIvs;
-
-				if (m_Preferences.IsUseGpu)
+				var mode = SeedSearcher.Mode.Star12;
+				int[] target = null;
+				if (star35)
 				{
-					SeedSearcher.SetCudaCondition(
-						i,
-						ivs[i * 6],
-						ivs[i * 6 + 1],
-						ivs[i * 6 + 2],
-						ivs[i * 6 + 3],
-						ivs[i * 6 + 4],
-						ivs[i * 6 + 5],
-						ability, nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
+					if (!PokemonFormUtility.TryBuildTarget(observations[0].Ivs, firstFixed,
+						observations[1].Pokemon.FlawlessIvs, observations[1].Ivs, out target))
+					{
+						CreateErrorDialog(Messages.Instance.ErrorMessage["InsufficientTarget"]);
+						return;
+					}
+					mode = m_Preferences.IsUseGpu ? SeedSearcher.Mode.Cuda35 :
+						(firstFixed == 2 ? SeedSearcher.Mode.Star35_6 : SeedSearcher.Mode.Star35_5);
 				}
-				else
+				var searcher = new SeedSearcher(mode);
+				for (int i = 0; i < observations.Length; ++i)
+					observations[i].Register(searcher, i);
+				if (star35)
 				{
-					SeedSearcher.Set35Condition(
-						i,
-						ivs[i * 6],
-						ivs[i * 6 + 1],
-						ivs[i * 6 + 2],
-						ivs[i * 6 + 3],
-						ivs[i * 6 + 4],
-						ivs[i * 6 + 5],
-						ability, nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
+					searcher.SetTargetCondition(target);
+					searcher.CudaLoopPartition = m_Preferences.GpuLoop + (firstFixed == 2 ? 1 : 0);
 				}
-			}
-
-			// 遺伝箇所チェック
-			{
-				int vCount = pokemonData[1].FlawlessIvs;
-
-				bool[] vFlag = { false, false, false, false, false, false };
-				for (int i = 0; i < 6; ++i)
-				{
-					if (ivs[i] == 31)
-					{
-						vFlag[i] = true;
-					}
-				}
-				int c = (mode == Star35PanelMode.ModeType.From3V ? 3 : 2);
-				int[] conditionIv = new int[6];
-				int cursor = 0;
-				for (int i = 0; i < 6; ++i)
-				{
-					if (ivs[i] != 31)
-					{
-						conditionIv[cursor++] = ivs[i];
-						int vPos = ivs[i] % 8;
-						if (vPos < 6 && vFlag[vPos] == false)
-						{
-							vFlag[vPos] = true;
-							++c;
-							if (c == vCount) // 遺伝終わり
-							{
-								break;
-							}
-						}
-					}
-				}
-
-				// 条件ベクトルを求める
-				c = 0;
-				for (int i = 0; i < 6; ++i)
-				{
-					if (vFlag[i] == false)
-					{
-						conditionIv[cursor++] = ivs[i + 6];
-						if (cursor == 6)
-						{
-							break;
-						}
-					}
-				}
-
-				if (mode == Star35PanelMode.ModeType.From2V)
-				{
-					if (m_Preferences.IsUseGpu)
-					{
-						searcher.CudaLoopPartition = m_Preferences.GpuLoop + 1;
-						SeedSearcher.SetCudaTargetCondition6(conditionIv[0], conditionIv[1], conditionIv[2], conditionIv[3], conditionIv[4], conditionIv[5]);
-					}
-					else
-					{
-						SeedSearcher.SetTargetCondition6(conditionIv[0], conditionIv[1], conditionIv[2], conditionIv[3], conditionIv[4], conditionIv[5]);
-					}
-				}
-				else if (mode == Star35PanelMode.ModeType.From3V)
-				{
-					if (m_Preferences.IsUseGpu)
-					{
-						searcher.CudaLoopPartition = m_Preferences.GpuLoop;
-						SeedSearcher.SetCudaTargetCondition5(conditionIv[0], conditionIv[1], conditionIv[2], conditionIv[3], conditionIv[4]);
-					}
-					else
-					{
-						SeedSearcher.SetTargetCondition5(conditionIv[0], conditionIv[1], conditionIv[2], conditionIv[3], conditionIv[4]);
-					}
-				}
-			}
-
-			// 計算開始
-			SearchImpl(searcher);
+				await SearchImpl(searcher, min, max, token);
+			});
 		}
 
-		public void ReportProgress(int permille)
+		CancellationTokenSource m_Operation;
+		bool m_CloseAfterOperation;
+
+		protected override void OnFormClosing(FormClosingEventArgs e)
 		{
-			f_ButtonStartSearch.Text = Messages.Instance.SystemLabel["Searching"] + $" {permille / 10.0f:0.0}%";
+			if (m_Operation != null)
+			{
+				e.Cancel = true;
+				m_CloseAfterOperation = true;
+				m_Operation.Cancel();
+			}
+			base.OnFormClosing(e);
+		}
+
+		async Task RunOperation(Func<CancellationToken, Task> run)
+		{
+			if (m_Operation != null)
+				return;
+			using (var operation = new CancellationTokenSource())
+			{
+				m_Operation = operation;
+				menuStrip1.Enabled = false;
+				groupBox1.Enabled = false;
+				f_TabControlMain.Enabled = false;
+				f_ButtonStartSearch.Text = Messages.Instance.SystemLabel["CancelOperation"];
+				try
+				{
+					await run(operation.Token);
+				}
+				catch (OperationCanceledException) when (operation.IsCancellationRequested) { }
+				catch (Exception ex)
+				{
+					CreateErrorDialog(ex.GetBaseException().Message);
+				}
+				finally
+				{
+					m_Operation = null;
+					menuStrip1.Enabled = true;
+					groupBox1.Enabled = true;
+					f_TabControlMain.Enabled = true;
+					f_ButtonStartSearch.Text = Messages.Instance.SystemLabel["StartSearch"];
+				}
+			}
+			if (m_CloseAfterOperation)
+				Close();
+		}
+
+		private void ReportProgress(int permille)
+		{
+			f_ButtonStartSearch.Text = Messages.Instance.SystemLabel["CancelOperation"] + $" {permille / 10.0f:0.0}%";
 		}
 
 		// 検索処理共通
-		async void SearchImpl(SeedSearcher searcher, bool isTest = false, int testRerolls = 0, UInt64 testSeed = 0)
+		async Task SearchImpl(SeedSearcher searcher, int minRerolls, int maxRerolls, CancellationToken token, ulong? testSeed = null)
 		{
-			int minRerolls = 0;
-			int maxRerolls = 3;
-			if (isTest)
-			{
-				minRerolls = testRerolls;
-				maxRerolls = testRerolls;
-			}
-			else
-			{
-				try
-				{
-					minRerolls = int.Parse(f_TextBoxRerollsLower.Text);
-					maxRerolls = int.Parse(f_TextBoxRerollsUpper.Text);
-				}
-				catch (Exception)
-				{ }
-			}
-			bool isEnableStop = (isTest ? false : f_CheckBoxStop.Checked);
-
-			// ボタンを無効化
-			f_ButtonStartSearch.Enabled = false;
-			f_ButtonStartSearch.Text = Messages.Instance.SystemLabel["Searching"];
-			f_ButtonStartSearch.BackColor = System.Drawing.Color.WhiteSmoke;
+			bool isTest = testSeed.HasValue;
+			bool isEnableStop = !isTest && f_CheckBoxStop.Checked;
 
 			// 時間計測
 			bool isShowResultTime = f_CheckBoxShowResultTime.Checked;
@@ -942,10 +682,10 @@ namespace OneStar
 				stopWatch.Start();
 			}
 
-			var p = new Progress<int>(ReportProgress);
+			var p = new Progress<int>(value => { if (m_Operation?.Token == token && !token.IsCancellationRequested) ReportProgress(value); });
 			await Task.Run(() =>
 			{
-				searcher.Calculate(isEnableStop, minRerolls, maxRerolls, p);
+				searcher.Calculate(isEnableStop, minRerolls, maxRerolls, p, token);
 			});
 
 			if (stopWatch != null)
@@ -953,9 +693,7 @@ namespace OneStar
 				stopWatch.Stop();
 			}
 
-			f_ButtonStartSearch.Enabled = true;
-			f_ButtonStartSearch.Text = Messages.Instance.SystemLabel["StartSearch"];
-			f_ButtonStartSearch.BackColor = System.Drawing.Color.GreenYellow;
+			token.ThrowIfCancellationRequested();
 
 
 			// テストモード
@@ -1005,16 +743,16 @@ namespace OneStar
 				f_TabControlMain.SelectedIndex = 2;
 
 				// 見つかったらリスト出力
-				ListGenerate();
+				await ListGenerate(token);
 			}
 		}
 
-		private void f_ButtonListGenerate_Click(object sender, EventArgs e)
+		private async void f_ButtonListGenerate_Click(object sender, EventArgs e)
 		{
-			ListGenerate();
+			await RunOperation(ListGenerate);
 		}
 
-		void ListGenerate()
+		async Task ListGenerate(CancellationToken token)
 		{
 			// パラメータを取得
 			UInt64 denSeed = 0;
@@ -1029,14 +767,8 @@ namespace OneStar
 				return;
 			}
 
-			int maxFrameCount = 0;
-			try
+			if (!int.TryParse(f_TextBoxMaxFrame.Text, out int maxFrameCount) || maxFrameCount < 0)
 			{
-				maxFrameCount = int.Parse(f_TextBoxMaxFrame.Text);
-			}
-			catch (Exception)
-			{
-				// エラー
 				CreateErrorDialog(Messages.Instance.ErrorMessage["MaxFrameFormat"]);
 				return;
 			}
@@ -1046,6 +778,11 @@ namespace OneStar
 
 			var pokemon = f_ComboBoxPokemon_List.SelectedItem as RaidData.Pokemon;
 
+			if (pokemon == null)
+			{
+				CreateErrorDialog(Messages.Instance.ErrorMessage["InvalidPokemon"]);
+				return;
+			}
 			bool isShinyCheck = f_CheckBoxListShiny.Checked;
 
 			bool isShowSeed = f_CheckBoxShowSeed.Checked;
@@ -1053,7 +790,7 @@ namespace OneStar
 			bool isShowAbilityName = f_CheckBoxShowAbilityName.Checked;
 
 			ListGenerator listGenerator = new ListGenerator(denSeed, maxFrameCount, pokemon, isShinyCheck, isShowSeed, isShowEc, isShowAbilityName);
-			listGenerator.Generate();
+			await Task.Run(() => listGenerator.Generate(token), token);
 		}
 
 #region 言語設定変更
@@ -1090,6 +827,14 @@ namespace OneStar
 		}
 		void ChangeLanguage(bool isFirst, Language language)
 		{
+			var previous = Messages.Instance;
+			// 言語のロード
+			if (!isFirst && !Messages.Initialize(language))
+			{
+				CreateErrorDialog("言語ファイルの読み込みに失敗しました。\n----------\n" + Messages.ErrorText);
+				return;
+			}
+
 			// コンボボックスは一旦値を退避してセット
 			int modeIndex = 0;
 			int[] nature = new int[6];
@@ -1103,13 +848,12 @@ namespace OneStar
 			if (!isFirst)
             {
 				modeIndex = f_ComboBoxModeSelector_35.SelectedIndex;
-				f_ComboBoxModeSelector_35.Items.Clear();
 
 				for (int i = 0; i < 6; ++i)
 				{
 					pokemon[i] = m_PokemonInfo[i].ComboBoxName.SelectedIndex;
-					nature[i] = Messages.Instance.Nature[m_PokemonInfo[i].ComboBoxNature.Text];
-					characteristic[i] = Messages.Instance.Characteristic[m_PokemonInfo[i].ComboBoxCharacteristic.Text];
+					nature[i] = previous.Nature[m_PokemonInfo[i].ComboBoxNature.Text];
+					characteristic[i] = previous.Characteristic[m_PokemonInfo[i].ComboBoxCharacteristic.Text];
 					abilityIndex[i] = m_PokemonInfo[i].ComboBoxAbility.SelectedIndex;
 
 					m_PokemonInfo[i].ComboBoxName.Items.Clear();
@@ -1118,8 +862,9 @@ namespace OneStar
 					m_PokemonInfo[i].ComboBoxAbility.Items.Clear();
 				}
 				pokemon[6] = f_ComboBoxPokemon_List.SelectedIndex;
+				f_ComboBoxModeSelector_35.Items.Clear();
 
-				denIndex = Messages.Instance.Den[f_ComboBoxDenName.Text];
+				denIndex = previous.Den[f_ComboBoxDenName.Text];
 				f_ComboBoxDenName.Items.Clear();
 
 				versionIndex = f_ComboBoxGameVersion.SelectedIndex;
@@ -1127,13 +872,6 @@ namespace OneStar
 
 				rarityIndex = f_ComboBoxRarity.SelectedIndex;
 				f_ComboBoxRarity.Items.Clear();
-			}
-
-			// 言語のロード
-			if (!Messages.Initialize(language))
-			{
-				MessageBox.Show("言語ファイルの読み込みに失敗しました。\n----------\n" + Messages.ErrorText, "エラー", MessageBoxButtons.OK, MessageBoxIcon.Error);
-				return;
 			}
 
 			// 設定変更
@@ -1299,13 +1037,13 @@ namespace OneStar
 
 			if (isFirst)
 			{
-				f_ComboBoxModeSelector_35.SelectedIndex = modeIndex;
+				f_ComboBoxModeSelector_35.SelectedIndex = Math.Min(modeIndex, f_ComboBoxModeSelector_35.Items.Count - 1);
 
 				for (int a = 0; a < 6; ++a)
 				{
-					m_PokemonInfo[a].ComboBoxName.SelectedIndex = 0;
+					m_PokemonInfo[a].ComboBoxName.SelectedIndex = m_PokemonInfo[a].ComboBoxName.Items.Count > 0 ? 0 : -1;
 				}
-				f_ComboBoxPokemon_List.SelectedIndex = 0;
+				f_ComboBoxPokemon_List.SelectedIndex = f_ComboBoxPokemon_List.Items.Count > 0 ? 0 : -1;
 			}
 			else
 			{
@@ -1316,21 +1054,21 @@ namespace OneStar
 				}
 
 				RefreshModeComboBox();
-				f_ComboBoxModeSelector_35.SelectedIndex = modeIndex;
+				f_ComboBoxModeSelector_35.SelectedIndex = Math.Min(modeIndex, f_ComboBoxModeSelector_35.Items.Count - 1);
 
 				RefreshPokemonComboBox();
 
 				for (int a = 0; a < 6; ++a)
 				{
-					m_PokemonInfo[a].ComboBoxName.SelectedIndex = pokemon[a];
+					m_PokemonInfo[a].ComboBoxName.SelectedIndex = Math.Min(pokemon[a], m_PokemonInfo[a].ComboBoxName.Items.Count - 1);
 				}
-				f_ComboBoxPokemon_List.SelectedIndex = pokemon[6];
+				f_ComboBoxPokemon_List.SelectedIndex = Math.Min(pokemon[6], f_ComboBoxPokemon_List.Items.Count - 1);
 
 				for (int i = 0; i < 6; ++i)
 				{
 					PokemonFormUtility.SelectNatureComboBox(m_PokemonInfo[i].ComboBoxNature, nature[i]);
 					PokemonFormUtility.SelectCharacteristicComboBox(m_PokemonInfo[i].ComboBoxCharacteristic, characteristic[i]);
-					m_PokemonInfo[i].ComboBoxAbility.SelectedIndex = abilityIndex[i];
+					m_PokemonInfo[i].ComboBoxAbility.SelectedIndex = Math.Min(abilityIndex[i], m_PokemonInfo[i].ComboBoxAbility.Items.Count - 1);
 				}
             }
 		}
@@ -1412,7 +1150,7 @@ namespace OneStar
 					int nature = Messages.Instance.Nature[pokemonInfo.ComboBoxNature.Text];
 					int characteristic = Messages.Instance.Characteristic[pokemonInfo.ComboBoxCharacteristic.Text];
 
-					var IVs = IVCalculator.getIVs(lv, nature, characteristic, new List<int>() { HP, Atk, Def, SpAtk, SpDef, Spd }, null, baseValues);
+					var IVs = IVCalculator.getIVs(lv, nature, characteristic, new List<int>() { HP, Atk, Def, SpAtk, SpDef, Spd }, null, baseValues, encounterData.FlawlessIvs);
 
 					bool uncertain = false;
 
@@ -1434,7 +1172,7 @@ namespace OneStar
 						MessageBox.Show(Messages.Instance.SystemMessage["FindManyIvs"], Messages.Instance.SystemMessage["ResultDialogTitle"], MessageBoxButtons.OK, MessageBoxIcon.Information);
 					}
 				}
-				catch (FormatException)
+				catch (Exception ex) when (ex is FormatException || ex is OverflowException)
 				{
 					CreateErrorDialog(Messages.Instance.ErrorMessage["VFormat"]);
 				}
@@ -1464,7 +1202,7 @@ namespace OneStar
         private void f_ComboBoxDenName_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			// 選択情報を取得
-			int denIndex = Messages.Instance.Den[f_ComboBoxDenName.Text];
+			if (!Messages.Instance.Den.TryGetValue(f_ComboBoxDenName.Text, out int denIndex)) return;
 			if (denIndex != m_CurrentDenIndex)
 			{
 				m_CurrentDenIndex = denIndex;
@@ -1476,7 +1214,7 @@ namespace OneStar
 		{
 			// 選択情報を取得
 			int gameVersion = f_ComboBoxGameVersion.SelectedIndex;
-			if (gameVersion != m_CurrentGameVersion)
+			if (gameVersion >= 0 && gameVersion != m_CurrentGameVersion)
 			{
 				m_CurrentGameVersion = gameVersion;
 				m_Preferences.GameVersion = gameVersion;
@@ -1488,7 +1226,7 @@ namespace OneStar
 		{
 			// 選択情報を取得
 			int rarity = f_ComboBoxRarity.SelectedIndex;
-			if (rarity != m_CurrentRarity)
+			if (rarity >= 0 && rarity != m_CurrentRarity)
 			{
 				m_CurrentRarity = rarity;
 				RefreshDen();
@@ -1530,7 +1268,6 @@ namespace OneStar
 				{
 					if (m_CurrentMapId != 0)
 					{
-						DenMap.BackgroundImage?.Dispose();
 						DenMap.BackgroundImage = Properties.Resources.map;
 						m_CurrentMapId = 0;
 					}
@@ -1544,7 +1281,6 @@ namespace OneStar
 					int mapId = c_RaidData.GetRaidMap(m_CurrentDenIndex);
 					if (m_CurrentMapId != mapId)
 					{
-						DenMap.BackgroundImage.Dispose();
 						DenMap.BackgroundImage = null;
 						if (mapId == 1)
 						{
@@ -1608,7 +1344,7 @@ namespace OneStar
 			bool isEnable3V = false;
 			foreach (var encounter in m_EncounterList)
 			{
-				if (encounter.FlawlessIvs <= 2 && encounter.Rank >= 2)
+				if (encounter.FlawlessIvs == 2 && encounter.Rank >= 2)
 				{
 					isEnable2V = true;
 				}
@@ -1618,11 +1354,8 @@ namespace OneStar
 				}
 			}
 
-            // どっちもだめだったらとりあえず3Vを有効
-            if (isEnable2V == false && isEnable3V == false)
-            {
-                isEnable3V = true;
-            }
+			isEnable2V &= m_EncounterList.Any(p => p.Rank >= 2 && (p.FlawlessIvs == 3 || p.FlawlessIvs == 4));
+			isEnable3V &= m_EncounterList.Any(p => p.Rank >= 2 && p.FlawlessIvs == 4);
 
 			if (m_is2VEnable == -1 || (m_is2VEnable == 1) != isEnable2V
 				|| m_is3VEnable == -1 || (m_is3VEnable == 1) != isEnable3V)
@@ -1630,7 +1363,7 @@ namespace OneStar
 				m_is2VEnable = (isEnable2V ? 1 : 0);
 				m_is3VEnable = (isEnable3V ? 1 : 0);
 				RefreshModeComboBox();
-                f_ComboBoxModeSelector_35.SelectedIndex = 0;
+                f_ComboBoxModeSelector_35.SelectedIndex = f_ComboBoxModeSelector_35.Items.Count > 0 ? 0 : -1;
             }
 
 			RefreshPokemonComboBox();
@@ -1686,7 +1419,7 @@ namespace OneStar
 						f_ComboBoxPokemon_351.Items.Add(encounter);
 					}
 					// 3V～4V
-					if (encounter.FlawlessIvs >= 3 && encounter.FlawlessIvs <= 4)
+					if (mode.HasValue && encounter.FlawlessIvs >= (mode == Star35PanelMode.ModeType.From3V ? 4 : 3) && encounter.FlawlessIvs <= 4)
 					{
 						f_ComboBoxPokemon_352.Items.Add(encounter);
 					}
@@ -1702,7 +1435,14 @@ namespace OneStar
                     m_PokemonInfo[i].ComboBoxName.SelectedIndex = 0;
                 }
             }
-			f_ComboBoxPokemon_List.SelectedIndex = 0;
+			f_ComboBoxPokemon_List.SelectedIndex = f_ComboBoxPokemon_List.Items.Count > 0 ? 0 : -1;
+			f_ButtonIvsCheck.Enabled = mode.HasValue;
+			f_ButtonEncounterInfo_1.Enabled = f_ComboBoxPokemon_1.Items.Count > 0;
+			f_ButtonEncounterInfo_2.Enabled = f_ComboBoxPokemon_2.Items.Count > 0;
+			f_ButtonEncounterInfo_3.Enabled = f_ComboBoxPokemon_3.Items.Count > 0;
+			f_ButtonEncounterInfo_351.Enabled = f_ComboBoxPokemon_351.Items.Count > 0;
+			f_ButtonEncounterInfo_352.Enabled = f_ComboBoxPokemon_352.Items.Count > 0;
+			f_ButtonEncounterInfo_353.Enabled = f_ComboBoxPokemon_353.Items.Count > 0;
 		}
 
 #region レイド情報ボタン イベント定義
@@ -1740,6 +1480,11 @@ namespace OneStar
 		void ShowEncounterInfo(int index)
 		{
 			RaidData.Pokemon pokemon = m_PokemonInfo[index].ComboBoxName.SelectedItem as RaidData.Pokemon;
+			if (pokemon == null)
+			{
+				CreateErrorDialog(Messages.Instance.ErrorMessage["InvalidPokemon"]);
+				return;
+			}
 			PersonalInfo info = PersonalInfoProvider.GetPersonalInfo(pokemon);
 			var abilityList = PKHeX.Core.Util.GetAbilitiesList(Messages.Instance.LangCode);
 
@@ -1776,6 +1521,10 @@ namespace OneStar
 			{
 				str += $"\n{Messages.Instance.SystemLabel["GenderMale"]}";
 			}
+			else if (pokemon.IsFixedGender)
+			{
+				str += $"\n{Messages.Instance.SystemLabel["GenderFixed"]}";
+			}
 			else if (info.Gender == 31)
 			{
 				str += $"\n{Messages.Instance.SystemLabel["GenderMF71"]}";
@@ -1800,26 +1549,10 @@ namespace OneStar
 			{
 				str += $"\n性別比率: {info.Gender}";
 			}
-			if (info.Abilities[0] == info.Abilities[1]) // 特性1=特性2
+			foreach (int slot in GetAbilitySlots(pokemon))
 			{
-				str += $"\n{Messages.Instance.Ability[2]}: {abilityList[info.Abilities[0]]}";
-
-				// 夢特性
-				if (pokemon.Ability != 3 && info.Abilities[2] != info.Abilities[0])
-				{
-					str += $"\n{Messages.Instance.Ability[3]}: {abilityList[info.Abilities[2]]}";
-				}
-			}
-			else
-			{
-				str += $"\n{Messages.Instance.Ability[0]}: {abilityList[info.Abilities[0]]}";
-				str += $"\n{Messages.Instance.Ability[1]}: {abilityList[info.Abilities[1]]}";
-
-				// 夢特性
-				if (pokemon.Ability != 3 && info.Abilities[2] != info.Abilities[0] && info.Abilities[2] != info.Abilities[1])
-				{
-					str += $"\n{Messages.Instance.Ability[3]}: {abilityList[info.Abilities[2]]}";
-				}
+				int label = slot == 2 ? 3 : slot;
+				str += $"\n{Messages.Instance.Ability[label]}: {abilityList[info.Abilities[slot]]}";
 			}
 
 			MessageBox.Show(str, Messages.Instance.SystemMessage["EncounterInfoDialogTitle"], MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -1851,40 +1584,41 @@ namespace OneStar
             }
         }
 
-        private void UpdateEventToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            string url = "https://raw.githubusercontent.com/rusted-coil/OneStar/master/Data/EventDen.json";
-            string path = Directory.GetCurrentDirectory() + "//data/EventDen.json";
-
-            // 设置参数
-            HttpWebRequest request = WebRequest.Create(url) as HttpWebRequest;
-            //发送请求并获取相应回应数据
-            HttpWebResponse response = request.GetResponse() as HttpWebResponse;
-            //直到request.GetResponse()程序才开始向目标网页发送Post请求
-            Stream responseStream = response.GetResponseStream();
-            //创建本地文件写入流
-            Stream stream = new FileStream(path, FileMode.Create);
-            byte[] bArr = new byte[1024];
-            int size = responseStream.Read(bArr, 0, (int)bArr.Length);
-            while (size > 0)
-            {
-                stream.Write(bArr, 0, size);
-                size = responseStream.Read(bArr, 0, (int)bArr.Length);
-            }
-            stream.Close();
-            responseStream.Close();
-
-			// comfirm close and reopen
-			MessageBox.Show(Messages.Instance.SystemMessage["UpdateEventDenSuccessed"]);
-
-			c_RaidData.LoadEventRaidData();
-			RefreshEventRaidData();
+		private async void UpdateEventToolStripMenuItem_Click(object sender, EventArgs e)
+		{
+			await RunOperation(async token =>
+			{
+				const string url = "https://raw.githubusercontent.com/rusted-coil/OneStar/master/Data/EventDen.json";
+				string path = c_RaidData.EventPath;
+				Directory.CreateDirectory(Path.GetDirectoryName(path));
+				string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+				try
+				{
+					using (var client = new HttpClient())
+					using (var response = await client.GetAsync(url, token))
+					{
+						response.EnsureSuccessStatusCode();
+						using (var input = await response.Content.ReadAsStreamAsync())
+						using (var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None, 8192, true))
+							await input.CopyToAsync(output, 8192, token);
+					}
+					token.ThrowIfCancellationRequested();
+					c_RaidData.InstallEventRaidData(temp);
+				}
+				finally { File.Delete(temp); }
+				RefreshEventRaidData();
+				if (m_CurrentDenIndex == -1) RefreshDen();
+				MessageBox.Show(Messages.Instance.SystemMessage["UpdateEventDenSuccessed"]);
+			});
 		}
+
 		void RefreshEventRaidData()
 		{
 			f_StripMenuItemEventRaid.DropDownItems.Clear();
 			m_MenuItemEventIdList.Clear();
 			List<string> eventIdList = c_RaidData.GetEventRaidIdList();
+			if (eventIdList.Count > 0 && !eventIdList.Contains(m_Preferences.EventId))
+				m_Preferences.EventId = eventIdList[0];
 			foreach (var id in eventIdList)
 			{
 				ToolStripMenuItem newEvent = new ToolStripMenuItem();
@@ -1910,23 +1644,20 @@ namespace OneStar
 			RefreshEventId();
 		}
 
-		private void f_MenuItemGpuTest_Click(object sender, EventArgs e)
+		private async void f_MenuItemGpuTest_Click(object sender, EventArgs e)
 		{
-			if (!IsGpuAvailable())
+			await RunOperation(async token =>
 			{
-				return;
-			}
-			// テスト用データ
-			SeedSearcher searcher = new SeedSearcher(SeedSearcher.Mode.Cuda35);
-			SeedSearcher.CudaInitialize();
-			SeedSearcher.SetCudaCondition(0, 31, 27, 3, 19, 18, 31, 1, 15, 0, 3, false, 3, 2);
-			SeedSearcher.SetCudaCondition(1, 31, 9, 31, 31, 15, 31, 1, 18, 0, 2, false, 3, 4);
-			SeedSearcher.SetCudaCondition(2, 31, 31, 31, 1, 31, 27, 1,  6, 0, 2, true, 4, 4);
-			SeedSearcher.SetCudaCondition(3, 31, 2, 23, 31, 31, 31, 1, 15, 0, 2, true, 4, 4);
-			SeedSearcher.SetCudaTargetCondition6(27, 3, 19, 18, 9, 15);
-			searcher.CudaLoopPartition = m_Preferences.GpuLoop + 1;
-
-			SearchImpl(searcher, true, 0, 0xFA13E146EABEE283ul);
+				if (!IsGpuAvailable())
+					return;
+				var searcher = new SeedSearcher(SeedSearcher.Mode.Cuda35);
+				searcher.SetCondition(0, 31, 27, 3, 19, 18, 31, 1, 15, 0, 3, false, 3, 2);
+				searcher.SetCondition(1, 31, 9, 31, 31, 15, 31, 1, 18, 0, 2, false, 3, 4);
+				searcher.SetCondition(2, 31, 31, 31, 1, 31, 27, 1, 6, 0, 2, true, 4, 4);
+				searcher.SetTargetCondition(27, 3, 19, 18, 9, 15);
+				searcher.CudaLoopPartition = m_Preferences.GpuLoop + 1;
+				await SearchImpl(searcher, 0, 0, token, 0xFA13E146EABEE283ul);
+			});
 		}
 
 #region GPUスレッド分割数設定
@@ -2081,50 +1812,38 @@ namespace OneStar
 		}
 #endregion
 
-		void RefreshAbility(int index)
+		static IEnumerable<int> GetAbilitySlots(RaidData.Pokemon pokemon)
 		{
-			RaidData.Pokemon pokemon = m_PokemonInfo[index].ComboBoxName.SelectedItem as RaidData.Pokemon;
-			PersonalInfo info = PersonalInfoProvider.GetPersonalInfo(pokemon);
-			var list = PKHeX.Core.Util.GetAbilitiesList(Messages.Instance.LangCode);
-
-			m_PokemonInfo[index].ComboBoxAbility.Items.Clear();
-			// 夢特性固定
-			if (pokemon.Ability == 2)
-			{
-				m_PokemonInfo[index].ComboBoxAbility.Items.Add(new PokemonFormUtility.AbilityItem(2, info.Abilities[2], list[info.Abilities[2]]));
-			}
-			else
-			{
-				// 特性1=2
-				// 特性1=2
-				if (info.Abilities[0] == info.Abilities[1])
-				{
-					m_PokemonInfo[index].ComboBoxAbility.Items.Add(new PokemonFormUtility.AbilityItem(-1, info.Abilities[0], list[info.Abilities[0]]));
-				}
-				else
-				{
-					m_PokemonInfo[index].ComboBoxAbility.Items.Add(new PokemonFormUtility.AbilityItem(0, info.Abilities[0], list[info.Abilities[0]]));
-					m_PokemonInfo[index].ComboBoxAbility.Items.Add(new PokemonFormUtility.AbilityItem(1, info.Abilities[1], list[info.Abilities[1]]));
-				}
-
-				// 夢特性あり
-				if (pokemon.Ability == 4)
-				{
-					m_PokemonInfo[index].ComboBoxAbility.Items.Add(new PokemonFormUtility.AbilityItem(2, info.Abilities[2], list[info.Abilities[2]]));
-				}
-			}
-			m_PokemonInfo[index].ComboBoxAbility.SelectedIndex = 0;
+			return pokemon.Ability < 3 ? new[] { pokemon.Ability } :
+				Enumerable.Range(0, pokemon.Ability == 4 ? 3 : 2);
 		}
 
-#region 設定変更イベント
+		void RefreshAbility(int index)
+		{
+			var combo = m_PokemonInfo[index].ComboBoxAbility;
+			combo.Items.Clear();
+			var pokemon = m_PokemonInfo[index].ComboBoxName.SelectedItem as RaidData.Pokemon;
+			if (pokemon == null)
+				return;
+			var ids = PersonalInfoProvider.GetPersonalInfo(pokemon).Abilities;
+			var names = PKHeX.Core.Util.GetAbilitiesList(Messages.Instance.LangCode);
+			foreach (var group in GetAbilitySlots(pokemon).GroupBy(slot => ids[slot]))
+			{
+				int mask = group.Aggregate(0, (bits, slot) => bits | (1 << slot));
+				int type = group.Count() == 1 ? group.First() : (8 | mask);
+				combo.Items.Add(new PokemonFormUtility.AbilityItem(type, group.Key, names[group.Key]));
+			}
+			combo.SelectedIndex = 0;
+		}
+
 		private void f_MenuItemWindowSizeNormal_Click(object sender, EventArgs e)
 		{
-			MainForm.ActiveForm.Size = new System.Drawing.Size(845, 796);
+			Size = new System.Drawing.Size(845, 796);
 		}
 
 		private void f_MenuItemWindowSizeSmall_Click(object sender, EventArgs e)
 		{
-			MainForm.ActiveForm.Size = new System.Drawing.Size(860, 640);
+			Size = new System.Drawing.Size(860, 640);
 		}
 
 		private void f_MenuItemUseGpu_Click(object sender, EventArgs e)
@@ -2194,7 +1913,6 @@ namespace OneStar
 				m_Preferences.ListShowAbilityName = current;
 			}
 		}
-#endregion
 
 	}
 }
