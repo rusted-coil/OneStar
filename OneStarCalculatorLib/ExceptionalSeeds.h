@@ -12,7 +12,7 @@ struct ExceptionalSeed
 std::vector<ExceptionalSeed> FindExceptionalRaidSeeds(const PokemonData* three,
 	int fixedIvs, const int* targetIvs, int rerolls);
 std::vector<ExceptionalSeed> FindExceptionalLowStarSeeds(const PokemonData* observations,
-	int count, const int* remainingIvs, int rerolls);
+	int count, const int* remainingIvs, int guaranteedSlot, int rerolls);
 
 int AppendExceptionalSeeds(const std::vector<ExceptionalSeed>& extra, _u32 begin, _u32 end,
 	_u64* results, int capacity, int stopAfterFirst, int count);

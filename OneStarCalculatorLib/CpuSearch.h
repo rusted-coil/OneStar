@@ -64,11 +64,10 @@ inline bool MatchesRaid(XoroshiroState rng, const PokemonData& pokemon, int fixe
 
 template<class BuildTarget, class Verify>
 int SearchCpuRange(_u32 begin, _u32 end, _u64* results, int capacity, int stopAfterFirst,
-	BuildTarget buildTarget, Verify verify)
+	BuildTarget buildTarget, Verify verify, int count = 0)
 {
 	if (begin > end || capacity < 0 || (capacity && !results))
 		return -1;
-	int count = 0;
 	const int extraBits = (64 - g_MatrixRank > 14) ? 64 - g_MatrixRank - 14 : 0;
 	const _u64 blocks = 1ull << extraBits;
 	for (_u32 ivs = begin; ivs < end; ++ivs)

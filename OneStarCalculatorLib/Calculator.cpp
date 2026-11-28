@@ -7,8 +7,13 @@ namespace
 	PokemonData observations[3]{};
 	int observationCount;
 	int characteristicMasks[3];
-	int fixedIndex;
-	int otherIvs[5];
+	struct FirstRaid
+	{
+		int guaranteedSlot;
+		int rolledIvs[5]; // In draw order after the single guaranteed slot was selected.
+	};
+	FirstRaid firstRaids[6];
+	int firstRaidCount;
 	int requiredRerolls;
 	std::vector<ExceptionalSeed> exceptionalSeeds;
 	bool prepared;
@@ -21,14 +26,14 @@ namespace
 			|| (first.abilityFlag == 4 && first.ability == 1);
 	}
 
-	_u64 BuildTarget(_u64 ivs)
+	_u64 BuildTarget(_u64 ivs, const FirstRaid& first)
 	{
 		const _u64 slot = (ivs >> 25) & 7;
-		_u64 target = (slot << 3) | ((fixedIndex - slot) & 7);
+		_u64 target = (slot << 3) | ((first.guaranteedSlot - slot) & 7);
 		for (int i = 0; i < 5; ++i)
 		{
 			const _u64 guess = (ivs >> (5 * (4 - i))) & 31;
-			target = (target << 10) | (guess << 5) | ((otherIvs[i] - guess) & 31);
+			target = (target << 10) | (guess << 5) | ((first.rolledIvs[i] - guess) & 31);
 		}
 		if (UseAbilityBit())
 			target = (target << 1) | (observations[0].ability & 1);
@@ -79,21 +84,23 @@ void Prepare(int rerolls)
 		valid = valid && observations[i].IsValid();
 		characteristicMasks[i] = observations[i].CharacteristicMask();
 	}
-	int otherCount = 0;
-	for (int i = 0; i < 6; ++i)
-	{
-		if (observations[0].ivs[i] == 31)
-			fixedIndex = i;
-		else if (otherCount < 5)
-			otherIvs[otherCount++] = observations[0].ivs[i];
-		else
-			valid = false;
-	}
-	valid = valid && otherCount == 5 && observations[0].flawlessIvs == 1;
+	valid = valid && observations[0].flawlessIvs == 1;
 	if (!valid)
 		return;
 	requiredRerolls = rerolls;
-	exceptionalSeeds = FindExceptionalLowStarSeeds(observations, observationCount, otherIvs, rerolls);
+	firstRaidCount = 0;
+	exceptionalSeeds.clear();
+	for (int slot = 0; slot < 6; ++slot)
+	{
+		if (observations[0].ivs[slot] != 31) continue;
+		FirstRaid& first = firstRaids[firstRaidCount++];
+		first.guaranteedSlot = slot;
+		int draw = 0;
+		for (int stat = 0; stat < 6; ++stat)
+			if (stat != slot) first.rolledIvs[draw++] = observations[0].ivs[stat];
+		auto extra = FindExceptionalLowStarSeeds(observations, observationCount, first.rolledIvs, slot, rerolls);
+		exceptionalSeeds.insert(exceptionalSeeds.end(), extra.begin(), extra.end());
+	}
 	const int length = UseAbilityBit() ? 57 : 56;
 	g_ConstantTermVector = 0;
 	InitializeTransformationMatrix(3ull + rerolls);
@@ -141,7 +148,14 @@ int SearchRange(_u32 begin, _u32 end, _u64* results, int capacity, int stopAfter
 		return -1;
 	if (!valid)
 		return 0;
-	const int count = SearchCpuRange(begin, end, results, capacity, stopAfterFirst, BuildTarget, Verify);
+	int count = 0;
+	for (int i = 0; i < firstRaidCount; ++i)
+	{
+		const FirstRaid& first = firstRaids[i];
+		count = SearchCpuRange(begin, end, results, capacity, stopAfterFirst,
+			[&first](_u64 ivs) { return BuildTarget(ivs, first); }, Verify, count);
+		if (count < 0 || (stopAfterFirst && count)) return count;
+	}
 	return AppendExceptionalSeeds(exceptionalSeeds, begin, end, results, capacity, stopAfterFirst, count);
 }
 

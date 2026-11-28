@@ -81,6 +81,17 @@ namespace OneStar.Tests
                     throw new InvalidOperationException("Invalid observation count accepted.");
             });
 
+            // A later event raid can guarantee no perfect IVs. Its highest stat is 21 (Sp. Def).
+            WithNativeSearch(() =>
+            {
+                ObserveNative(0, 31,22,31,12,30,25, 1,21,0,0,true,3,2);
+                ObserveNative(1, 31,31,31,23,31,21, 1,3,1,5,false,3,4);
+                ObserveNative(2, 12,17,20,18,21,4, 0,10,2,5,false,4,0);
+                Ok(NativeMethods.SetCudaTargetCondition6(22,12,30,25,23,21));
+                Ok(NativeMethods.CudaCalcInitialize());
+                CheckPartition(0, 0x38ED4BC8, 30, 0x1CUL);
+            });
+
             CheckResultBufferGrowth();
         }
 

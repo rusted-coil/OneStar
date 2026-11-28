@@ -77,6 +77,77 @@ static void CheckLargeNullspace()
 		"High free-bit patterns were omitted or duplicated");
 }
 
+static void CheckZeroGuaranteedIvs()
+{
+	// A converted encounter table can specify zero guaranteed IVs on a later day.
+	// The second raid for seed A has HP 26 as its maximum ("Takes plenty of siestas").
+	Set12Condition(1, 26,4,7,5,15,24, 0,14,1,0,false,3,0);
+	Set12Condition(0, 31,29,27,5,8,8, 1,4,0,0,true,3,1);
+	Prepare(0);
+	Check(Search(0x32F3663) == 0xA, "Valid zero-guaranteed-IV raid lost");
+
+	// This zero-guaranteed raid instead rolled a perfect Sp. Atk naturally.
+	Set12Condition(0, 30,4,31,5,9,14, 1,11,0,2,true,3,1);
+	Set12Condition(1, 11,18,17,31,13,22, 0,2,1,4,false,3,0);
+	Prepare(1);
+	Check(Search(0x1CF74DA) == 0x1B, "Natural 31 was rejected on a zero-guaranteed raid");
+
+	// The first raw EC is FFFFFFFF, so this seed is recovered by the exceptional solver.
+	Set35Condition(0, 10,16,18,31,31,28, 1,23,0,4,true,3,2);
+	Set35Condition(1, 31,18,31,31,31,28, 1,0,1,0,false,3,4);
+	Set35Condition(2, 3,8,22,6,20,26, 1,17,2,3,false,4,0);
+	SetTargetCondition6(10,16,18,28,9,23);
+	PrepareSix(1);
+	Check(SearchSix(0x2EA734DF) == 0xCDD6295A4ull, "Exceptional seed lost with zero guaranteed IVs");
+}
+
+static void CheckNaturalPerfectIvs()
+{
+	_u64 result;
+	// Speed and Sp. Def are both 31, but only one came from the guaranteed draw.
+	Set12Condition(0, 22,29,23,20,31,31, 0,1,0,3,false,4,1);
+	Set12Condition(1, 31,31,10,31,20,15, 0,23,2,4,true,3,3);
+	Set12Condition(2, 31,30,31,31,31,2, 2,24,0,4,false,2,4);
+	Prepare(0);
+	Check(SearchRange(0x36FF0EB, 0x36FF0EC, &result, 1, 0) == 1 && result == 1,
+		"Natural perfect IV rejected or double-counted on the first low-star raid");
+
+	// Adjacent 31s give identical rolls after removing either stat. The first EC
+	// is rejected here; the exceptional solver must also identify the actual slot.
+	Set12Condition(0, 10,21,31,31,13,14, 2,6,0,2,false,4,1);
+	Set12Condition(1, 8,26,3,31,31,31, 0,1,2,3,true,3,3);
+	Set12Condition(2, 31,22,31,28,31,31, 2,16,0,2,false,2,4);
+	Prepare(0);
+	Check(SearchRange(0x2FDD0A, 0x2FDD0B, &result, 1, 0) == 1 && result == 0x4DD6295A4ull,
+		"Exceptional seed rejected or double-counted across guaranteed-slot hypotheses");
+}
+
+static void CheckCharacteristicMasks()
+{
+	// Generate every placement of tied maxima and explicitly follow the game's cyclic tie-break.
+	const int order[] = {0, 1, 2, 5, 3, 4};
+	PokemonData raid{};
+	for (int highest = 1; highest <= 31; ++highest)
+		for (int tied = 1; tied < 64; ++tied)
+		{
+			for (int stat = 0; stat < 6; ++stat)
+				raid.ivs[stat] = tied & (1 << stat) ? highest : highest - 1;
+			for (int observed = 0; observed < 6; ++observed)
+			{
+				raid.characteristic = observed;
+				int expected = 0;
+				for (int start = 0; start < 6; ++start)
+				{
+					int selected = start;
+					while (raid.ivs[order[selected]] != highest) selected = (selected + 1) % 6;
+					if (selected == observed && highest % 5 == 1) expected |= 1 << start;
+				}
+				Check(raid.CharacteristicMask() == expected && raid.IsValid() == (expected != 0),
+					"Incorrect characteristic or EC tie-break for an unforced IV spread");
+			}
+		}
+}
+
 int main()
 {
 	_u64 result = 0;
@@ -141,5 +212,8 @@ int main()
 	CheckMatrix(21, 59);
 	CheckMatrix(65, 59); // Exercises the matrix jump as well as the dependent equation.
 	CheckLargeNullspace();
+	CheckZeroGuaranteedIvs();
+	CheckNaturalPerfectIvs();
+	CheckCharacteristicMasks();
 	std::puts("CPU search regression tests passed.");
 }

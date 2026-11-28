@@ -42,6 +42,7 @@ namespace
 		int count;
 		int targetCount; // zero for the single guaranteed IV mode
 		const int* target;
+		int guaranteedSlot; // The low-star hypothesis, or -1 for five/six-IV searches.
 		int rerolls;
 		std::vector<ExceptionalSeed> matches;
 
@@ -82,8 +83,12 @@ namespace
 					continue;
 				fixed |= 1u << slot;
 				++n;
-				if (!targetCount)
+				if (guaranteedSlot >= 0)
+				{
+					if (slot != static_cast<unsigned int>(guaranteedSlot))
+						return false;
 					parameter = raw;
+				}
 			}
 			for (int i = 0; i < (targetCount ? targetCount : 5); ++i)
 			{
@@ -150,15 +155,15 @@ namespace
 std::vector<ExceptionalSeed> FindExceptionalRaidSeeds(const PokemonData* three, int fixedIvs,
 	const int* targetIvs, int rerolls)
 {
-	RaidSearch search{three, 3, fixedIvs, targetIvs, rerolls, {}};
+	RaidSearch search{three, 3, fixedIvs, targetIvs, -1, rerolls, {}};
 	search.Run();
 	return search.matches;
 }
 
 std::vector<ExceptionalSeed> FindExceptionalLowStarSeeds(const PokemonData* observations,
-	int count, const int* remainingIvs, int rerolls)
+	int count, const int* remainingIvs, int guaranteedSlot, int rerolls)
 {
-	RaidSearch search{observations, count, 0, remainingIvs, rerolls, {}};
+	RaidSearch search{observations, count, 0, remainingIvs, guaranteedSlot, rerolls, {}};
 	search.Run();
 	return search.matches;
 }
