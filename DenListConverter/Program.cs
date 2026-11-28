@@ -66,15 +66,39 @@ namespace DenListConverter
 					if (!string.IsNullOrEmpty(names[i])) species[names[i]] = i;
 			}
 
-			using (var csv = new TextFieldParser(input, Encoding.GetEncoding(932), true))
+			using (var reader = new StreamReader(input, Encoding.GetEncoding(932), true))
 			{
-				csv.SetDelimiters(",");
-				csv.ReadFields(); // ヘッダー
 				Table table = null;
-				while (!csv.EndOfData)
+				bool header = true;
+				int number = 0;
+				while (reader.Peek() >= 0)
 				{
-					long line = csv.LineNumber;
-					string[] row = csv.ReadFields();
+					int line = ++number;
+					string record = reader.ReadLine();
+					if (string.IsNullOrWhiteSpace(record)) continue;
+					// Escaped quotes occur in pairs. A record with an open quote spans physical lines.
+					int quotes = CountQuotes(record);
+					if ((quotes & 1) != 0)
+					{
+						var continued = new StringBuilder(record);
+						while ((quotes & 1) != 0)
+						{
+							string next = reader.ReadLine();
+							if (next == null) throw new InvalidDataException($"{line}行目の引用符が閉じていません。");
+							++number;
+							continued.AppendLine().Append(next);
+							quotes += CountQuotes(next);
+						}
+						record = continued.ToString();
+					}
+					string[] row;
+					using (var csv = new TextFieldParser(new StringReader(record)))
+					{
+						csv.SetDelimiters(",");
+						try { row = csv.ReadFields(); }
+						catch (MalformedLineException ex) { throw new InvalidDataException($"{line}行目のCSVが不正です。", ex); }
+					}
+					if (header) { header = false; continue; }
 					if (Array.TrueForAll(row, string.IsNullOrWhiteSpace)) continue;
 					if (row.Length != 12)
 						throw new InvalidDataException($"{line}行目は12列必要です。");
@@ -113,6 +137,13 @@ namespace DenListConverter
 			foreach (var pair in tables)
 				if (pair.Value.Entries.Count == 0) throw new InvalidDataException($"{pair.Key} にポケモンがありません。");
 			return tables;
+		}
+
+		static int CountQuotes(string line)
+		{
+			int count = 0;
+			foreach (char c in line) if (c == '"') ++count;
+			return count;
 		}
 
 		static int ReadInt(string text, int max, long line, string label)
