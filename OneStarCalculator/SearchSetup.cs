@@ -1,5 +1,4 @@
 using System;
-using System.Threading;
 
 namespace OneStarCalculator
 {
@@ -79,55 +78,75 @@ namespace OneStarCalculator
                 setup = (setup ?? new Setup()).WithTarget(ivs);
         }
 
-        // Original static API. Its configuration follows the caller into Task.Run without
-        // touching the shared native solver until Calculate acquires the search gate.
-        private static readonly AsyncLocal<Setup> Legacy12 = new AsyncLocal<Setup>();
-        private static readonly AsyncLocal<Setup> Legacy35 = new AsyncLocal<Setup>();
-        private static readonly AsyncLocal<Setup> LegacyGpu = new AsyncLocal<Setup>();
+        // The original static setters share conditions across callers, including other threads.
+        // Each calculation keeps the immutable snapshot it read before entering the native gate.
+        private static readonly object LegacySetupLock = new object();
+        private static Setup legacy12, legacy35, legacyGpu;
+
+        private Setup GetSearchSetup()
+        {
+            var instanceSetup = setup;
+            if (instanceSetup != null) return instanceSetup;
+            lock (LegacySetupLock)
+                return mode == Mode.Star12 ? legacy12 : mode == Mode.Cuda35 ? legacyGpu : legacy35;
+        }
 
         public static void Set12Condition(int index, int iv0, int iv1, int iv2, int iv3, int iv4, int iv5,
             int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs)
         {
-            var previous = Legacy12.Value ?? new Setup();
-            Legacy12.Value = previous.WithCondition(index, iv0, iv1, iv2, iv3, iv4, iv5, ability, nature,
-                natureTableId, characteristic, noGender, abilityFlag, flawlessIvs, disableThird: index != 2);
+            lock (LegacySetupLock)
+                legacy12 = (legacy12 ?? new Setup()).WithCondition(index, iv0, iv1, iv2, iv3, iv4, iv5, ability,
+                    nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs, disableThird: index != 2);
         }
 
         public static void Set35Condition(int index, int iv0, int iv1, int iv2, int iv3, int iv4, int iv5,
             int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs)
         {
-            var previous = Legacy35.Value ?? new Setup();
-            Legacy35.Value = previous.WithCondition(index, iv0, iv1, iv2, iv3, iv4, iv5, ability, nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
+            lock (LegacySetupLock)
+                legacy35 = (legacy35 ?? new Setup()).WithCondition(index, iv0, iv1, iv2, iv3, iv4, iv5, ability,
+                    nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
         }
 
         public static void SetCudaCondition(int index, int iv0, int iv1, int iv2, int iv3, int iv4, int iv5,
             int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs)
         {
-            var previous = LegacyGpu.Value ?? new Setup();
-            LegacyGpu.Value = previous.WithCondition(index, iv0, iv1, iv2, iv3, iv4, iv5, ability, nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
+            lock (LegacySetupLock)
+                legacyGpu = (legacyGpu ?? new Setup()).WithCondition(index, iv0, iv1, iv2, iv3, iv4, iv5, ability,
+                    nature, natureTableId, characteristic, noGender, abilityFlag, flawlessIvs);
         }
 
         public static void SetTargetCondition5(int iv1, int iv2, int iv3, int iv4, int iv5)
         {
-            Legacy35.Value = (Legacy35.Value ?? new Setup()).WithTarget(new[] { iv1, iv2, iv3, iv4, iv5 });
+            lock (LegacySetupLock)
+                legacy35 = (legacy35 ?? new Setup()).WithTarget(new[] { iv1, iv2, iv3, iv4, iv5 });
         }
 
         public static void SetTargetCondition6(int iv1, int iv2, int iv3, int iv4, int iv5, int iv6)
         {
-            Legacy35.Value = (Legacy35.Value ?? new Setup()).WithTarget(new[] { iv1, iv2, iv3, iv4, iv5, iv6 });
+            lock (LegacySetupLock)
+                legacy35 = (legacy35 ?? new Setup()).WithTarget(new[] { iv1, iv2, iv3, iv4, iv5, iv6 });
         }
 
         public static void SetCudaTargetCondition5(int iv1, int iv2, int iv3, int iv4, int iv5)
         {
-            LegacyGpu.Value = (LegacyGpu.Value ?? new Setup()).WithTarget(new[] { iv1, iv2, iv3, iv4, iv5 });
+            lock (LegacySetupLock)
+                legacyGpu = (legacyGpu ?? new Setup()).WithTarget(new[] { iv1, iv2, iv3, iv4, iv5 });
         }
 
         public static void SetCudaTargetCondition6(int iv1, int iv2, int iv3, int iv4, int iv5, int iv6)
         {
-            LegacyGpu.Value = (LegacyGpu.Value ?? new Setup()).WithTarget(new[] { iv1, iv2, iv3, iv4, iv5, iv6 });
+            lock (LegacySetupLock)
+                legacyGpu = (legacyGpu ?? new Setup()).WithTarget(new[] { iv1, iv2, iv3, iv4, iv5, iv6 });
         }
 
-        public static void CudaInitialize() { LegacyGpu.Value = new Setup(); }
-        public static void CudaFinalize() { LegacyGpu.Value = null; }
+        public static void CudaInitialize()
+        {
+            lock (LegacySetupLock) legacyGpu = new Setup();
+        }
+
+        public static void CudaFinalize()
+        {
+            lock (LegacySetupLock) legacyGpu = null;
+        }
     }
 }

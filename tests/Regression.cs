@@ -132,13 +132,29 @@ namespace OneStar.Tests
             wrongThird();
             searchWindow();
             Require(search.Result.Count == 0, "Legacy low-star search ignored the optional third day.");
-            second();
+            Task.Run(second).GetAwaiter().GetResult();
             searchWindow();
-            Require(search.Result.SequenceEqual(new[] { 0x123UL }), "Updating the second day retained the disabled third day.");
+            Require(search.Result.SequenceEqual(new[] { 0x123UL }), "A completed worker's update did not disable the third day.");
             wrongThird();
             first();
             searchWindow();
             Require(search.Result.SequenceEqual(new[] { 0x123UL }), "Updating the first day lost the second day.");
+
+            // A worker can also read the parent's three observations and publish a corrected target.
+            var six = new SeedSearcher(SeedSearcher.Mode.Star35_6);
+            SeedSearcher.Set35Condition(0, 31,15,31,1,3,20, 0,19,0,0,true,3,2);
+            SeedSearcher.Set35Condition(1, 31,31,31,3,20,2, 1,19,0,0,true,3,3);
+            SeedSearcher.Set35Condition(2, 7,31,31,31,9,11, 0,16,0,4,true,3,3);
+            SeedSearcher.SetTargetCondition6(15,1,3,20,2,0);
+            Action searchSix = () => six.CalculateWindow(false, 0, 0, null, CancellationToken.None, KnownArgument, KnownArgument + 1);
+            Task.Run(() =>
+            {
+                searchSix();
+                Require(six.Result.Count == 0, "Worker ignored the parent's negative target.");
+                SeedSearcher.SetTargetCondition6(15,1,3,20,2,19);
+            }).GetAwaiter().GetResult();
+            searchSix();
+            Require(six.Result.SequenceEqual(new[] { ExpectedSeed }), "Parent ignored the worker's corrected six-IV target.");
         }
 
         private static void CheckConcurrentConfiguration()

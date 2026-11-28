@@ -62,7 +62,7 @@ namespace OneStarCalculator
             if (mode == Mode.Cuda35 && (begin != 0 || end != CandidateLimit()))
                 throw new ArgumentException("CUDA windows are selected by partition.");
 
-            var inputs = setup ?? (mode == Mode.Star12 ? Legacy12.Value : mode == Mode.Cuda35 ? LegacyGpu.Value : Legacy35.Value);
+            var inputs = GetSearchSetup();
             NativeGate.Wait(token);
             try
             {
