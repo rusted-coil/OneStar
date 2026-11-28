@@ -82,6 +82,8 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SeedSearcher.cs" />
+    <Compile Include="NativeMethods.cs" />
+    <Compile Include="SearchSetup.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

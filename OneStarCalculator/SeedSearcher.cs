@@ -1,344 +1,204 @@
-﻿using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Runtime.InteropServices;
 
 namespace OneStarCalculator
 {
-	public class SeedSearcher
-	{
-		// モード
-		public enum Mode {
-			Star12,
-			Star35_5,
-			Star35_6,
-			Cuda35,
-		};
-		Mode m_Mode;
+    public partial class SeedSearcher
+    {
+        public enum Mode { Star12, Star35_5, Star35_6, Cuda35 }
 
-		// 結果
-		public List<ulong> Result { get; } = new List<ulong>();
+        private const ulong DayStep = 0x82a2b175229d6a5bUL;
+        private static readonly SemaphoreSlim NativeGate = new SemaphoreSlim(1, 1);
+        private readonly Mode mode;
+        public List<ulong> Result { get; } = new List<ulong>();
+        public int CudaLoopPartition { get; set; } = 8;
 
-		// 共通
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern void InitializeConstData();
+        public SeedSearcher(Mode mode)
+        {
+            if (!Enum.IsDefined(typeof(Mode), mode)) throw new ArgumentOutOfRangeException(nameof(mode));
+            this.mode = mode;
+        }
 
-		#region ★1～2検索設定
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern void Prepare(int rerolls);
+        private static void CheckCuda(int status)
+        {
+            if (status != 0)
+                throw new InvalidOperationException(Marshal.PtrToStringAnsi(NativeMethods.GetCudaErrorMessage()) ?? "CUDA operation failed.");
+        }
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern void Set12Condition(int index, int iv0, int iv1, int iv2, int iv3, int iv4, int iv5, int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs);
+        public static int GetCudaDeviceCount()
+        {
+            int count = NativeMethods.GetCudaDeviceCount();
+            if (count < 0) CheckCuda(count);
+            return count;
+        }
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern ulong Search(ulong ivs);
-		#endregion
+        public void Calculate(bool isEnableStop, int minRerolls, int maxRerolls, IProgress<int> p)
+        {
+            Calculate(isEnableStop, minRerolls, maxRerolls, p, CancellationToken.None);
+        }
 
-		#region ★3～5検索設定
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern void PrepareSix(int ivOffset);
+        public void Calculate(bool isEnableStop, int minRerolls, int maxRerolls, IProgress<int> p, CancellationToken cancellationToken)
+        {
+            CalculateWindow(isEnableStop, minRerolls, maxRerolls, p, cancellationToken, 0, CandidateLimit());
+        }
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern void Set35Condition(int index, int iv0, int iv1, int iv2, int iv3, int iv4, int iv5, int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs);
+        private int CandidateLimit()
+        {
+            if (mode == Mode.Star12) return 1 << 28;
+            if (mode == Mode.Star35_5) return 1 << 25;
+            return 1 << 30;
+        }
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern void SetTargetCondition6(int iv1, int iv2, int iv3, int iv4, int iv5, int iv6);
+        // A bounded CPU window also lets the regression suite exercise the normal pipeline
+        // against a known candidate without scanning another billion candidates.
+        internal void CalculateWindow(bool firstOnly, int minRerolls, int maxRerolls, IProgress<int> progress,
+            CancellationToken token, int begin, int end)
+        {
+            if (minRerolls < 0 || maxRerolls < minRerolls) throw new ArgumentOutOfRangeException(nameof(minRerolls));
+            if (begin < 0 || end < begin || end > CandidateLimit()) throw new ArgumentOutOfRangeException(nameof(begin));
+            if (mode == Mode.Cuda35 && (begin != 0 || end != CandidateLimit()))
+                throw new ArgumentException("CUDA windows are selected by partition.");
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern void SetTargetCondition5(int iv1, int iv2, int iv3, int iv4, int iv5);
+            var inputs = setup ?? (mode == Mode.Star12 ? Legacy12.Value : mode == Mode.Cuda35 ? LegacyGpu.Value : Legacy35.Value);
+            NativeGate.Wait(token);
+            try
+            {
+                Result.Clear();
+                if (inputs == null) throw new InvalidOperationException("Missing search conditions.");
+                var matches = new HashSet<ulong>();
+                var reporter = new SearchProgress(progress);
+                reporter.Report(0, 1);
+                if (mode == Mode.Cuda35)
+                    CalculateCuda(inputs, minRerolls, maxRerolls, firstOnly, matches, reporter, token);
+                else
+                    CalculateCpu(inputs, minRerolls, maxRerolls, firstOnly, matches, reporter, token, begin, end);
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern ulong SearchSix(ulong ivs);
-		#endregion
+                token.ThrowIfCancellationRequested();
+                foreach (ulong seed in matches)
+                    Result.Add(mode == Mode.Star12 ? seed : unchecked(seed - 3 * DayStep));
+                Result.Sort();
+                reporter.Report(1, 1);
+            }
+            finally { NativeGate.Release(); }
+        }
 
-		#region CUDA計算設定
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern int GetCudaDeviceCount();
+        private delegate int SearchRange(uint begin, uint end, ulong[] buffer, int capacity, int firstOnly);
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern void CudaInitialize();
+        private void CalculateCpu(Setup inputs, int min, int max, bool firstOnly, HashSet<ulong> matches,
+            SearchProgress progress, CancellationToken token, int begin, int end)
+        {
+            NativeMethods.InitializeConstData();
+            inputs.Apply(mode);
+            SearchRange search = NativeMethods.SearchSixRange;
+            if (mode == Mode.Star12) search = NativeMethods.SearchRange;
+            // Five-IV searches examine up to 16,384 free-variable patterns per argument.
+            int chunkSize = mode == Mode.Star35_5 ? 64 : mode == Mode.Star12 ? 2048 : 8192;
+            int chunks = (end - begin + chunkSize - 1) / chunkSize;
+            long total = ((long)max - min + 1) * chunks;
+            long completed = 0;
+            var options = new ParallelOptions { CancellationToken = token };
+            for (long rerolls = min; rerolls <= max; rerolls++)
+            {
+                token.ThrowIfCancellationRequested();
+                if (mode == Mode.Star12) NativeMethods.Prepare((int)rerolls);
+                else NativeMethods.PrepareSix((int)rerolls);
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern void SetCudaCondition(int index, int iv0, int iv1, int iv2, int iv3, int iv4, int iv5, int ability, int nature, int natureTableId, int characteristic, bool noGender, int abilityFlag, int flawlessIvs);
+                Parallel.For(0, chunks, options, () => new ulong[8], (chunk, state, buffer) =>
+                {
+                    uint start = (uint)(begin + chunk * chunkSize);
+                    uint stop = Math.Min((uint)end, start + (uint)chunkSize);
+                    int count = search(start, stop, buffer, buffer.Length, firstOnly ? 1 : 0);
+                    if (count > buffer.Length)
+                    {
+                        buffer = new ulong[count];
+                        count = search(start, stop, buffer, buffer.Length, 0);
+                    }
+                    if (count < 0 || count > buffer.Length) throw new InvalidOperationException("Invalid native search result.");
+                    if (count > 0)
+                    {
+                        lock (matches)
+                        {
+                            if (!firstOnly || matches.Count == 0)
+                                for (int i = 0; i < count; ++i) matches.Add(buffer[i]);
+                            if (firstOnly) state.Stop();
+                        }
+                    }
+                    progress.Report(Interlocked.Increment(ref completed), total);
+                    return buffer;
+                }, _ => { });
+                if (firstOnly && matches.Count != 0) break;
+            }
+        }
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern void SetCudaTargetCondition6(int iv1, int iv2, int iv3, int iv4, int iv5, int iv6);
+        private void CalculateCuda(Setup inputs, int min, int max, bool firstOnly, HashSet<ulong> matches,
+            SearchProgress progress, CancellationToken token)
+        {
+            int bits = CudaLoopPartition;
+            if (bits < 0 || bits > (inputs.Target?.Length ?? 0) * 5)
+                throw new ArgumentOutOfRangeException(nameof(CudaLoopPartition));
+            if (GetCudaDeviceCount() == 0) throw new InvalidOperationException("CUDA device unavailable.");
+            int partitions = 1 << bits;
+            long total = ((long)max - min + 1) * partitions;
+            long completed = 0;
+            NativeMethods.CancellationProbe cancelled = () => token.IsCancellationRequested ? 1 : 0;
+            CheckCuda(NativeMethods.CudaInitialize());
+            try
+            {
+                inputs.Apply(mode);
+                CheckCuda(NativeMethods.CudaCalcInitialize());
+                for (long rerolls = min; rerolls <= max; rerolls++)
+                {
+                    token.ThrowIfCancellationRequested();
+                    CheckCuda(NativeMethods.PrepareCuda((int)rerolls));
+                    for (int part = 0; part < partitions; part++)
+                    {
+                        token.ThrowIfCancellationRequested();
+                        int status = token.CanBeCanceled
+                            ? NativeMethods.SearchCudaCancelable((uint)part, bits, cancelled)
+                            : NativeMethods.SearchCuda((uint)part, bits);
+                        if (status == 1) token.ThrowIfCancellationRequested();
+                        CheckCuda(status);
+                        int count = NativeMethods.GetResultCount();
+                        for (int i = 0; i < count; i++)
+                        {
+                            matches.Add(NativeMethods.GetResult(i));
+                            if (firstOnly) break;
+                        }
+                        progress.Report(++completed, total);
+                        if (firstOnly && matches.Count != 0) break;
+                    }
+                    if (firstOnly && matches.Count != 0) break;
+                }
+            }
+            catch
+            {
+                NativeMethods.CudaCalcFinalize();
+                throw;
+            }
+            CheckCuda(NativeMethods.CudaCalcFinalize());
+        }
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern void SetCudaTargetCondition5(int iv1, int iv2, int iv3, int iv4, int iv5);
+        private sealed class SearchProgress
+        {
+            private readonly IProgress<int> sink;
+            private int last = -1;
+            public SearchProgress(IProgress<int> sink) { this.sink = sink; }
 
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern void CudaCalcInitialize();
-
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern void PrepareCuda(int ivOffset);
-
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern void SearchCuda(uint ivs, int partitionBit);
-
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern int GetResultCount();
-
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern ulong GetResult(int index);
-
-		[DllImport("OneStarCalculatorLib.dll")]
-		static extern void CudaCalcFinalize();
-
-		[DllImport("OneStarCalculatorLib.dll")]
-		public static extern void CudaFinalize();
-
-		public int CudaLoopPartition { get; set; } = 0;
-		#endregion
-
-		public SeedSearcher(Mode mode)
-		{
-			m_Mode = mode;
-			InitializeConstData();
-		}
-
-		private readonly object lockObj = new object();
-		public void Calculate(bool isEnableStop, int minRerolls, int maxRerolls, System.IProgress<int> p)
-		{
-			Result.Clear();
-
-			if (m_Mode == Mode.Cuda35)
-			{
-				// 分割bit数
-				int partitionBit = CudaLoopPartition;
-
-				// 探索範囲
-				int searchLower = 0;
-				int searchUpper = (1 << partitionBit) - 1;
-
-				// 途中経過
-				int progress = 0;
-				int progressMax = (1 << partitionBit) * (maxRerolls - minRerolls + 1);
-
-				p?.Report(0);
-
-				// 計算前のCUDA初期化
-				CudaCalcInitialize();
-
-				for (int i = minRerolls; i <= maxRerolls; ++i)
-				{
-					// C++ライブラリ側の事前計算
-					PrepareCuda(i);
-
-					for (int ivs = searchLower; ivs <= searchUpper; ++ivs)
-					{
-						SearchCuda((uint)ivs, partitionBit);
-						int resultCount = GetResultCount();
-						if (resultCount > 0)
-						{
-							for (int a = 0; a < resultCount; ++a)
-							{
-								Result.Add(GetResult(a));
-								if (isEnableStop)
-								{
-									break;
-								}
-							}
-							if (Result.Count > 0 && isEnableStop)
-							{
-								break;
-							}
-						}
-						++progress;
-						p?.Report(progress * 1000 / progressMax);
-					}
-
-					if (Result.Count > 0 && isEnableStop)
-					{
-						break;
-					}
-				}
-
-				// 計算が終わったのでCUDA終了
-				CudaCalcFinalize();
-
-				// 結果を加工（[-3]にする）
-				for (int i = 0; i < Result.Count; ++i)
-				{
-					for (int a = 0; a < 3; ++a)
-					{
-						Result[i] = Result[i] + 0x7d5d4e8add6295a5ul;
-					}
-				}
-			}
-			else if (m_Mode == Mode.Star12)
-			{
-				// 探索範囲
-				int searchLower = 0;
-				int searchUpper = 0x10000000;
-
-				// 途中経過
-				int chunkPart = 16;
-
-				int progress = 0;
-				int chunkSize = searchUpper / chunkPart;
-				int chunkMax = chunkPart * (maxRerolls - minRerolls + 1);
-				int chunkCount = 1;
-
-				p?.Report(0);
-
-				for (int i = minRerolls; i <= maxRerolls; ++i)
-				{
-					int chunkOffset = (i - minRerolls) * chunkPart;
-
-					progress = 0;
-					chunkCount = 0;
-
-					// C++ライブラリ側の事前計算
-					Prepare(i);
-
-					// 並列探索
-					if (isEnableStop)
-					{
-						// 中断あり
-						Parallel.For(searchLower, searchUpper, (ivs, state) =>
-						{
-							ulong result = Search((ulong)ivs);
-							if (result != 0)
-							{
-								Result.Add(result);
-								state.Stop();
-							}
-							Interlocked.Increment(ref progress);
-							if (progress >= chunkCount * chunkSize)
-							{
-								lock (lockObj)
-								{
-									if (progress >= chunkCount * chunkSize)
-									{
-										p?.Report((chunkCount + chunkOffset) * 1000 / chunkMax);
-										++chunkCount;
-									}
-								}
-							}
-						});
-						if (Result.Count > 0)
-						{
-							break;
-						}
-					}
-					else
-					{
-						// 中断なし
-						Parallel.For(searchLower, searchUpper, (ivs) =>
-						{
-							ulong result = Search((ulong)ivs);
-							if (result != 0)
-							{
-								Result.Add(result);
-							}
-							Interlocked.Increment(ref progress);
-							if (progress >= chunkCount * chunkSize)
-							{
-								lock (lockObj)
-								{
-									if (progress >= chunkCount * chunkSize)
-									{
-										p?.Report((chunkCount + chunkOffset) * 1000 / chunkMax);
-										++chunkCount;
-									}
-								}
-							}
-						});
-					}
-				}
-			}
-			else if (m_Mode == Mode.Star35_5 || m_Mode == Mode.Star35_6)
-			{
-				// 探索範囲
-				int searchLower = 0;
-				int searchUpper = (m_Mode == Mode.Star35_5 ? 0x2000000 : 0x40000000);
-
-				// 途中経過
-				int chunkPart = 32;
-
-				int progress = 0;
-				int chunkSize = searchUpper / chunkPart;
-				int chunkMax = chunkPart * (maxRerolls - minRerolls + 1);
-				int chunkCount = 1;
-
-				p?.Report(0);
-
-				for (int i = minRerolls; i <= maxRerolls; ++i)
-				{
-					int chunkOffset = (i - minRerolls) * chunkPart;
-
-					progress = 0;
-					chunkCount = 0;
-
-					// C++ライブラリ側の事前計算
-					PrepareSix(i);
-
-					// 並列探索
-					if (isEnableStop)
-					{
-						// 中断あり
-						Parallel.For(searchLower, searchUpper, (ivs, state) =>
-						{
-							ulong result = SearchSix((ulong)ivs);
-							if (result != 0)
-							{
-								Result.Add(result);
-								state.Stop();
-							}
-							Interlocked.Increment(ref progress);
-							if (progress >= chunkCount * chunkSize)
-							{
-								lock (lockObj)
-								{
-									if (progress >= chunkCount * chunkSize)
-									{
-										p?.Report((chunkCount + chunkOffset) * 1000 / chunkMax);
-										++chunkCount;
-									}
-								}
-							}
-						});
-						if (Result.Count > 0)
-						{
-							break;
-						}
-					}
-					else
-					{
-						// 中断なし
-						Parallel.For(searchLower, searchUpper, (ivs) =>
-						{
-							ulong result = SearchSix((ulong)ivs);
-							if (result != 0)
-							{
-								Result.Add(result);
-							}
-							Interlocked.Increment(ref progress);
-							if (progress >= chunkCount * chunkSize)
-							{
-								lock (lockObj)
-								{
-									if (progress >= chunkCount * chunkSize)
-									{
-										p?.Report((chunkCount + chunkOffset) * 1000 / chunkMax);
-										++chunkCount;
-									}
-								}
-							}
-						});
-					}
-				}
-
-				// 結果を加工（[-3]にする）
-				for (int i = 0; i < Result.Count; ++i)
-				{
-					for (int a = 0; a < 3; ++a)
-					{
-						Result[i] = Result[i] + 0x7d5d4e8add6295a5ul;
-					}
-				}
-			}
-		}
-	}
+            public void Report(long completed, long total)
+            {
+                if (sink == null || total == 0) return;
+                int value = (int)(1000.0 * completed / total);
+                if (value <= Volatile.Read(ref last)) return;
+                lock (this)
+                {
+                    if (value <= last) return;
+                    last = value;
+                    sink.Report(value);
+                }
+            }
+        }
+    }
 }
