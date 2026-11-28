@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using PKHeX_Raid_Plugin;
 using PKHeX.Core;
-using System.Runtime.CompilerServices;
+using System.IO;
 
 namespace OneStar
 {
@@ -20,86 +20,16 @@ namespace OneStar
 		// マップスケール
 		readonly float c_MapScale = 250.0f / 458.0f; // ビュー上の幅/画像の幅
 
-		// ガラルポケモン
-		static readonly Dictionary<int, decimal> c_GalarForms = new Dictionary<int, decimal>{
-			{ 562, 562.1m }, // デスマス
-			{ 618, 618.1m }, // マッギョ
-			{  77,  77.1m }, // ポニータ
-			{  78,  78.1m }, // ギャロップ
-			{ 122, 122.1m }, // バリヤード
-			{ 222, 222.1m }, // サニーゴ
-			{ 263, 263.1m }, // ジグザグマ
-			{ 264, 264.1m }, // マッスグマ
-			{  52,  52.2m }, // ニャース
-			{  83,  83.1m }, // カモネギ
-			{ 110, 110.1m }, // マタドガス
-			{ 554, 993m }, // ダルマッカ
-			{ 555, 555.2m }, // ヒヒダルマ
-		};
+		public string EventLoadWarning { get; private set; }
 
-		// ♂のみ：バルキー系、エルレイド、ナゲキ、ダゲキ、ウォーグル系、オーロンゲ系
-		// ♀のみ：ビークイン、ユキメノコ、バルジーナ系、アマージョ系、ブリムオン系、マホイップ系
-		// 性別不明：メタモン、ヌケニン、ネンドール系、ドータクン系、ロトム、ギギギアル系、ゴルーグ系、シルヴァディ系、ダダリン、ポットデス系、タイレーツ、化石、伝説
-		static readonly Dictionary<int, int> c_FixedGender = new Dictionary<int, int> {
-			{ 236, 1 }, // バルキー
-			{ 106, 1 }, // サワムラー
-			{ 107, 1 }, // エビワラー
-			{ 237, 1 }, // カポエラー
-			{ 475, 1 }, // エルレイド
-			{ 538, 1 }, // ナゲキ
-			{ 539, 1 }, // ダゲキ
-			{ 627, 1 }, // ワシボン
-			{ 628, 1 }, // ウォーグル
-			{ 859, 1 }, // ベロバー
-			{ 860, 1 }, // ギモー
-			{ 861, 1 }, // オーロンゲ
-			{ 416, 2 }, // ビークイン
-			{ 478, 2 }, // ユキメノコ
-			{ 629, 2 }, // バルチャイ
-			{ 630, 2 }, // バルジーナ
-			{ 761, 2 }, // アマカジ
-			{ 762, 2 }, // アママイコ
-			{ 763, 2 }, // アマージョ
-			{ 856, 2 }, // ミブリム
-			{ 857, 2 }, // テブリム
-			{ 858, 2 }, // ブリムオン
-			{ 868, 2 }, // マホミル
-			{ 869, 2 }, // マホイップ
-			{ 132, 3 }, // メタモン
-			{ 292, 3 }, // ヌケニン
-			{ 343, 3 }, // ヤジロン
-			{ 344, 3 }, // ネンドール
-			{ 436, 3 }, // ドーミラー
-			{ 437, 3 }, // ドータクン
-			{ 479, 3 }, // ロトム
-			{ 599, 3 }, // ギアル
-			{ 600, 3 }, // ギギアル
-			{ 601, 3 }, // ギギギアル
-			{ 622, 3 }, // ゴビット
-			{ 623, 3 }, // ゴルーグ
-			{ 772, 3 }, // タイプ：ヌル
-			{ 773, 3 }, // シルヴァディ
-			{ 781, 3 }, // ダダリン
-			{ 854, 3 }, // ヤバチャ
-			{ 855, 3 }, // ポットデス
-			{ 870, 3 }, // タイレーツ
-			{ 880, 3 }, // パッチラゴン
-			{ 881, 3 }, // パッチルドン
-			{ 882, 3 }, // ウオノラゴン
-			{ 883, 3 }, // ウオチルドン
-			{ 888, 3 }, // ザシアン
-			{ 889, 3 }, // ザマゼンタ
-			{ 890, 3 }, // ムゲンダイナ
-		};
+		internal string EventPath { get; }
 
-		public RaidData()
+		public RaidData() : this(AppFiles.UserDirectory) { }
+		internal RaidData(string userDirectory)
 		{
-			m_EventDenList = new EventDenList();
-			m_EventDenList.Load("data/EventDen.json");
-
-			// DLCレイドデータ読み込み
-			m_AdditionalDenList = new EventDenList();
-			m_AdditionalDenList.Load("data/AdditionalDen.json");
+			EventPath = Path.Combine(userDirectory, "EventDen.json");
+			m_AdditionalDenList = EventDenList.ReadValidated(AppFiles.Bundled("AdditionalDen.json"));
+			LoadEventRaidData();
 		}
 
 		// 恒常レイド
@@ -173,7 +103,7 @@ namespace OneStar
 			}
 			else
 			{
-				return GetRaidEntries(-1, version, 0);
+				return Array.Empty<RaidTemplate>();
 			}
 		}
 
@@ -195,7 +125,7 @@ namespace OneStar
 			}
 			else
 			{
-				return GetRaidEntries(-1, version, 0);
+				return Array.Empty<RaidTemplate>();
 			}
 		}
 
@@ -219,7 +149,24 @@ namespace OneStar
         }
 		public void LoadEventRaidData()
 		{
-			m_EventDenList.Load("data/EventDen.json");
+			string cached = EventPath;
+			if (File.Exists(cached))
+			{
+				try
+				{
+					m_EventDenList = EventDenList.ReadValidated(cached);
+					return;
+				}
+				catch (Exception ex) { EventLoadWarning = ex.Message; }
+			}
+			m_EventDenList = EventDenList.ReadValidated(AppFiles.Bundled("EventDen.json"));
+		}
+
+		internal void InstallEventRaidData(string stagedPath)
+		{
+			var loaded = EventDenList.ReadValidated(stagedPath);
+			AppFiles.Install(stagedPath, EventPath);
+			m_EventDenList = loaded;
 		}
 
         // 1ランク1ポケモンごとに対応するデータ
@@ -234,8 +181,10 @@ namespace OneStar
 
 			public int FlawlessIvs { get; private set; }
 			public bool IsGigantamax { get; private set; }
+			public int ShinyType { get; private set; }
 			public int Ability { get; private set; }
 			public bool IsFixedGender { get; private set; }
+			bool isGenderLockedByRaid;
 
 			public override string ToString() { return Key; }
 
@@ -311,12 +260,13 @@ namespace OneStar
 
 				FlawlessIvs = entry.FlawlessIVs;
 				IsGigantamax = entry.IsGigantamax;
+				ShinyType = entry.ShinyType;
 
 				// 特性
 				Ability = entry.Ability;
 
-				PersonalInfo info = PersonalTable.SWSH[DataSpecies];
-				if (info.ATK == 0)
+				PersonalInfo info = IsDataSWSH ? PersonalTable.SWSH[DataSpecies] : PersonalTable.USUM[DataSpecies];
+				if (IsDataSWSH && info.ATK == 0)
 				{
 					info = PersonalTable.USUM[DataSpecies];
 					IsDataSWSH = false;
@@ -331,7 +281,8 @@ namespace OneStar
 				}
 				else
 				{
-					IsFixedGender = (entry.Gender != 0);
+					isGenderLockedByRaid = entry.Gender != 0;
+					IsFixedGender = isGenderLockedByRaid;
 				}
 
 				RefreshKey();
@@ -367,6 +318,11 @@ namespace OneStar
 					key += Messages.Instance.SystemLabel["Gigantamax"];
 				}
 
+				if (isGenderLockedByRaid)
+					key += " (" + Messages.Instance.SystemLabel["GenderFixed"] + ")";
+				if (ShinyType == 2)
+					key += " (" + Messages.Instance.SystemLabel["ForcedShiny"] + ")";
+
 				// V固定数のkeyを付与
 				key += $" [{Messages.Instance.IvsInfo[FlawlessIvs]} / ";
 
@@ -385,7 +341,7 @@ namespace OneStar
 				}
 				else
 				{
-					key += $"]";
+					key += Messages.Instance.Ability[Ability] + "]";
 				}
 
 				Key = key;

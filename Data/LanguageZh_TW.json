@@ -25,7 +25,7 @@
 		"溫順"	    :"21",
 		"自大"		:"22",
 		"慎重"	    :"23",
-		"浮躁"		:"24",
+		"浮躁"		:"24"
 	},
 	"Characteristic": {
 		"經常睡午覺"		:"0",
@@ -33,18 +33,18 @@
 		"抗打能力強"		:"2",
 		"對聲音敏感"		:"3",
 		"喜歡惡作劇"		:"4",
-		"有一點點愛慕虛榮"	:"5",
+		"有一點點愛慕虛榮"	:"5"
 	},
 	"Gender": [
 		"公",
 		"母",
-		"無性別",
+		"無性別"
 	],
 	"Ability": [
 		"特性1",
 		"特性2",
 		"一般",
-		"夢特",
+		"夢特"
 	],
 	"Status": [
 		"HP",
@@ -53,14 +53,14 @@
 		"特攻",
 		"特防",
 		"速度",
-		"等級",
+		"等級"
 	],
 	"RankPrefix": [
 		"1★ ",
 		"2★ ",
 		"3★ ",
 		"4★ ",
-		"5★ ",
+		"5★ "
 	],
     "IvsInfo": [
         "0V",
@@ -69,7 +69,7 @@
         "3V",
         "4V",
         "5V",
-        "6V",
+        "6V"
     ],
 	"SystemLabel": {
 		"Tab35": "★3～5",
@@ -97,6 +97,8 @@
 		"ShowAbilityName": "顯示特性名稱",
 		"ListButton": "列表輸出",
 		"ShowDuration": "顯示計算時間",
+		"CancelOperation": "取消",
+		"ForcedShiny": "必定異色",
 		"StartSearch": "檢索開始",
 		"Searching": "檢索中",
 		"Rerolls": "允許 V 偏差",
@@ -129,15 +131,18 @@
 		"GenderMF31": "公:母=3:1",
 		"GenderMF11": "公:母=1:1",
 		"GenderMF13": "公:母=1:3",
-		"GenderMF17": "公:母=1:7",
+		"GenderMF17": "公:母=1:7"
 	},
 	"CheckIvsResult": [
 		"失敗！",
 		"成功！ 下一步 -> 3V",
 		"成功！ 下一步 -> 4V",
-		"成功！ 下一步 -> 3V or 4V",
+		"成功！ 下一步 -> 3V or 4V"
 	],
 	"ErrorMessage": {
+		"CharacteristicMismatch": "個性對應的個體值必須是31。",
+		"RerollRange": "請檢查重抽次數的範圍。",
+		"InsufficientTarget": "無法從兩組個體值確定足夠的連續亂數。請檢查個體值與固定V數。",
 		"DialogTitle": "錯誤！",
 		"IvsFormat": "無效的個體值。\n(0～31的半形數字有效)",
 		"IvsStrict1": "第一幀的寶可夢不能沒有 V (個體值31)",
@@ -158,7 +163,7 @@
 		"UpdateEventDenFailed": "資料更新失敗。",
 		"GpuCheckFailed": "測試失敗。",
 		"NoCudaDevice": "無可用的 CUDA 裝置。",
-		"GpuError32bit": "只有 64bit 的版本才支援 GPU 計算。",
+		"GpuError32bit": "只有 64bit 的版本才支援 GPU 計算。"
 	},
 	"SystemMessage": {
 		"ResultDialogTitle": "結果",
@@ -166,7 +171,7 @@
 		"FindManyIvs": "找到複數的 IVs。",
 		"EncounterInfoDialogTitle": "遭遇資訊",
 		"UpdateEventDenSuccessed": "資料更新成功。",
-		"GpuCheckSuccessed": "測試成功。\n使用時間：",
+		"GpuCheckSuccessed": "測試成功。\n使用時間："
 	},
 	"ListLabel": {
 		"Frame": "幀數",
@@ -175,7 +180,7 @@
 		"Nature": "性格",
 		"Shiny": "色違",
 		"StarShiny": "★",
-		"SquareShiny": "◆",
+		"SquareShiny": "◆"
 	},
 	"Pokemon": {
 		"Abomasnow": "460",
@@ -666,7 +671,7 @@
         "Rockruff (Own Tempo)": "744.1",
         "Lycanroc (Midday)": "745",
         "Lycanroc (Midnight)": "745.1",
-        "Lycanroc (Dusk)": "745.2",
+        "Lycanroc (Dusk)": "745.2"
 	},
 	"Den": {
 		"活動巢穴": "-1",
@@ -859,7 +864,6 @@
         "[IA] Workout Sea 5": "187",
         "[IA] Workout Sea 6": "188",
         "[IA] Workout Sea 7": "189",
-        "[IA] Workout Sea 7": "188",
         "[CT] Slippery Slope 1": "190",
         "[CT] Slippery Slope 2": "191",
         "[CT] Slippery Slope 3": "192",
@@ -871,27 +875,27 @@
         "[CT] Frostpoint Field 3": "198",
         "[CT] Frostpoint Field 4": "199",
         "[CT] Frostpoint Field 5": "200",
-        "[CT] Giant\'s Bed 1": "201",
-        "[CT] Giant\'s Bed 2": "202",
-        "[CT] Giant\'s Bed 3": "203",
-        "[CT] Giant\'s Bed 4": "204",
-        "[CT] Giant\'s Bed 5": "205",
-        "[CT] Giant\'s Bed 6": "206",
-        "[CT] Giant\'s Bed 7": "207",
-        "[CT] Giant\'s Bed 8": "208",
-        "[CT] Giant\'s Bed 9": "209",
-        "[CT] Giant\'s Bed 10": "210",
-        "[CT] Giant\'s Bed 11": "211",
-        "[CT] Giant\'s Bed 12": "212",
-        "[CT] Giant\'s Bed 13": "213",
-        "[CT] Giant\'s Bed 14": "214",
-        "[CT] Giant\'s Bed 15": "215",
-        "[CT] Giant\'s Bed 16": "216",
-        "[CT] Giant\'s Bed 17": "217",
-        "[CT] Giant\'s Bed 18": "218",
-        "[CT] Giant\'s Bed 19": "219",
-        "[CT] Giant\'s Bed 20": "220",
-        "[CT] Giant\'s Bed 21": "221",
+        "[CT] Giant's Bed 1": "201",
+        "[CT] Giant's Bed 2": "202",
+        "[CT] Giant's Bed 3": "203",
+        "[CT] Giant's Bed 4": "204",
+        "[CT] Giant's Bed 5": "205",
+        "[CT] Giant's Bed 6": "206",
+        "[CT] Giant's Bed 7": "207",
+        "[CT] Giant's Bed 8": "208",
+        "[CT] Giant's Bed 9": "209",
+        "[CT] Giant's Bed 10": "210",
+        "[CT] Giant's Bed 11": "211",
+        "[CT] Giant's Bed 12": "212",
+        "[CT] Giant's Bed 13": "213",
+        "[CT] Giant's Bed 14": "214",
+        "[CT] Giant's Bed 15": "215",
+        "[CT] Giant's Bed 16": "216",
+        "[CT] Giant's Bed 17": "217",
+        "[CT] Giant's Bed 18": "218",
+        "[CT] Giant's Bed 19": "219",
+        "[CT] Giant's Bed 20": "220",
+        "[CT] Giant's Bed 21": "221",
         "[CT] Old Cemetery 1": "222",
         "[CT] Old Cemetery 2": "223",
         "[CT] Snowslide Slope 1": "224",
@@ -907,11 +911,11 @@
         "[CT] Path to the Peak 2": "234",
         "[CT] Path to the Peak 3": "235",
         "[CT] Crown Shrine 1": "236",
-        "[CT] Giant\'s Foot 1": "237",
-        "[CT] Giant\'s Foot 2": "238",
-        "[CT] Giant\'s Foot 3": "239",
-        "[CT] Giant\'s Foot 4": "240",
-        "[CT] Giant\'s Foot 5": "241",
+        "[CT] Giant's Foot 1": "237",
+        "[CT] Giant's Foot 2": "238",
+        "[CT] Giant's Foot 3": "239",
+        "[CT] Giant's Foot 4": "240",
+        "[CT] Giant's Foot 5": "241",
         "[CT] Frigid Sea 1": "242",
         "[CT] Frigid Sea 2": "243",
         "[CT] Frigid Sea 3": "244",
@@ -945,14 +949,14 @@
         "[CT] Ballimere Lake 15": "272",
         "[CT] Ballimere Lake 16": "273",
         "[CT] Ballimere Lake 17": "274",
-        "[CT] Dyna Tree Hill 1": "275",
+        "[CT] Dyna Tree Hill 1": "275"
 	},
 	"Version": [
 		"劍",
-		"盾",
+		"盾"
 	],
 	"DenRarity": [
 		"普通",
-		"稀有",
-	],
+		"稀有"
+	]
 }

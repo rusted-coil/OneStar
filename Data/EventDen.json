@@ -31,7 +31,7 @@
                 {"Species":869,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":5,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":869,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":6,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":839,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":839,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":839,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200109_Sh":{
             "Entries":[
@@ -64,7 +64,7 @@
                 {"Species":869,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":3,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":869,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":4,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":131,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":131,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":131,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200131_Sw":{
             "Entries":[
@@ -97,7 +97,7 @@
                 {"Species":868,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":868,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":841,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":839,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":839,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200131_Sh":{
             "Entries":[
@@ -130,7 +130,7 @@
                 {"Species":868,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":868,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":842,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":131,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":131,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200207_Sw":{
             "Entries":[
@@ -163,7 +163,7 @@
                 {"Species":868,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":99, "Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":861,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":849,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":849,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200207_Sh":{
             "Entries":[
@@ -196,7 +196,7 @@
                 {"Species":868,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":826,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":858,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":849,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":849,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200217_Sw":{
             "Entries":[
@@ -229,7 +229,7 @@
                 {"Species":861,"Probabilities":[ 0, 0, 0, 0, 3],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":861,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":849,"Probabilities":[ 0, 0, 0, 0, 4],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":849,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
+                {"Species":849,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0}
             ]},
         "20200217_Sh":{
             "Entries":[
@@ -262,7 +262,7 @@
                 {"Species":858,"Probabilities":[ 0, 0, 0, 0, 3],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":858,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":849,"Probabilities":[ 0, 0, 0, 0, 4],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":849,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
+                {"Species":849,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0}
             ]},
         "20200227_Sw":{
             "Entries":[
@@ -293,7 +293,7 @@
                 {"Species":849,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":99, "Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":861,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":150,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false, "ShinyType":0},
+                {"Species":150,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false, "ShinyType":0}
             ]},
         "20200227_Sh":{
             "Entries":[
@@ -324,7 +324,7 @@
                 {"Species":849,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":826,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":858,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":150,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false, "ShinyType":0},
+                {"Species":150,"Probabilities":[ 0, 0, 0, 0,30],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false, "ShinyType":0}
             ]},
         "20200309_Sw":{
             "Entries":[
@@ -355,7 +355,7 @@
                 {"Species":143,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":143,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":68, "Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":68, "Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
+                {"Species":68, "Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0}
             ]},
         "20200309_Sh":{
             "Entries":[
@@ -386,7 +386,7 @@
                 {"Species":143,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":143,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":94, "Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":94, "Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
+                {"Species":94, "Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0}
             ]},
         "20200319_Sw":{
             "Entries":[
@@ -419,7 +419,7 @@
                 {"Species":143,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":630,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":2,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":78, "Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":2,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":68, "Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
+                {"Species":68, "Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0}
             ]},
         "20200319_Sh":{
             "Entries":[
@@ -452,7 +452,7 @@
                 {"Species":143,"Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":628,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":2,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":865,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":2,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":68, "Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
+                {"Species":68, "Probabilities":[ 0, 0, 0, 0,10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0}
             ]},
         "20200326_Sw":{
             "Entries":[
@@ -473,7 +473,7 @@
                 {"Species":879,"Probabilities":[ 0, 0, 0,20, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":884,"Probabilities":[ 0, 0, 0,30, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":879,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
-                {"Species":884,"Probabilities":[ 0, 0, 0, 0,60],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
+                {"Species":884,"Probabilities":[ 0, 0, 0, 0,60],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0}
             ]},
         "20200326_Sh":{
             "Entries":[
@@ -494,7 +494,7 @@
                 {"Species":879,"Probabilities":[ 0, 0, 0,20, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":884,"Probabilities":[ 0, 0, 0,30, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":6,  "Probabilities":[ 0, 0, 0, 0,60],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
-                {"Species":569,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
+                {"Species":569,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0}
             ]},
         "20200410_Sw":{
             "Entries":[
@@ -522,7 +522,7 @@
                 {"Species":360,"Probabilities":[ 0, 0, 0,10, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":879,"Probabilities":[ 0, 0, 0, 0,25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":884,"Probabilities":[ 0, 0, 0, 0,35],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
-                {"Species":132,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":132,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20200410_Sh":{
             "Entries":[
@@ -550,7 +550,7 @@
                 {"Species":360,"Probabilities":[ 0, 0, 0,10, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":569,"Probabilities":[ 0, 0, 0, 0,25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
                 {"Species":  6,"Probabilities":[ 0, 0, 0, 0,35],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true, "ShinyType":0},
-                {"Species":132,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":132,"Probabilities":[ 0, 0, 0, 0,40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20200428_Sw":{
             "Entries":[
@@ -583,7 +583,7 @@
                 {"Species":530,"Probabilities":[ 0, 0, 0, 0,15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":547,"Probabilities":[ 0, 0, 0, 0,15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":887,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":468,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":468,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20200428_Sh":{
             "Entries":[
@@ -616,7 +616,7 @@
                 {"Species":530,"Probabilities":[ 0, 0, 0, 0,15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":547,"Probabilities":[ 0, 0, 0, 0,15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":887,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":468,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":468,"Probabilities":[ 0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20200512_Sw":{
             "Entries":[
@@ -624,7 +624,7 @@
                 {"Species":25,"Probabilities":[ 0,100, 0, 0, 0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":25,"Probabilities":[ 0, 0,100, 0, 0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":25,"Probabilities":[ 0, 0, 0,100, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":25,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":25,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200512_Sh":{
             "Entries":[
@@ -632,7 +632,7 @@
                 {"Species":25,"Probabilities":[ 0,100, 0, 0, 0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":25,"Probabilities":[ 0, 0,100, 0, 0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":25,"Probabilities":[ 0, 0, 0,100, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":25,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":25,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200519_Sw":{
             "Entries":[
@@ -640,7 +640,7 @@
                 {"Species":133,"Probabilities":[ 0,100, 0, 0, 0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":133,"Probabilities":[ 0, 0,100, 0, 0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":133,"Probabilities":[ 0, 0, 0,100, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":133,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":133,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200519_Sh":{
             "Entries":[
@@ -648,7 +648,7 @@
                 {"Species":133,"Probabilities":[ 0,100, 0, 0, 0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":133,"Probabilities":[ 0, 0,100, 0, 0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":133,"Probabilities":[ 0, 0, 0,100, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":133,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":133,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200526_Sw":{
             "Entries":[
@@ -656,7 +656,7 @@
                 {"Species":52,"Probabilities":[ 0,100, 0, 0, 0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":52,"Probabilities":[ 0, 0,100, 0, 0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":52,"Probabilities":[ 0, 0, 0,100, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":52,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":52,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200526_Sh":{
             "Entries":[
@@ -664,7 +664,7 @@
                 {"Species":52,"Probabilities":[ 0,100, 0, 0, 0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":52,"Probabilities":[ 0, 0,100, 0, 0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":52,"Probabilities":[ 0, 0, 0,100, 0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":52,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":52,"Probabilities":[ 0, 0, 0, 0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200602_Sw":{
             "Entries":[
@@ -683,7 +683,7 @@
                 {"Species":143,"Probabilities":[  0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":849,"Probabilities":[  0, 0, 0, 0,25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species": 94,"Probabilities":[  0, 0, 0, 0,15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":884,"Probabilities":[  0, 0, 0, 0,15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":884,"Probabilities":[  0, 0, 0, 0,15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200602_Sh":{
             "Entries":[
@@ -702,7 +702,7 @@
                 {"Species":143,"Probabilities":[  0, 0, 0, 0,20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":849,"Probabilities":[  0, 0, 0, 0,25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":839,"Probabilities":[  0, 0, 0, 0,25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":879,"Probabilities":[  0, 0, 0, 0,15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":879,"Probabilities":[  0, 0, 0, 0,15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200618_Sw":{
             "Entries":[
@@ -722,7 +722,7 @@
                 {"Species":849,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species": 94,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":884,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":143,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":143,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200618_Sh":{
             "Entries":[
@@ -742,7 +742,7 @@
                 {"Species":849,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species": 68,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":879,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":143,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":143,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200630_Sw":{
             "Entries":[
@@ -775,7 +775,7 @@
                 {"Species":112,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":863,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":839,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":879,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":879,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200630_Sh":{
             "Entries":[
@@ -808,7 +808,7 @@
                 {"Species":112,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":863,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":839,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":879,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":879,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200717_Sw":{
             "Entries":[
@@ -840,7 +840,8 @@
                 {"Species":319,"Probabilities":[  0,  0,  0,  0, 18],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":593,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":771,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":321,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":1},
+                {"Species":321,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":321,"Probabilities":[  0,  0,  0,  0,  2],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":1}
             ]},
         "20200717_Sh":{
             "Entries":[
@@ -872,7 +873,8 @@
                 {"Species":319,"Probabilities":[  0,  0,  0,  0, 18],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":593,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":771,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":321,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":1},
+                {"Species":321,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":321,"Probabilities":[  0,  0,  0,  0,  2],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":1}
             ]},
         "20200801_Sw":{
             "Entries":[
@@ -905,7 +907,7 @@
                 {"Species":423,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":450,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":834,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":844,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":844,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200801_Sh":{
             "Entries":[
@@ -938,7 +940,7 @@
                 {"Species":423,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":450,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":834,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":844,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":844,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200806_Sw":{
             "Entries":[
@@ -966,7 +968,7 @@
                 {"Species": 25,"Probabilities":[  0,  0,  0,  0, 39],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 26,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 26,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":778,"Probabilities":[  0,  0,  0,  0,  1],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":778,"Probabilities":[  0,  0,  0,  0,  1],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20200806_Sh":{
             "Entries":[
@@ -994,7 +996,7 @@
                 {"Species": 25,"Probabilities":[  0,  0,  0,  0, 39],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 26,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 26,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":778,"Probabilities":[  0,  0,  0,  0,  1],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":778,"Probabilities":[  0,  0,  0,  0,  1],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20200901_Sw":{
             "Entries":[
@@ -1027,7 +1029,7 @@
                 {"Species":830,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":836,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":842,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":849,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":849,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200901_Sh":{
             "Entries":[
@@ -1060,7 +1062,7 @@
                 {"Species":830,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":836,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":841,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":849,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":849,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20200918_Sw":{
             "Entries":[
@@ -1092,7 +1094,7 @@
                 {"Species": 40,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":182,"Probabilities":[  0,  0,  0,  0, 16],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":518,"Probabilities":[  0,  0,  0,  0, 16],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":549,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":549,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20200918_Sh":{
             "Entries":[
@@ -1124,7 +1126,7 @@
                 {"Species": 40,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":182,"Probabilities":[  0,  0,  0,  0, 16],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":518,"Probabilities":[  0,  0,  0,  0, 16],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":549,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":549,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20201001_Sw":{
             "Entries":[
@@ -1157,7 +1159,7 @@
                 {"Species":426,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":635,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":861,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":877,"Probabilities":[  0,  0,  0,  0, 13],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":877,"Probabilities":[  0,  0,  0,  0, 13],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20201001_Sh":{
             "Entries":[
@@ -1190,7 +1192,7 @@
                 {"Species":426,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":635,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":861,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":877,"Probabilities":[  0,  0,  0,  0, 13],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":877,"Probabilities":[  0,  0,  0,  0, 13],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20201102_Sw":{
             "Entries":[
@@ -1223,7 +1225,7 @@
                 {"Species":213,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":291,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":454,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":569,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":569,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20201102_Sh":{
             "Entries":[
@@ -1256,7 +1258,7 @@
                 {"Species":213,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":291,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":454,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":569,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":569,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20201120_Sw":{
             "Entries":[
@@ -1283,7 +1285,7 @@
                 {"Species":591,"Probabilities":[  0,  0,  0,  0, 16],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":756,"Probabilities":[  0,  0,  0,  0, 16],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":819,"Probabilities":[  0,  0,  0,  0, 32],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":820,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":820,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20201120_Sh":{
             "Entries":[
@@ -1310,7 +1312,7 @@
                 {"Species":591,"Probabilities":[  0,  0,  0,  0, 16],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":756,"Probabilities":[  0,  0,  0,  0, 16],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":819,"Probabilities":[  0,  0,  0,  0, 32],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":820,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":820,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20201201_Sw":{
             "Entries":[
@@ -1343,7 +1345,7 @@
                 {"Species":461,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":713,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":776,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":851,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":851,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20201201_Sh":{
             "Entries":[
@@ -1376,7 +1378,7 @@
                 {"Species":461,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":713,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":776,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":851,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":851,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20201225_Sw":{
             "Entries":[
@@ -1404,7 +1406,7 @@
                 {"Species":225,"Probabilities":[  0,  0,  0,  0, 40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":609,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 37,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":873,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":873,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20201225_Sh":{
             "Entries":[
@@ -1432,7 +1434,7 @@
                 {"Species":225,"Probabilities":[  0,  0,  0,  0, 40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":609,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 37,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":873,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":873,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210101_Sw":{
             "Entries":[
@@ -1465,7 +1467,7 @@
                 {"Species":706,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":573,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":760,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":884,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":884,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210101_Sh":{
             "Entries":[
@@ -1498,7 +1500,7 @@
                 {"Species":706,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":573,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":760,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":884,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":884,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210122_Sw":{
             "Entries":[
@@ -1516,7 +1518,7 @@
                 {"Species":626,"Probabilities":[  0,  0,  0, 33,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":128,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":241,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":626,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":626,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210122_Sh":{
             "Entries":[
@@ -1534,7 +1536,7 @@
                 {"Species":626,"Probabilities":[  0,  0,  0, 33,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":128,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":241,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":626,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":626,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210201_Sw":{
             "Entries":[
@@ -1567,7 +1569,7 @@
                 {"Species":579,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":576,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":826,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":870,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":870,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210201_Sh":{
             "Entries":[
@@ -1600,7 +1602,7 @@
                 {"Species":579,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":576,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":826,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":870,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":870,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210204_Sw":{
             "Entries":[
@@ -1628,7 +1630,7 @@
                 {"Species":330,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":623,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":845,"Probabilities":[  0,  0,  0,  0, 50],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":876,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":2,"Gigantamax":false,"ShinyType":0},
+                {"Species":876,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":2,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210204_Sh":{
             "Entries":[
@@ -1656,7 +1658,7 @@
                 {"Species":330,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":623,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":845,"Probabilities":[  0,  0,  0,  0, 50],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":876,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":2,"Gigantamax":false,"ShinyType":0},
+                {"Species":876,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":2,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210212_Sw":{
             "Entries":[
@@ -1664,7 +1666,7 @@
                 {"Species":868,"Probabilities":[  0,100,  0,  0,  0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":868,"Probabilities":[  0,  0,100,  0,  0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":868,"Probabilities":[  0,  0,  0,100,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":868,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":868,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210212_Sh":{
             "Entries":[
@@ -1672,7 +1674,7 @@
                 {"Species":868,"Probabilities":[  0,100,  0,  0,  0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":868,"Probabilities":[  0,  0,100,  0,  0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":868,"Probabilities":[  0,  0,  0,100,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":868,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":868,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210301_Sw":{
             "Entries":[
@@ -1705,7 +1707,7 @@
                 {"Species":628,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":823,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":847,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":858,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":858,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210301_Sh":{
             "Entries":[
@@ -1738,7 +1740,7 @@
                 {"Species":628,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":823,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":847,"Probabilities":[  0,  0,  0,  0, 15],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":858,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":858,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210326_Sw":{
             "Entries":[
@@ -1769,7 +1771,7 @@
                 {"Species":421,"Probabilities":[  0,  0,  0,  0, 19],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":549,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":754,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":764,"Probabilities":[  0,  0,  0,  0, 19],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":764,"Probabilities":[  0,  0,  0,  0, 19],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210326_Sh":{
             "Entries":[
@@ -1800,7 +1802,7 @@
                 {"Species":421,"Probabilities":[  0,  0,  0,  0, 19],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":549,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":754,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":764,"Probabilities":[  0,  0,  0,  0, 19],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":764,"Probabilities":[  0,  0,  0,  0, 19],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210401_Sw":{
             "Entries":[
@@ -1833,7 +1835,7 @@
                 {"Species":834,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":826,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":851,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":832,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":832,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210401_Sh":{
             "Entries":[
@@ -1866,7 +1868,7 @@
                 {"Species":834,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":826,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":851,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":832,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":832,"Probabilities":[  0,  0,  0,  0, 17],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210402_Sw":{
             "Entries":[
@@ -1885,7 +1887,7 @@
                 {"Species":184,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":428,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":660,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":815,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":815,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210402_Sh":{
             "Entries":[
@@ -1904,7 +1906,7 @@
                 {"Species":184,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":428,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":660,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":815,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":815,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210423_Sw":{
             "Entries":[
@@ -1912,7 +1914,7 @@
                 {"Species":875,"Probabilities":[  0,100,  0,  0,  0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":875,"Probabilities":[  0,  0,100,  0,  0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":875,"Probabilities":[  0,  0,  0,100,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":875,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":875,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210423_Sh":{
             "Entries":[
@@ -1920,7 +1922,7 @@
                 {"Species":875,"Probabilities":[  0,100,  0,  0,  0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":875,"Probabilities":[  0,  0,100,  0,  0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":875,"Probabilities":[  0,  0,  0,100,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":875,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":875,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210430_Sw":{
             "Entries":[
@@ -1939,7 +1941,7 @@
                 {"Species": 52,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":2,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 52,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 52,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species": 52,"Probabilities":[  0,  0,  0,  0,  8],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species": 52,"Probabilities":[  0,  0,  0,  0,  8],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210430_Sh":{
             "Entries":[
@@ -1958,7 +1960,7 @@
                 {"Species": 52,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":2,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 52,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 52,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species": 52,"Probabilities":[  0,  0,  0,  0,  8],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species": 52,"Probabilities":[  0,  0,  0,  0,  8],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210521_Sw":{
             "Entries":[
@@ -1970,7 +1972,7 @@
                 {"Species":831,"Probabilities":[  0,  0,  0, 49,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":832,"Probabilities":[  0,  0,  0, 51,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":831,"Probabilities":[  0,  0,  0,  0, 38],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":832,"Probabilities":[  0,  0,  0,  0, 62],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":832,"Probabilities":[  0,  0,  0,  0, 62],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210521_Sh":{
             "Entries":[
@@ -1982,7 +1984,7 @@
                 {"Species":831,"Probabilities":[  0,  0,  0, 49,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":832,"Probabilities":[  0,  0,  0, 51,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":831,"Probabilities":[  0,  0,  0,  0, 38],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":832,"Probabilities":[  0,  0,  0,  0, 62],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":832,"Probabilities":[  0,  0,  0,  0, 62],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210604_Sw":{
             "Entries":[
@@ -2006,7 +2008,7 @@
                 {"Species":  3,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":186,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":453,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":537,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":537,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210604_Sh":{
             "Entries":[
@@ -2030,7 +2032,7 @@
                 {"Species":  3,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":186,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":453,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":537,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":537,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210625_Sw":{
             "Entries":[
@@ -2048,7 +2050,7 @@
                 {"Species":853,"Probabilities":[  0,  0,  0, 32,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":224,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":687,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":853,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":853,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210625_Sh":{
             "Entries":[
@@ -2066,7 +2068,7 @@
                 {"Species":853,"Probabilities":[  0,  0,  0, 32,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":224,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":687,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":853,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":853,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210709_Sw":{
             "Entries":[
@@ -2094,7 +2096,7 @@
                 {"Species":109,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":202,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":868,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":879,"Probabilities":[  0,  0,  0,  0, 24],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":879,"Probabilities":[  0,  0,  0,  0, 24],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210709_Sh":{
             "Entries":[
@@ -2122,7 +2124,7 @@
                 {"Species":109,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":202,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":868,"Probabilities":[  0,  0,  0,  0, 22],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":879,"Probabilities":[  0,  0,  0,  0, 24],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":879,"Probabilities":[  0,  0,  0,  0, 24],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20210723_Sw":{
             "Entries":[
@@ -2140,7 +2142,7 @@
                 {"Species":142,"Probabilities":[  0,  0,  0, 34,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":138,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":140,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":142,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":142,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210723_Sh":{
             "Entries":[
@@ -2158,7 +2160,7 @@
                 {"Species":142,"Probabilities":[  0,  0,  0, 34,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":138,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":140,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":142,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":142,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210806_Sw":{
             "Entries":[
@@ -2191,7 +2193,7 @@
                 {"Species":214,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":291,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":479,"Probabilities":[  0,  0,  0,  0, 19],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":584,"Probabilities":[  0,  0,  0,  0,  2],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":1},
+                {"Species":584,"Probabilities":[  0,  0,  0,  0,  2],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":1}
             ]},
         "20210806_Sh":{
             "Entries":[
@@ -2224,7 +2226,7 @@
                 {"Species":214,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":291,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":479,"Probabilities":[  0,  0,  0,  0, 19],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":584,"Probabilities":[  0,  0,  0,  0,  2],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":1},
+                {"Species":584,"Probabilities":[  0,  0,  0,  0,  2],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":1}
             ]},
         "20210820_Sw":{
             "Entries":[
@@ -2243,7 +2245,7 @@
                 {"Species": 94,"Probabilities":[  0,  0,  0,  0, 23],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 94,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":609,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":426,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":426,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210820_Sh":{
             "Entries":[
@@ -2262,7 +2264,7 @@
                 {"Species": 94,"Probabilities":[  0,  0,  0,  0, 23],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 94,"Probabilities":[  0,  0,  0,  0, 10],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":609,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":426,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":426,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210903_Sw":{
             "Entries":[
@@ -2285,7 +2287,7 @@
                 {"Species":334,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":479,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":573,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":767,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":767,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210903_Sh":{
             "Entries":[
@@ -2308,7 +2310,7 @@
                 {"Species":334,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":479,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":1,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":573,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":767,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":767,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210917_Sw":{
             "Entries":[
@@ -2321,7 +2323,7 @@
                 {"Species":337,"Probabilities":[  0,  0,  0, 50,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":338,"Probabilities":[  0,  0,  0, 50,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":337,"Probabilities":[  0,  0,  0,  0, 50],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":338,"Probabilities":[  0,  0,  0,  0, 50],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":338,"Probabilities":[  0,  0,  0,  0, 50],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20210917_Sh":{
             "Entries":[
@@ -2334,7 +2336,7 @@
                 {"Species":337,"Probabilities":[  0,  0,  0, 50,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":338,"Probabilities":[  0,  0,  0, 50,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":337,"Probabilities":[  0,  0,  0,  0, 50],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":338,"Probabilities":[  0,  0,  0,  0, 50],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":338,"Probabilities":[  0,  0,  0,  0, 50],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20211001_Sw":{
             "Entries":[
@@ -2352,7 +2354,7 @@
                 {"Species":728,"Probabilities":[  0,  0,  0, 33,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":722,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":725,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":728,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":728,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20211001_Sh":{
             "Entries":[
@@ -2370,7 +2372,7 @@
                 {"Species":728,"Probabilities":[  0,  0,  0, 33,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":722,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":725,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":728,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":728,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20211029_Sw":{
             "Entries":[
@@ -2398,7 +2400,7 @@
                 {"Species":356,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":571,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":823,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":828,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":828,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20211029_Sh":{
             "Entries":[
@@ -2426,7 +2428,7 @@
                 {"Species":356,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":571,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":823,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":828,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":828,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20211119_Sw":{
             "Entries":[
@@ -2459,7 +2461,7 @@
                 {"Species":197,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":470,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":471,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":700,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":700,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20211119_Sh":{
             "Entries":[
@@ -2492,7 +2494,7 @@
                 {"Species":197,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":470,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":471,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":700,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":700,"Probabilities":[  0,  0,  0,  0, 12],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20211217_Sw":{
             "Entries":[
@@ -2510,7 +2512,7 @@
                 {"Species":615,"Probabilities":[  0,  0,  0, 33,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":225,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":121,"Probabilities":[  0,  0,  0,  0, 40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":615,"Probabilities":[  0,  0,  0,  0, 40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":615,"Probabilities":[  0,  0,  0,  0, 40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20211217_Sh":{
             "Entries":[
@@ -2528,7 +2530,7 @@
                 {"Species":615,"Probabilities":[  0,  0,  0, 33,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":225,"Probabilities":[  0,  0,  0,  0, 20],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":121,"Probabilities":[  0,  0,  0,  0, 40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":615,"Probabilities":[  0,  0,  0,  0, 40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":615,"Probabilities":[  0,  0,  0,  0, 40],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20220101_Sw":{
             "Entries":[
@@ -2551,7 +2553,7 @@
                 {"Species":129,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 52,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":185,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":555,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":555,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20220101_Sh":{
             "Entries":[
@@ -2574,7 +2576,7 @@
                 {"Species":129,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 52,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":185,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":555,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":555,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20220222_Sw":{
             "Entries":[
@@ -2601,7 +2603,7 @@
                 {"Species":  9,"Probabilities":[  0,  0,  0, 33,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":  3,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":  6,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":  9,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":  9,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20220222_Sh":{
             "Entries":[
@@ -2628,7 +2630,7 @@
                 {"Species":  9,"Probabilities":[  0,  0,  0, 33,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":  3,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
                 {"Species":  6,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":  9,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":  9,"Probabilities":[  0,  0,  0,  0, 33],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20220318_Sw":{
             "Entries":[
@@ -2651,7 +2653,7 @@
                 {"Species":697,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":565,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":567,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":699,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":699,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20220318_Sh":{
             "Entries":[
@@ -2674,7 +2676,7 @@
                 {"Species":697,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":565,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":567,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
-                {"Species":699,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0},
+                {"Species":699,"Probabilities":[  0,  0,  0,  0, 25],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":true,"ShinyType":0}
             ]},
         "20220401_Sw":{
             "Entries":[
@@ -2682,7 +2684,7 @@
                 {"Species":438,"Probabilities":[  0,100,  0,  0,  0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":438,"Probabilities":[  0,  0,100,  0,  0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":185,"Probabilities":[  0,  0,  0,100,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":185,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":185,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20220401_Sh":{
             "Entries":[
@@ -2690,7 +2692,7 @@
                 {"Species":438,"Probabilities":[  0,100,  0,  0,  0],"FlawlessIvs":2,"MinRank":1,"MaxRank":1,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":438,"Probabilities":[  0,  0,100,  0,  0],"FlawlessIvs":3,"MinRank":2,"MaxRank":2,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":185,"Probabilities":[  0,  0,  0,100,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":185,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":185,"Probabilities":[  0,  0,  0,  0,100],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20220701_Sw":{
             "Entries":[
@@ -2708,7 +2710,7 @@
                 {"Species":363,"Probabilities":[  0,  0,  0, 32,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 60,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":183,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":363,"Probabilities":[  0,  0,  0,  0, 32],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
+                {"Species":363,"Probabilities":[  0,  0,  0,  0, 32],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
             ]},
         "20220701_Sh":{
             "Entries":[
@@ -2726,7 +2728,7 @@
                 {"Species":363,"Probabilities":[  0,  0,  0, 32,  0],"FlawlessIvs":4,"MinRank":3,"MaxRank":3,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species": 60,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
                 {"Species":183,"Probabilities":[  0,  0,  0,  0, 34],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-                {"Species":363,"Probabilities":[  0,  0,  0,  0, 32],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0},
-            ]},
+                {"Species":363,"Probabilities":[  0,  0,  0,  0, 32],"FlawlessIvs":5,"MinRank":4,"MaxRank":4,"AltForm":0,"Ability":4,"Gender":0,"Gigantamax":false,"ShinyType":0}
+            ]}
     }
 }
