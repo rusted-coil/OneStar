@@ -17,17 +17,7 @@ namespace OneStar.Tests
             if (SeedSearcher.GetCudaDeviceCount() == 0)
                 throw new InvalidOperationException("CUDA regression tests require a CUDA device.");
 
-            var five = new SeedSearcher(SeedSearcher.Mode.Cuda35) { CudaLoopPartition = 8 };
-            SetFive(five.SetCondition, false);
-            five.SetTargetCondition(28, 4, 11, 10, 27);
-            CheckFull(five, 0x123UL);
-
-            var six = new SeedSearcher(SeedSearcher.Mode.Cuda35) { CudaLoopPartition = 9 };
-            six.SetCondition(0, 31,27,3,19,18,31, 1,15,0,3,false,3,2);
-            six.SetCondition(1, 31,9,31,31,15,31, 1,18,0,2,false,3,4);
-            six.SetCondition(2, 31,31,31,1,31,27, 1,6,0,2,true,4,4);
-            six.SetTargetCondition(27, 3, 19, 18, 9, 15);
-            CheckFull(six, 0xFA13E146EABEE283UL);
+            CheckFullSearches(true);
 
             WithNativeSearch(() =>
             {
@@ -144,13 +134,37 @@ namespace OneStar.Tests
             set(2, 27,21,31,31,18,31, 0,7,2,2,false,4,3);
         }
 
-        private static void CheckFull(SeedSearcher searcher, ulong expected)
+        internal static void CheckFullSearches(bool gpu)
         {
+            if (!gpu)
+            {
+                var low = new SeedSearcher(SeedSearcher.Mode.Star12);
+                low.SetCondition(0, 22,29,23,20,31,31, 0,1,0,3,false,4,1);
+                low.SetCondition(1, 31,31,10,31,20,15, 0,23,2,4,true,3,3);
+                low.SetCondition(2, 31,30,31,31,31,2, 2,24,0,4,false,2,4);
+                CheckFull(low, 1, "CPU low-star");
+            }
+            var five = new SeedSearcher(gpu ? SeedSearcher.Mode.Cuda35 : SeedSearcher.Mode.Star35_5) { CudaLoopPartition = 8 };
+            SetFive(five.SetCondition, false);
+            five.SetTargetCondition(28, 4, 11, 10, 27);
+            CheckFull(five, 0x123UL, gpu ? "CUDA five-IV" : "CPU five-IV");
+
+            var six = new SeedSearcher(gpu ? SeedSearcher.Mode.Cuda35 : SeedSearcher.Mode.Star35_6) { CudaLoopPartition = 9 };
+            six.SetCondition(0, 31,27,3,19,18,31, 1,15,0,3,false,3,2);
+            six.SetCondition(1, 31,9,31,31,15,31, 1,18,0,2,false,3,4);
+            six.SetCondition(2, 31,31,31,1,31,27, 1,6,0,2,true,4,4);
+            six.SetTargetCondition(27, 3, 19, 18, 9, 15);
+            CheckFull(six, 0xFA13E146EABEE283UL, gpu ? "CUDA six-IV" : "CPU six-IV");
+        }
+
+        private static void CheckFull(SeedSearcher searcher, ulong expected, string mode)
+        {
+            Console.WriteLine($"Scanning the full {mode} search space for {expected:X16}.");
             var elapsed = Stopwatch.StartNew();
             searcher.Calculate(false, 0, 0, null);
             if (searcher.Result.Count != 1 || searcher.Result[0] != expected)
-                throw new InvalidOperationException($"Expected one CUDA den seed {expected:X16}.");
-            Console.WriteLine($"Full CUDA search returned {expected:X16} in {elapsed.ElapsedMilliseconds} ms.");
+                throw new InvalidOperationException($"Expected one {mode} den seed {expected:X16}.");
+            Console.WriteLine($"Full {mode} search returned {expected:X16} in {elapsed.ElapsedMilliseconds} ms.");
         }
 
         private static void WithNativeSearch(Action run)

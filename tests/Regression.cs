@@ -33,8 +33,10 @@ namespace OneStar.Tests
                 CheckData();
                 RaidRegression.Run();
                 FormRegression.Run();
-                if (args.Length > 0 && args[0] != "--gpu") CheckConverter(args[0]);
+                var converter = args.FirstOrDefault(arg => !arg.StartsWith("--", StringComparison.Ordinal));
+                if (converter != null) CheckConverter(converter);
                 Console.WriteLine("Managed search, IV, WinForms and data regression tests passed.");
+                if (args.Contains("--full-cpu")) CudaRegression.CheckFullSearches(false);
                 return 0;
             }
             catch (Exception ex)

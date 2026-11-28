@@ -5,6 +5,7 @@ param(
     [switch]$CpuOnly,
     [switch]$Test,
     [switch]$GpuTest,
+    [switch]$FullCpuTest,
     [ValidatePattern('^\d+\.\d+$')][string]$CudaVersion
 )
 
@@ -62,7 +63,7 @@ $outputPlatform = if ($Platform -eq 'x64' -and !$useCuda) { 'x64-cpu' } else { $
 $output = Join-Path $PSScriptRoot "OneStar\bin\$Configuration\$outputPlatform"
 Write-Host "Built $(Join-Path $output 'OneStar.exe')"
 
-if ($Test -or $GpuTest) {
+if ($Test -or $GpuTest -or $FullCpuTest) {
     $testArgs = @('/nologo', '/m:1', '/v:minimal', "/p:Configuration=$Configuration",
         "/p:ProductOutput=$output", '/p:UseSharedCompilation=false')
     $nativePlatform = if ($Platform -eq 'x86') { 'Win32' } else { 'x64' }
@@ -74,6 +75,7 @@ if ($Test -or $GpuTest) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     $options = @((Join-Path $PSScriptRoot "DenListConverter\bin\$Configuration\DenListConverter.exe"))
     if ($GpuTest) { $options += '--gpu' }
+    if ($FullCpuTest) { $options += '--full-cpu' }
     & (Join-Path $output 'OneStar.Tests.exe') @options
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
