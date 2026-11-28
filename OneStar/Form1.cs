@@ -42,7 +42,7 @@ namespace OneStar
 
 		// イベントレイド関連
 		ToolStripMenuItem m_MenuItemEventUpdate = null; // 更新ボタン
-		List<ToolStripMenuItem> m_MenuItemEventIdList = new List<ToolStripMenuItem>(); // IDボタン
+		readonly List<ToolStripMenuItem> m_EventYearMenus = new List<ToolStripMenuItem>();
 
 		// GPUスレッド数ボタン
 		ToolStripMenuItem[] m_MenuItemGpuLoopList;
@@ -374,8 +374,9 @@ namespace OneStar
 			}
 #endregion
 
-			// イベントレイドデータ
-			RefreshEventRaidData();
+			m_MenuItemEventUpdate = new ToolStripMenuItem { Name = "f_StripMenuItemUpdateEventData" };
+			m_MenuItemEventUpdate.Click += UpdateEventToolStripMenuItem_Click;
+			f_StripMenuItemEventRaid.DropDownItems.Add(m_MenuItemEventUpdate);
 
 			// 言語設定用コントロールをセット
 			m_MultiLanguageControls = new Dictionary<string, Control[]>();
@@ -927,6 +928,7 @@ namespace OneStar
 			f_MenuItemWindowSizeNormal.Text = Messages.Instance.SystemLabel["WindowSizeNormal"];
 			f_MenuItemWindowSizeSmall.Text = Messages.Instance.SystemLabel["WindowSizeSmall"];
 			m_MenuItemEventUpdate.Text = Messages.Instance.SystemLabel["UpdateEventDen"];
+			RefreshEventRaidData();
 			f_StripMenuItemEventRaid.Text = Messages.Instance.SystemLabel["EventDen"];
 			f_StripMenuItemGpuSetting.Text = Messages.Instance.SystemLabel["GpuSettings"];
 			f_MenuItemUseGpu.Text = Messages.Instance.SystemLabel["UseGpu"];
@@ -1573,29 +1575,23 @@ namespace OneStar
 
 		void RefreshEventId()
 		{
-			foreach (var menuItem in m_MenuItemEventIdList)
+			foreach (var year in m_EventYearMenus)
 			{
-				if (m_Preferences.EventId == menuItem.Text)
+				year.Checked = false;
+				foreach (ToolStripMenuItem item in year.DropDownItems)
 				{
-					menuItem.Checked = true;
-				}
-				else
-				{
-					menuItem.Checked = false;
+					item.Checked = item.Name == m_Preferences.EventId;
+					if (item.Checked) year.Checked = true;
 				}
 			}
 		}
 
-		// イベントレイドIDボタン
-        private void MenuItemEventIdSelect(object sender, EventArgs e)
-        {
-            m_Preferences.EventId = ((ToolStripMenuItem)sender).Text;
-            RefreshEventId();
-            if (m_CurrentDenIndex == -1)
-            {
-                RefreshDen();
-            }
-        }
+		private void MenuItemEventIdSelect(object sender, EventArgs e)
+		{
+			m_Preferences.EventId = ((ToolStripMenuItem)sender).Name;
+			RefreshEventId();
+			if (m_CurrentDenIndex == -1) RefreshDen();
+		}
 
 		private async void UpdateEventToolStripMenuItem_Click(object sender, EventArgs e)
 		{
@@ -1616,44 +1612,45 @@ namespace OneStar
 							await input.CopyToAsync(output, 8192, token);
 					}
 					token.ThrowIfCancellationRequested();
-					c_RaidData.InstallEventRaidData(temp);
+					InstallEventRaidData(temp);
 				}
 				finally { File.Delete(temp); }
-				RefreshEventRaidData();
-				if (m_CurrentDenIndex == -1) RefreshDen();
 				MessageBox.Show(Messages.Instance.SystemMessage["UpdateEventDenSuccessed"]);
 			});
 		}
 
+		internal void InstallEventRaidData(string stagedPath)
+		{
+			c_RaidData.InstallEventRaidData(stagedPath);
+			RefreshEventRaidData();
+			if (m_CurrentDenIndex == -1) RefreshDen();
+		}
+
+		static string EventYear(string id)
+		{
+			return id.Length >= 4 && id.Take(4).All(c => c >= '0' && c <= '9') ? id.Substring(0, 4) : null;
+		}
+
 		void RefreshEventRaidData()
 		{
-			f_StripMenuItemEventRaid.DropDownItems.Clear();
-			m_MenuItemEventIdList.Clear();
-			List<string> eventIdList = c_RaidData.GetEventRaidIdList();
-			if (eventIdList.Count > 0 && !eventIdList.Contains(m_Preferences.EventId))
-				m_Preferences.EventId = eventIdList[0];
-			foreach (var id in eventIdList)
-			{
-				ToolStripMenuItem newEvent = new ToolStripMenuItem();
-				newEvent.Name = id;
-				newEvent.Size = new System.Drawing.Size(177, 22);
-				newEvent.Text = id;
-				newEvent.Click += new System.EventHandler(this.MenuItemEventIdSelect);
+			foreach (var year in m_EventYearMenus) year.Dispose();
+			m_EventYearMenus.Clear();
 
-				f_StripMenuItemEventRaid.DropDownItems.Add(newEvent);
-				m_MenuItemEventIdList.Add(newEvent);
-			}
-			f_StripMenuItemEventRaid.DropDownItems.Add(new ToolStripSeparator());
-			// 更新ボタン
-			if (m_MenuItemEventUpdate == null)
+			var ids = c_RaidData.GetEventRaidIdList();
+			var groups = ids.GroupBy(EventYear).OrderByDescending(group => group.Key, StringComparer.Ordinal);
+			foreach (var group in groups)
 			{
-				m_MenuItemEventUpdate = new ToolStripMenuItem();
-				m_MenuItemEventUpdate.Name = "f_StripMenuItemUpdateEventData";
-				m_MenuItemEventUpdate.Size = new System.Drawing.Size(177, 22);
-				m_MenuItemEventUpdate.Click += new System.EventHandler(this.UpdateEventToolStripMenuItem_Click);
+				var year = new ToolStripMenuItem(group.Key ?? Messages.Instance.SystemLabel["OtherEvents"]);
+				foreach (string id in group)
+				{
+					var item = new ToolStripMenuItem(id.Replace("&", "&&"), null, MenuItemEventIdSelect) { Name = id };
+					year.DropDownItems.Add(item);
+				}
+				f_StripMenuItemEventRaid.DropDownItems.Insert(m_EventYearMenus.Count, year);
+				m_EventYearMenus.Add(year);
 			}
-			f_StripMenuItemEventRaid.DropDownItems.Add(m_MenuItemEventUpdate);
-
+			if (m_EventYearMenus.Count > 0 && !ids.Contains(m_Preferences.EventId))
+				m_Preferences.EventId = m_EventYearMenus[0].DropDownItems[0].Name;
 			RefreshEventId();
 		}
 

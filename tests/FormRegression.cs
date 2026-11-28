@@ -14,9 +14,8 @@ namespace OneStar.Tests
             try
             {
                 // Sword has a 2V-to-3V path only. Shield has an entirely empty encounter list.
-                File.WriteAllText(Path.Combine(profile, "EventDen.json"),
-                    "{\"EventList\":{\"test_Sw\":{\"Entries\":[" +
-                    string.Join(",", Raid(1, 0), Raid(0, 1), Raid(2, 2), Raid(3, 3)) + "]}}}");
+                string customEvent = EventTable("test_Sw", Raid(1, 0), Raid(0, 1), Raid(2, 2), Raid(3, 3));
+                File.WriteAllText(Path.Combine(profile, "EventDen.json"), EventData(customEvent));
                 File.WriteAllText(Path.Combine(profile, "config.json"), "{}");
                 string expectedError = null;
                 using (var form = new MainForm(profile, message =>
@@ -41,6 +40,7 @@ namespace OneStar.Tests
 
                     version.SelectedIndex = 0;
                     den.SelectedItem = Messages.Instance.Den.Single(pair => pair.Value == -1).Key;
+                    CheckEventMenu(form, menu, list, profile, customEvent);
                     var item = ability.SelectedItem as PokemonFormUtility.AbilityItem;
                     if (ability.Items.Count != 1 || item?.Type != 15)
                         throw new InvalidOperationException("Gastly's ability must accept all three slots.");
@@ -121,6 +121,61 @@ namespace OneStar.Tests
                 File.Delete(Path.Combine(profile, "EventDen.json"));
                 Directory.Delete(profile);
             }
+        }
+
+        private static string EventTable(string id, params string[] entries) =>
+            "\"" + id + "\":{\"Entries\":[" + string.Join(",", entries) + "]}";
+
+        private static string EventData(params string[] tables) =>
+            "{\"EventList\":{" + string.Join(",", tables) + "}}";
+
+        private static void CheckEventMenu(MainForm form, MenuStrip menu, ComboBox encounters, string profile, string customEvent)
+        {
+            var root = (ToolStripMenuItem)menu.Items.Find("f_StripMenuItemEventRaid", true).Single();
+            var sharedDates = new[] { "20211217_Sw", "20211119_Sh", "20211217_Sh" }
+                .Select(id => EventTable(id, Raid(1, 0))).ToArray();
+            string staged = Path.Combine(profile, "updated.json");
+            try
+            {
+                File.WriteAllText(staged, EventData(sharedDates.Concat(new[] { customEvent, EventTable("20200101_Sh", Raid(1, 0)) }).ToArray()));
+                form.InstallEventRaidData(staged);
+                var other = Messages.Instance.SystemLabel["OtherEvents"];
+                var labels = root.DropDownItems.Cast<ToolStripItem>().Select(item => item.Text);
+                if (!labels.SequenceEqual(new[] { "2021", "2020", other, "", Messages.Instance.SystemLabel["UpdateEventDen"] }))
+                    throw new InvalidOperationException("Event years or update command are out of order.");
+                var dates = ((ToolStripMenuItem)root.DropDownItems[0]).DropDownItems.Cast<ToolStripMenuItem>();
+                if (!dates.Select(item => item.Text).SequenceEqual(new[] { "20211217", "20211119" }))
+                    throw new InvalidOperationException("Event dates were duplicated or are out of order.");
+                CheckSelectedEvent(root, "test");
+
+                root.DropDownItems.Find("20200101", true).Single().PerformClick();
+                CheckSelectedEvent(root, "20200101");
+                var saved = new Preferences(profile);
+                if (!saved.Deserialize() || saved.EventId != "20200101" || encounters.Items.Count != 0)
+                    throw new InvalidOperationException("Selecting a nested event did not update the saved ID and encounter list.");
+                SwitchLanguage(menu, "En");
+                CheckSelectedEvent(root, "20200101");
+                if (root.DropDownItems[2].Text != Messages.Instance.SystemLabel["OtherEvents"])
+                    throw new InvalidOperationException("The undated event group did not change language.");
+
+                File.WriteAllText(staged, EventData(sharedDates.Concat(new[] { customEvent }).ToArray()));
+                form.InstallEventRaidData(staged);
+                CheckSelectedEvent(root, "20211217");
+                if (encounters.Items.Count != 1) throw new InvalidOperationException("Removed event was not replaced by the latest date.");
+                File.WriteAllText(staged, EventData(customEvent));
+                form.InstallEventRaidData(staged);
+                SwitchLanguage(menu, "Jp");
+                CheckSelectedEvent(root, "test");
+            }
+            finally { File.Delete(staged); }
+        }
+
+        private static void CheckSelectedEvent(ToolStripMenuItem root, string id)
+        {
+            var years = root.DropDownItems.OfType<ToolStripMenuItem>().Where(year => year.HasDropDownItems);
+            var selected = years.SelectMany(year => year.DropDownItems.Cast<ToolStripMenuItem>()).Single(item => item.Checked);
+            if (selected.Name != id || !years.Single(year => year.Checked).DropDownItems.Contains(selected))
+                throw new InvalidOperationException("The selected event and year do not agree.");
         }
 
         private static string Raid(int fixedCount, int rank)
