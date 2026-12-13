@@ -31,6 +31,15 @@ struct XoroshiroState
 		m_S1 = RotateLeft(m_S1, 37);
 		return value;
 	}
+	unsigned int NextEncounterId()
+	{
+		unsigned int value;
+		do {
+			value = Next(0xFFFFFFFFu);
+		} while (value == 0xFFFFFFFFu);
+		return value;
+	}
+
 	void Next()
 	{
 		m_S1 = m_S0 ^ m_S1;

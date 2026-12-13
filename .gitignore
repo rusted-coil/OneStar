@@ -1,5 +1,6 @@
 /.vs
 /.idea
+/build/
 /Debug
 /OneStar/bin
 /OneStar/obj
@@ -35,3 +36,7 @@ IVCalcNetFramework/obj/Release/IVCalcNetFramework.pdb
 /packages/PKHeX.Core.20.1.26
 /packages/PKHeX.Core.20.2.9
 /OneStarCalculatorLib/Debug
+/packages/
+/DenListConverter/bin/
+/DenListConverter/obj/
+/tests/obj/

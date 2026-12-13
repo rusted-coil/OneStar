@@ -21,8 +21,20 @@ namespace OneStar
 
 		public Xoroshiro(UInt64 seed)
 		{
+			Reset(seed);
+		}
+
+		internal void Reset(UInt64 seed)
+		{
 			s0 = seed;
 			s1 = 0x82a2b175229d6a5bul;
+		}
+
+		public UInt32 NextUInt32()
+		{
+			UInt32 value;
+			do { value = Next(UInt32.MaxValue); } while (value == UInt32.MaxValue);
+			return value;
 		}
 
 		UInt64 RotateLeft(UInt64 value, int amount)

@@ -1,253 +1,209 @@
 #include "Data.h"
-#include "Util.h"
 #include "Const.h"
+#include <algorithm>
+#include <array>
 
-// 定数
-NatureTable c_NatureTable[3];
+const NatureTable c_NatureTable[3] = {
+	{31, 25, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}},
+	{15, 13, {3, 4, 2, 8, 9, 19, 22, 11, 13, 14, 0, 6, 24}},
+	{15, 12, {1, 5, 7, 10, 12, 15, 16, 17, 18, 20, 21, 23}}
+};
 
-// 計算用データ
-_u64 g_TempMatrix[256];
-_u64 g_InputMatrix[64]; // CalculateInverseMatrixの前にセットする
+// Kept for callers of previous DLL versions. The table is now initialized before any CUDA upload.
+void InitializeConstData() {}
+
+_u64 g_InputMatrix[64];
 _u64 g_ConstantTermVector;
-_u64 g_Coefficient[64];
 _u64 g_AnswerFlag[64];
-int g_FreeBit[64];
-int g_FreeId[64];
+_u64 g_SeedOffsets[0x4000];
+int g_MatrixRank;
+int g_ConsistencyCount;
+_u64 g_ConsistencyMasks[64];
+int g_CachedPatternCount;
 
-_u64 g_CoefficientData[0x4000];
-_u64 g_SearchPattern[0x4000];
-
-_u64 l_Temp[256];
-
-// 定数データ初期化
-void InitializeConstData()
+namespace
 {
-	c_NatureTable[0].randMax = 0x1F;
-	c_NatureTable[0].patternCount = 25;
-	for(int i = 0; i < 25; ++i)
-	{
-		c_NatureTable[0].natureId[i] = i;
-	}
+	using Matrix = std::array<_u64, 256>;
+	Matrix transformation;
+	int pivotColumns[64];
+	int freeColumns[64];
+	_u64 freeOffsets[64];
+	_u64 answerBytes[8][256];
 
-	// ストリンダー専用
-	// ハイ
-	c_NatureTable[1].randMax = 0xF;
-	c_NatureTable[1].patternCount = 13;
-	c_NatureTable[1].natureId[0]  =  3;
-	c_NatureTable[1].natureId[1]  =  4;
-	c_NatureTable[1].natureId[2]  =  2;
-	c_NatureTable[1].natureId[3]  =  8;
-	c_NatureTable[1].natureId[4]  =  9;
-	c_NatureTable[1].natureId[5]  = 19;
-	c_NatureTable[1].natureId[6]  = 22;
-	c_NatureTable[1].natureId[7]  = 11;
-	c_NatureTable[1].natureId[8]  = 13;
-	c_NatureTable[1].natureId[9]  = 14;
-	c_NatureTable[1].natureId[10] =  0;
-	c_NatureTable[1].natureId[11] =  6;
-	c_NatureTable[1].natureId[12] = 24;
-	// ロー
-	c_NatureTable[2].randMax = 0xF;
-	c_NatureTable[2].patternCount = 12;
-	c_NatureTable[2].natureId[0] = 1;
-	c_NatureTable[2].natureId[1] = 5;
-	c_NatureTable[2].natureId[2] = 7;
-	c_NatureTable[2].natureId[3] = 10;
-	c_NatureTable[2].natureId[4] = 12;
-	c_NatureTable[2].natureId[5] = 15;
-	c_NatureTable[2].natureId[6] = 16;
-	c_NatureTable[2].natureId[7] = 17;
-	c_NatureTable[2].natureId[8] = 18;
-	c_NatureTable[2].natureId[9] = 20;
-	c_NatureTable[2].natureId[10] =21;
-	c_NatureTable[2].natureId[11] =23;
-}
-
-// 変換行列計算
-void InitializeTransformationMatrix()
-{
-	// r[0] は (C1, seed)
-	// r[1] は c_N * (C1, seed)
-
-	// c_N^1をセット
-	for(int i = 0; i < 256; ++i)
+	// Each selected row contributes its two 64-bit words to the product over GF(2).
+	Matrix Multiply(const _u64* left, const Matrix& right)
 	{
-		g_TempMatrix[i] = Const::c_N[i];
-	}
-}
-void ProceedTransformationMatrix()
-{
-	for(int i = 0; i < 256; ++i)
-	{
-		l_Temp[i] = g_TempMatrix[i];
-	}
-
-	// 変換行列にもう一つc_Nを左からかける
-	for(int y = 0; y < 128; ++y)
-	{
-		g_TempMatrix[y * 2] = 0;
-		g_TempMatrix[y * 2 + 1] = 0;
-		for(int x = 0; x < 64; ++x)
+		Matrix product{};
+		for (int row = 0; row < 128; ++row)
 		{
-			_u64 t0 = 0;
-			_u64 t1 = 0;
-			for(int i = 0; i < 64; ++i)
+			for (int column = 0; column < 128; ++column)
 			{
-				if((Const::c_N[y * 2] & (1ull << (63 - i))) != 0
-					&& (l_Temp[i * 2] & (1ull << (63 - x))) != 0)
+				if (left[2 * row + column / 64] & (1ull << (63 - column % 64)))
 				{
-					t0 = 1 - t0;
-				}
-				if((Const::c_N[y * 2 + 1] & (1ull << (63 - i))) != 0
-					&& (l_Temp[(i + 64) * 2] & (1ull << (63 - x))) != 0)
-				{
-					t0 = 1 - t0;
-				}
-
-				if((Const::c_N[y * 2] & (1ull << (63 - i))) != 0
-					&& (l_Temp[i * 2 + 1] & (1ull << (63 - x))) != 0)
-				{
-					t1 = 1 - t1;
-				}
-				if((Const::c_N[y * 2 + 1] & (1ull << (63 - i))) != 0
-					&& (l_Temp[(i + 64) * 2 + 1] & (1ull << (63 - x))) != 0)
-				{
-					t1 = 1 - t1;
+					product[2 * row] ^= right[2 * column];
+					product[2 * row + 1] ^= right[2 * column + 1];
 				}
 			}
-			g_TempMatrix[y * 2]     |= (t0 << (63 - x));
-			g_TempMatrix[y * 2 + 1] |= (t1 << (63 - x));
 		}
+		return product;
 	}
 }
+
+void ProceedTransformationMatrix()
+{
+	transformation = Multiply(Const::c_N, transformation);
+}
+
+void InitializeTransformationMatrix(_u64 steps)
+{
+	// Most searches use small offsets; avoid constructing dense powers for these.
+	if (steps > 0 && steps <= 64)
+	{
+		std::copy_n(Const::c_N, 256, transformation.begin());
+		for (_u64 i = 1; i < steps; ++i)
+			ProceedTransformationMatrix();
+		return;
+	}
+
+	transformation.fill(0);
+	for (int i = 0; i < 128; ++i)
+		transformation[2 * i + i / 64] = 1ull << (63 - i % 64);
+	Matrix power;
+	std::copy_n(Const::c_N, 256, power.begin());
+	while (steps)
+	{
+		if (steps & 1)
+			transformation = Multiply(power.data(), transformation);
+		steps >>= 1;
+		if (steps)
+			power = Multiply(power.data(), power);
+	}
+}
+
 _u64 GetMatrixMultiplier(int index)
 {
-	// s0部分
-	return g_TempMatrix[index * 2 + 1];
+	return transformation[index * 2 + 1];
 }
 
 short GetMatrixConst(int index)
 {
-	// s1部分
-	return (short)GetSignature(g_TempMatrix[index * 2] & Const::c_XoroshiroConst);
+	return static_cast<short>(GetSignature(transformation[index * 2] & Const::c_XoroshiroConst));
 }
 
 void CalculateInverseMatrix(int length)
 {
-	// 初期状態をセット
-	for (int i = 0; i < 64; ++i)
-	{
-		if(i < length)
-		{
-			g_AnswerFlag[i] = (1ull << (length - 1 - i));
-		}
-		else
-		{
-			g_AnswerFlag[i] = 0;
-		}
-	}
+	_u64 rhs[64]{};
+	for (int row = 0; row < length; ++row)
+		rhs[row] = 1ull << (length - 1 - row);
 
-	int skip = 0;
-	for (int i = 0; i < 64; ++i)
+	g_MatrixRank = 0;
+	int freeCount = 0;
+	for (int col = 0; col < 64; ++col)
 	{
-		g_FreeBit[i] = 0;
-	}
-
-	// 行基本変形で求める
-	for (int rank = 0; rank < length; )
-	{
-		_u64 top = (1ull << (63 - (rank + skip)));
-		bool rankUpFlag = false;
-		for (int i = rank; i < length; ++i)
+		const _u64 bit = 1ull << (63 - col);
+		int pivot = g_MatrixRank;
+		while (pivot < length && !(g_InputMatrix[pivot] & bit))
+			++pivot;
+		if (pivot == length)
 		{
-			if ((g_InputMatrix[i] & top) != 0) // 一番左が1
+			freeColumns[freeCount++] = col;
+			continue;
+		}
+
+		std::swap(g_InputMatrix[pivot], g_InputMatrix[g_MatrixRank]);
+		std::swap(rhs[pivot], rhs[g_MatrixRank]);
+		for (int row = 0; row < length; ++row)
+		{
+			if (row != g_MatrixRank && (g_InputMatrix[row] & bit))
 			{
-				for (int a = 0; a < length; ++a)
-				{
-					if (a == i) continue;
-
-					// 同じ列の1を消す
-					if ((g_InputMatrix[a] & top) != 0)
-					{
-						g_InputMatrix[a] ^= g_InputMatrix[i];
-						g_AnswerFlag[a] ^= g_AnswerFlag[i];
-					}
-				}
-				// 最後に一番上に持ってくる
-				_u64 swapM = g_InputMatrix[rank];
-				_u64 swapF = g_AnswerFlag[rank];
-				g_InputMatrix[rank] = g_InputMatrix[i];
-				g_AnswerFlag[rank] = g_AnswerFlag[i];
-				g_InputMatrix[i] = swapM;
-				g_AnswerFlag[i] = swapF;
-
-				++rank;
-				rankUpFlag = true;
+				g_InputMatrix[row] ^= g_InputMatrix[g_MatrixRank];
+				rhs[row] ^= rhs[g_MatrixRank];
 			}
 		}
-		if (rankUpFlag == false)
-		{
-			// マーキングしてスキップ
-			g_FreeBit[rank + skip] = 1;
-			g_FreeId[skip] = rank + skip;
-			++skip;
-		}
+		pivotColumns[g_MatrixRank++] = col;
 	}
 
-	// AnserFlagを使用する項のところにセットしておく
-	for(int c = skip, i = length + skip - 1; c > 0; --i)
-	{
-		if(g_FreeBit[i] == 0)
-		{
-			g_AnswerFlag[i] = g_AnswerFlag[i - c];
-		}
-		else
-		{
-			g_AnswerFlag[i] = 0;
-			--c;
-		}
-	}
+	// Zero rows of the reduced system impose parity checks on the RHS.
+	g_ConsistencyCount = length - g_MatrixRank;
+	std::copy_n(rhs + g_MatrixRank, g_ConsistencyCount, g_ConsistencyMasks);
+	std::fill_n(g_AnswerFlag, 64, 0ull);
+	for (int row = 0; row < g_MatrixRank; ++row)
+		g_AnswerFlag[pivotColumns[row]] = rhs[row];
 
-	// 自由bit
-	for (int i = length + skip; i < 64; ++i)
+	for (int bit = 0; bit < freeCount; ++bit)
 	{
-		g_FreeBit[i] = 1;
-		g_FreeId[i - length] = i;
-		++skip;
-	}
-
-	// 係数部分だけ抜き出し
-	for (int i = 0; i < length; ++i)
-	{
-		g_Coefficient[i] = 0;
-		for (int a = 0; a < (64 - length); ++a)
+		const _u64 freeBit = 1ull << (63 - freeColumns[freeCount - 1 - bit]);
+		_u64 offset = freeBit;
+		for (int row = 0; row < g_MatrixRank; ++row)
 		{
-			g_Coefficient[i] |= (g_InputMatrix[i] & (1ull << (63 - g_FreeId[a]))) >> ((length + a) - g_FreeId[a]);
+			if (g_InputMatrix[row] & freeBit)
+				offset |= 1ull << (63 - pivotColumns[row]);
 		}
+		freeOffsets[bit] = offset;
 	}
 }
 
-void CalculateCoefficientData(int length)
+_u64 GetFreeBitOffset(int bit)
 {
-	// データを作る
-	unsigned short max = ((1 << (64 - length)) - 1);
-	for (unsigned short search = 0; search <= max; ++search)
+	return freeOffsets[bit];
+}
+
+void CalculateCoefficientData(int)
+{
+	const int freeCount = 64 - g_MatrixRank;
+	const int cachedBits = std::min(14, freeCount);
+	g_CachedPatternCount = 1 << cachedBits;
+	g_SeedOffsets[0] = 0;
+	for (int bit = 0; bit < cachedBits; ++bit)
 	{
-		g_CoefficientData[search] = 0;
-		g_SearchPattern[search] = 0;
-		int offset = 0;
-		for (int i = 0; i < length; ++i)
+		const int half = 1 << bit;
+		for (int i = 0; i < half; ++i)
+			g_SeedOffsets[half + i] = g_SeedOffsets[i] ^ freeOffsets[bit];
+	}
+
+	for (int byte = 0; byte < 8; ++byte)
+	{
+		answerBytes[byte][0] = 0;
+		for (int bit = 0; bit < 8; ++bit)
 		{
-			while (g_FreeBit[i + offset] > 0)
-			{
-				++offset;
-			}
-			g_CoefficientData[search] |= (GetSignature(g_Coefficient[i] & search) << (63 - (i + offset)));
-		}
-		for (int a = 0; a < (64 - length); ++a)
-		{
-			g_SearchPattern[search] |= ((_u64)search & (1ull << (64 - length - 1 - a))) << ((length + a) - g_FreeId[a]);
+			const _u64 targetBit = 1ull << (8 * byte + bit);
+			_u64 column = 0;
+			for (int row = 0; row < 64; ++row)
+				if (g_AnswerFlag[row] & targetBit)
+					column |= 1ull << (63 - row);
+			for (int i = 0; i < (1 << bit); ++i)
+				answerBytes[byte][(1 << bit) + i] = answerBytes[byte][i] ^ column;
 		}
 	}
 }
 
+_u64 ApplyAnswerMatrix(_u64 target)
+{
+	_u64 seed = 0;
+	for (int byte = 0; byte < 8; ++byte)
+	{
+		seed ^= answerBytes[byte][target & 255];
+		target >>= 8;
+	}
+	return seed;
+}
+
+void PrepareRaidMatrix(int fixedIvs, int ivOffset)
+{
+	const int length = 10 * fixedIvs;
+	g_ConstantTermVector = 0;
+	InitializeTransformationMatrix(11ull - fixedIvs + ivOffset);
+	for (int iv = 0; iv < fixedIvs; ++iv)
+	{
+		for (int i = 0; i < 10; ++i)
+		{
+			const int index = 59 + (i / 5) * 64 + i % 5;
+			const int row = iv * 10 + i;
+			g_InputMatrix[row] = GetMatrixMultiplier(index);
+			g_ConstantTermVector |= static_cast<_u64>(GetMatrixConst(index)) << (length - 1 - row);
+		}
+		ProceedTransformationMatrix();
+	}
+	CalculateInverseMatrix(length);
+	CalculateCoefficientData(length);
+}

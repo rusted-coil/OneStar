@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>OneStar.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <PlatformTarget>$(Platform)</PlatformTarget>
+    <OutputPath>$(ProductOutput)\</OutputPath>
+    <IntermediateOutputPath>obj\managed\$(Platform)\$(Configuration)\</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="PKHeX_Raid_Plugin"><HintPath>$(ProductOutput)\PKHeX_Raid_Plugin.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OneStar"><HintPath>$(ProductOutput)\OneStar.exe</HintPath><Private>false</Private></Reference>
+    <Reference Include="IVCalcNetFramework"><HintPath>$(ProductOutput)\IVCalcNetFramework.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OneStarCalculator"><HintPath>$(ProductOutput)\OneStarCalculator.dll</HintPath><Private>false</Private></Reference>
+    <Compile Include="Regression.cs" />
+    <Compile Include="RaidRegression.cs" />
+    <Compile Include="FormRegression.cs" />
+    <Compile Include="CudaRegression.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

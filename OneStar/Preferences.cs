@@ -5,8 +5,32 @@ using Newtonsoft.Json;
 
 namespace OneStar
 {
+	internal static class AppFiles
+	{
+		public static string Bundled(string name) => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "data", name);
+		internal static string UserDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OneStar");
+
+		internal static void Install(string stagedPath, string destination)
+		{
+			if (!File.Exists(destination))
+			{
+				try { File.Move(stagedPath, destination); return; }
+				catch (IOException) when (File.Exists(destination)) { }
+			}
+			File.Replace(stagedPath, destination, null);
+		}
+	}
+
 	public class Preferences
 	{
+		readonly string configPath;
+
+		public Preferences() : this(AppFiles.UserDirectory) { }
+		internal Preferences(string userDirectory)
+		{
+			configPath = Path.Combine(userDirectory, "config.json");
+		}
+
 		// 言語設定
 		[JsonProperty] Language m_Language = Language.Japanese;
 
@@ -20,7 +44,7 @@ namespace OneStar
 		[JsonProperty] bool m_isUseGpu = false;
 
 		// GPU設定
-		[JsonProperty] int m_GpuLoop = 0;
+		[JsonProperty] int m_GpuLoop = 8;
 
 		// 検索設定
 		[JsonProperty] bool m_SearchShowDuration = false;
@@ -38,6 +62,7 @@ namespace OneStar
 		public Language Language {
 			get { return m_Language; }
 			set {
+				if (m_Language == value) return;
 				m_Language = value;
 				Serialize();
 			}
@@ -46,6 +71,7 @@ namespace OneStar
 		public int GameVersion {
 			get { return m_GameVersion; }
 			set {
+				if (m_GameVersion == value) return;
 				m_GameVersion = value;
 				Serialize();
 			}
@@ -54,6 +80,7 @@ namespace OneStar
 		public string EventId {
 			get { return m_EventId; }
 			set {
+				if (m_EventId == value) return;
 				m_EventId = value;
 				Serialize();
 			}
@@ -62,6 +89,7 @@ namespace OneStar
 		public bool IsUseGpu { 
 			get { return m_isUseGpu; }
 			set {
+				if (m_isUseGpu == value) return;
 				m_isUseGpu = value;
 				Serialize();
 			}
@@ -70,6 +98,7 @@ namespace OneStar
 		public int GpuLoop {
 			get { return m_GpuLoop; }
 			set {
+				if (m_GpuLoop == value) return;
 				m_GpuLoop = value;
 				Serialize();
 			}
@@ -80,6 +109,7 @@ namespace OneStar
 			get { return m_SearchShowDuration; }
 			set
 			{
+				if (m_SearchShowDuration == value) return;
 				m_SearchShowDuration = value;
 				Serialize();
 			}
@@ -90,6 +120,7 @@ namespace OneStar
 			get { return m_SearchStop; }
 			set
 			{
+				if (m_SearchStop == value) return;
 				m_SearchStop = value;
 				Serialize();
 			}
@@ -98,6 +129,7 @@ namespace OneStar
 		public int ListMaxFrame { 
 			get { return m_ListMaxFrame; }
 			set {
+				if (m_ListMaxFrame == value) return;
 				m_ListMaxFrame = value;
 				Serialize();
 			}
@@ -108,6 +140,7 @@ namespace OneStar
 			get { return m_ListOnlyShiny; }
 			set
 			{
+				if (m_ListOnlyShiny == value) return;
 				m_ListOnlyShiny = value;
 				Serialize();
 			}
@@ -118,6 +151,7 @@ namespace OneStar
 			get { return m_ListShowSeed; }
 			set
 			{
+				if (m_ListShowSeed == value) return;
 				m_ListShowSeed = value;
 				Serialize();
 			}
@@ -128,6 +162,7 @@ namespace OneStar
 			get { return m_ListShowEC; }
 			set
 			{
+				if (m_ListShowEC == value) return;
 				m_ListShowEC = value;
 				Serialize();
 			}
@@ -138,6 +173,7 @@ namespace OneStar
 			get { return m_ListShowAbilityName; }
 			set
 			{
+				if (m_ListShowAbilityName == value) return;
 				m_ListShowAbilityName = value;
 				Serialize();
 			}
@@ -151,7 +187,7 @@ namespace OneStar
 			m_GameVersion = 0;
 			m_EventId = "20201102";
 			m_isUseGpu = false;
-			m_GpuLoop = 0;
+			m_GpuLoop = 8;
 			m_SearchShowDuration = false;
 			m_SearchStop = true;
 			m_ListMaxFrame = 5000;
@@ -164,71 +200,61 @@ namespace OneStar
 		// コピー
 		void Copy(Preferences src)
 		{
-			m_Language = src.m_Language;
-			m_GameVersion = src.m_GameVersion;
+			m_Language = Enum.IsDefined(typeof(Language), src.m_Language) ? src.m_Language : Language.Japanese;
+			m_GameVersion = src.m_GameVersion == 1 ? 1 : 0;
 			m_EventId = src.m_EventId;
 			m_isUseGpu = src.m_isUseGpu;
-			m_GpuLoop = src.m_GpuLoop;
+			m_GpuLoop = Math.Max(0, Math.Min(8, src.m_GpuLoop));
 			m_SearchShowDuration = src.m_SearchShowDuration;
 			m_SearchStop = src.m_SearchStop;
-			m_ListMaxFrame = src.m_ListMaxFrame;
+			m_ListMaxFrame = Math.Max(0, src.m_ListMaxFrame);
 			m_ListOnlyShiny = src.m_ListOnlyShiny;
 			m_ListShowSeed = src.m_ListShowSeed;
 			m_ListShowEC = src.m_ListShowEC;
 			m_ListShowAbilityName = src.m_ListShowAbilityName;
 		}
 
-		// 設定をファイルに保存
+		public event Action<Exception> SaveError;
+		bool m_SaveErrorReported;
+
 		public void Serialize()
 		{
+			string path = configPath;
+			string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
 			try
 			{
-				using (StreamWriter sw = new StreamWriter("data/config.json"))
+				Directory.CreateDirectory(Path.GetDirectoryName(path));
+				try
 				{
-					string str = JsonConvert.SerializeObject(this);
-					sw.Write(str);
+					File.WriteAllText(temp, JsonConvert.SerializeObject(this));
+					AppFiles.Install(temp, path);
 				}
+				finally { File.Delete(temp); }
+				m_SaveErrorReported = false;
 			}
-			catch (Exception)
+			catch (Exception ex)
 			{
+				if (!m_SaveErrorReported) SaveError?.Invoke(ex);
+				m_SaveErrorReported = true;
 			}
 		}
 
-		// ファイルから設定を読み込み
 		public bool Deserialize()
 		{
-			string str;
+			string path = configPath;
+			if (!File.Exists(path)) path = AppFiles.Bundled("config.json");
+			if (!File.Exists(path)) return false;
+
 			try
 			{
-				using (StreamReader sr = new StreamReader("data/config.json"))
-				{
-					str = sr.ReadToEnd();
-				}
-			}
-			catch (Exception)
-			{
-				// エラー
-				return false;
-			}
-
-			Preferences tmp = null;
-			try
-			{
-				tmp = JsonConvert.DeserializeObject<Preferences>(str);
-			}
-			catch (Exception)
-			{
-				// エラー
-				return false;
-			}
-
-			if (tmp != null)
-			{
-				Copy(tmp);
-
+				var saved = JsonConvert.DeserializeObject<Preferences>(File.ReadAllText(path));
+				if (saved == null) return false;
+				Copy(saved);
 				return true;
 			}
-			return false;
+			catch (IOException) { return false; }
+			catch (UnauthorizedAccessException) { return false; }
+			catch (JsonException) { return false; }
 		}
 	}
 }

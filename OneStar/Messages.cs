@@ -43,7 +43,7 @@ namespace OneStar
 			}
 			try
 			{
-				using (StreamReader sr = new StreamReader("data/" + fileName))
+				using (StreamReader sr = new StreamReader(AppFiles.Bundled(fileName)))
 				{
 					str = sr.ReadToEnd();
 				}
@@ -52,19 +52,20 @@ namespace OneStar
 			{
 				// エラー
 				ErrorText = e.ToString();
-				Instance = null;
 				return false;
 			}
 
 			try
 			{
-				Instance = JsonConvert.DeserializeObject<Messages>(str);
+				var loaded = JsonConvert.DeserializeObject<Messages>(str);
+				if (loaded?.SystemLabel == null || loaded.Den == null || loaded.Nature == null)
+					throw new InvalidDataException(fileName);
+				Instance = loaded;
 			}
 			catch (Exception e)
 			{
 				// エラー
 				ErrorText = e.ToString();
-				Instance = null;
 				return false;
 			}
 
